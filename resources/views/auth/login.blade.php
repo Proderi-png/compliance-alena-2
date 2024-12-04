@@ -127,7 +127,7 @@
                         <img src="{{ asset('img/logo-oscuro.svg') }}" class="w-40 m-auto grayscale" alt="">
                         <span class="block text-sm tracking-wide text-gray-500">¡Nuestro equipo hace parte del
                             tuyo!</span>
-                        <span class="block text-sm tracking-wide text-gray-500">© Alena virtual assistant, Powered by <a
+                        <span class="block text-sm tracking-wide text-gray-500">© Alena Compliance, Powered by <a
                                 href="https://proderi.com" class="link" target="_blank">Proderi</a>.
                         </span>
                     </div>
