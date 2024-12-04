@@ -58,7 +58,7 @@
                 </div>
                 <div class="col-span-12 lg:col-span-12">
                     <div class="grid grid-cols-12 gap-6">
-                        <div class="col-span-full">
+                        {{-- <div class="col-span-full">
                             <div class="flex pb-3 justify-start">
                                 <h2 class="font-bold text-lg text-gray-800 leading-tight">Aprende a usar la plataforma
                                 </h2>
@@ -75,11 +75,11 @@
 
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    
+
 </x-app-layout>
