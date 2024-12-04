@@ -49,8 +49,7 @@
     <div class="2xl:container h-screen m-auto">
         <div hidden class="fixed inset-0 w-7/12 lg:block">
             <span class="absolute left-6 bottom-6 text-sm">Video by Proderi</span>
-            {{-- <video class="w-full h-full object-cover" src="{{ asset('img/videos/alena.mp4') }}"
-                poster="{{ asset('img/bg-5-min.jpg') }}" loop autoplay></video> --}}
+            <img class="w-full h-full object-cover" src="{{ asset('img/bg-5-min.jpg') }}" alt="Poster">
         </div>
 
         <div hidden role="hidden" class="fixed inset-0 w-6/12 ml-auto bg-white bg-opacity-70 backdrop-blur-xl lg:block">
