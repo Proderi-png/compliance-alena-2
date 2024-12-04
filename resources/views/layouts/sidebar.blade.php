@@ -4,7 +4,7 @@
             <x-application-logo class="block h-10 w-auto fill-current text-gray-600" />
         </a>
         <div class="font-mono font-medium text-xs text-opacity-50">
-            Virtual Assistant
+            Compliance
         </div>
     </div>
 
