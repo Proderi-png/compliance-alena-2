@@ -1,0 +1,32 @@
+[x-cloak] { display: none !important; }
+
+/* En pantallas pequeñas */
+/* Diseño de tarjeta de 2 columnas */
+@media screen and (max-width: 736px) {
+    .attribute::before {
+        content: attr(data-name);
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    /* Nombre de atributo para la primera columna y valor de atributo para la segunda columna. */
+    .attribute {
+        display: grid;
+        grid-template-columns: minmax(9em, 30%) 1fr;
+    }
+}
+
+.menu :where(li:not(.disabled):not(.menu-title)) > :where(*:not(ul)) {
+    @apply items-start;
+}
+
+input[type=file]::-webkit-file-upload-button,
+input[type=file]::file-selector-button {
+    @apply text-white bg-gray-700 hover:bg-gray-600 font-medium text-sm cursor-pointer border-0 py-3.5 pl-8 pr-4;
+    margin-inline-start: -1rem;
+    margin-inline-end: 1rem;
+}
+
+.font-medium{
+    @apply font-bold;
+}

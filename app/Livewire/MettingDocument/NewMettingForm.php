@@ -1,0 +1,293 @@
+<?php
+
+namespace App\Livewire\MettingDocument;
+
+use App\Models\CompaniesModel;
+use App\Models\Company;
+use Livewire\Component;
+use Illuminate\Support\Str;
+
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
+use App\Models\MettingDocument\Assistant;
+use App\Models\MettingDocument\MettingDocument;
+
+class NewMettingForm extends Component
+{
+    /**
+     * Propiedades
+     */
+    public $name = null, $customer = null, $date = null, $date_start = null, $date_end = null, $modality = "virtual", $objective = null;
+    public $work_schedule = null, $performed_activities = null, $conclusions_and_commitments = null;
+    public ?Collection $inputs;
+    public $dataForRequest = null;
+    public $uniqid = null;
+    public $customerName = null;
+    public $search = "";
+    public $openSearch = false;
+    public $searchAssistants = [];
+
+    protected $rules = [
+        'name' => 'required',
+        'customer' => 'required',
+        'date' => 'required|before_or_equal:today',
+        'date_start' => "required",
+        'date_end' => 'required',
+        'modality' => 'required',
+        'inputs.*.fullname' => 'required|distinct',
+        'inputs.*.position' => 'required',
+        'inputs.*.email' => 'required|distinct',
+        'inputs.*.type' => 'required',
+        'objective' => 'required',
+        'work_schedule' => 'required',
+        'performed_activities' => 'required',
+        'conclusions_and_commitments' => 'required',
+    ];
+
+    /**
+     * Personalizar los mensajes de validación
+     */
+    protected $messages = [
+        'date.before_or_equal' => 'Debe ser una fecha anterior o igual a hoy.',
+        'inputs.*.fullname.distinct' => 'El campo nombre completo contiene un valor duplicado.',
+        'inputs.*.email.distinct' => 'El campo email contiene un valor duplicado.',
+        'inputs.*.fullname.required' => 'Este campo es requerido.',
+        'inputs.*.position.required' => 'Este campo es requerido.',
+        'inputs.*.email.required' => 'Este campo es requerido.',
+        'inputs.*.type.required' => 'Este campo es requerido.',
+    ];
+
+    /**
+     * Agregar un nuevo input a la coleccion de inputs
+     */
+    public function addInput($id = '', $fullname = '', $position = '', $email = '')
+    {
+        $this->inputs->push(['id' => $id, 'fullname' => $fullname, 'position' => $position, 'email' => $email, 'type' => 'Participante']);
+    }
+
+    public function addInputFromSearch($id = '', $fullname = '', $position = '', $email = '')
+    {
+        if (!$this->inputs->contains('email', $email)) {
+            $this->inputs->push(['id' => $id, 'fullname' => $fullname, 'position' => $position, 'email' => $email, 'type' => 'Participante']);
+            $this->dispatch('showMessage', [
+                'element' => 'assistant-message-added',
+                'msg' => 'Asistente añadido <i class="fa-solid fa-check"></i>'
+            ]);
+            // $this->search = '';
+            // $this->openSearch = false;
+            // $this->searchAssistants = [];
+        } else {
+            $this->dispatch('showMessage', [
+                'element' => 'assistant-message-added',
+                'msg' => 'No se permiten asistentes duplicados <i class="fa-solid fa-xmark"></i>'
+            ]);
+        }
+    }
+
+    /**
+     * Remover un input de la coleccion de inputs
+     */
+    public function removeInput($key)
+    {
+        $this->inputs->pull($key);
+    }
+
+    /**
+     * Funcion encargada de acceder a la base de datos y guardar u obtener registros
+     */
+    public function save()
+    {
+        // Generar id unico con prefijo AR
+        $this->uniqid = uniqid('AR');
+        // Obtener el nombre del cliente
+        $this->customerName = CompaniesModel::find($this->customer, ['name']);
+
+        // Guardar registros en tabla metting_documents
+        $mettingDocument = MettingDocument::create([
+            'code' => $this->uniqid,
+            'name' => $this->name,
+            'date' => $this->date,
+            'date_start' => $this->date_start,
+            'date_end' => $this->date_end,
+            'modality' => $this->modality,
+            'objective' => $this->objective,
+            'work_schedule' => $this->work_schedule,
+            'performed_activities' => $this->performed_activities,
+            'conclusions_and_commitments' => $this->conclusions_and_commitments,
+            'company_id' => $this->customer,
+            'user_id' => Auth::user()->id,
+            // 'status_id'    => '9d997a74-44a5-48a1-a4cd-0e561d9ad103'
+            'status_id' => 1
+        ]);
+
+        /**
+         * Guardar registros en la tabla assistants.
+         * Es necesario guardar el id de cada registro en un array, para luego hacer un attach entre assistants y metting_document
+         */
+        $assistantsIds = [];
+        foreach ($this->inputs as $assistant) {
+
+            // Verificar si el asistente ya existe
+            $existAssistant = Assistant::where('email', $assistant['email'])->first();
+
+            if ($existAssistant !== null) {
+                array_push($assistantsIds, $existAssistant->id);
+                $mettingDocument->assistants()->attach($existAssistant->id, ['type' => $assistant['type']]);
+            } else {
+                $createAssistant = Assistant::create([
+                    'fullname' => $assistant['fullname'],
+                    'position' => $assistant['position'],
+                    'email' => $assistant['email'],
+                ]);
+                array_push($assistantsIds, $createAssistant->id);
+                $mettingDocument->assistants()->attach($createAssistant->id, ['type' => $assistant['type']]);
+            }
+        }
+    }
+
+    public function resetProperties()
+    {
+        $this->reset([
+            'name',
+            'customer',
+            'date',
+            'date_start',
+            'date_end',
+            'modality',
+            'objective',
+            'work_schedule',
+            'performed_activities',
+            'conclusions_and_commitments',
+            'dataForRequest',
+            'uniqid',
+            'customerName'
+        ]);
+
+        $this->fill([
+            'date' => date('Y-m-d'),
+            'date_end' => date('H:i'),
+            'inputs' => collect([
+                [
+                    'id' => $this->getIdUserAuth(),
+                    'fullname' => Auth::user()->name . ' ' . Auth::user()->lastname,
+                    'position' => '',
+                    'email' => Auth::user()->email,
+                    'type' => 'Organizador'
+                ]
+            ]),
+        ]);
+    }
+
+    public function submit()
+    {
+        // Validar las reglas
+        try {
+            $this->validate();
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            $countErrors = count($e->validator->failed());
+            $this->dispatch('toast', [
+                'title' => "Hay ($countErrors) errores en el acta.",
+                'icon' => 'error'
+            ]);
+            $this->validate();
+        }
+
+        // Guardar registros en la base de datos
+        $this->save();
+        // Crear la estructura de datos para la solicitud a Power Automate
+        $this->dataForRequest = [
+            'id_db' => $this->uniqid,
+            'metting' => $this->name,
+            "customer" => Str::upper($this->customerName['name']),
+            "identification" => [
+                "date" => $this->date,
+                "date_start" => $this->date_start,
+                "date_end" => $this->date_end,
+                "modality" => $this->modality
+            ],
+            'attendance' => $this->inputs,
+            "objective" => $this->objective,
+            "work_schedule" => $this->work_schedule,
+            "performed_activities" => $this->performed_activities,
+            "conclusions_and_commitments" => $this->conclusions_and_commitments,
+        ];
+
+        // dd("Modo desarrollo activado", json_encode($this->dataForRequest));
+
+        // Solicitud http a Power Automate
+        $response = Http::post(
+            'https://prod-11.brazilsouth.logic.azure.com:443/workflows/1628b706559e452a9059d779eda47123/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=IxVwZg_YX6C97e4p2kc7NVKtP4Ozzmi96y22QGoXZo0',
+            $this->dataForRequest
+        );
+
+        // dd('Llamado a la API en PowerAutomate exisotoso :)', $response);
+        // response()->json($this->dataForRequest);
+
+        /**
+         * Con emit() llamamos o lanzamos un evento llamado alert
+         */
+        $this->dispatch('alert', [
+            'title' => 'Bien!',
+            'text' => 'Acta de entrega creada, en unos momentos se realizará el envio de correos a los participantes.',
+            'icon' => 'success'
+        ]);
+
+        // Resetear propiedades
+        $this->resetProperties();
+
+        redirect()->route('metting-documents.index');
+    }
+
+    public function mount()
+    {
+        $this->fill([
+            'date' => date('Y-m-d'),
+            'date_end' => date('H:i'),
+            'inputs' => collect([
+                [
+                    'id' => $this->getIdUserAuth(),
+                    'fullname' => Auth::user()->name . ' ' . Auth::user()->lastname,
+                    'position' => '',
+                    'email' => Auth::user()->email,
+                    'type' => 'Organizador'
+                ]
+            ]),
+        ]);
+    }
+
+    // Validar si el usuario autenticado existe en la tabla asistentes
+    private function getIdUserAuth()
+    {
+        $assistant = Assistant::where('email', Auth::user()->email)->first();
+
+        // Si el asistente ya existe
+        if ($assistant !== null) {
+            return $assistant->id;
+        }
+        // Si no retorna vacio
+        return '';
+    }
+
+    function updatedSearch($value, $key)
+    {
+        if ($this->search !== '') {
+            $assistants = Assistant::where('fullname', 'LIKE', '%' . $value . '%')
+                ->orWhere('email', 'LIKE', '%' . $value . '%')
+                ->take(10)
+                ->get();
+            $this->searchAssistants = $assistants;
+            $this->openSearch = true;
+        } else {
+            $this->openSearch = false;
+            $this->searchAssistants = [];
+        }
+    }
+
+    public function render()
+    {
+        // Obtener la coleccion de customers
+        $customers = companiesmodel::all(['id', 'name']);
+        return view('livewire.metting-document.new-metting-form', compact('customers'));
+    }
+}

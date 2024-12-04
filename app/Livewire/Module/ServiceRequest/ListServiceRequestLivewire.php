@@ -1,0 +1,308 @@
+<?php
+
+namespace App\Livewire\Module\ServiceRequest;
+
+use Livewire\Component;
+
+use App\Exports\ServiceRequestExport;
+use Maatwebsite\Excel\Facades\Excel;
+use Filament\Forms;
+use Filament\Tables;
+use Filament\Tables\Contracts\HasTable;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Tables\Concerns\InteractsWithTable;
+
+use Filament\Tables\Filters\Filter;
+use Filament\Tables\Actions\BulkAction;
+use Filament\Tables\Columns\TextColumn;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use App\Models\ServiceRequestModel as ServiceRequest;
+use Filament\Tables\Actions\Action;
+
+use Filament\Tables\Table;
+
+use Filament\Tables\Filters\MultiSelectFilter;
+use Filament\Tables\Columns\BadgeColumn;
+use Filament\Tables\Columns\LinkColumn;
+
+class ListServiceRequestLivewire extends Component implements HasForms, HasTable
+{
+    use Tables\Concerns\InteractsWithTable;
+    use InteractsWithTable;
+    use InteractsWithForms;
+
+
+    /**
+     * Devuelve la consulta de la tabla para mostrar en la lista.
+     *
+     * @return Builder
+     */
+    // protected function getTableQuery(): Builder
+    // {
+    //     return ServiceRequest::query()->where('user_id', Auth::user()->id);
+    // }
+
+
+    public function table(Table $table): Table
+    {
+        return $table
+            ->query(ServiceRequest::query()->where('user_id', Auth::user()->id))
+            ->poll('5s')
+            ->defaultSort('created_at', 'desc')
+            ->columns(
+                [
+                    TextColumn::make('code')->label('Código')->sortable()->searchable()->toggleable(),
+                    TextColumn::make('type_service')->label('Tipo de servicio')->sortable()->searchable()->toggleable(),
+                    TextColumn::make('type_document')->label('Tipo de documento')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('name_of_the_evaluated')->label('Nombre del evaluado')->sortable()->searchable()->toggleable(),
+                    TextColumn::make('counterparty')->label('Contra Parte')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('person_type')->label('Tipo de Persona')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('identification_number')->label('Num. de identificación')->sortable()->searchable()->toggleable(),
+                    TextColumn::make('workstation')->label('Cargo')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('phone_1')->label('Celular 1')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('phone_2')->label('Celular 2')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('address')->label('Dirección')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('city')->label('Ciudad')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('status')->label('Estado')->badge()->sortable()->searchable()->toggleable()
+                                            ->color(fn (string $state): string => match ($state) {
+                                                'Pendiente'                         => 'info',
+                                                'En proceso'                        => 'warning',
+                                                'Realizada'                         => 'success',
+                                                'Realizado'                         => 'success',
+                                                'Cancelada'                         => 'danger',
+                                                'Cancelado'                         => 'danger',
+                                                'Cancelada por el cliente'          => 'danger',
+                                                'Visita domiciliaria agendada'      => 'success',
+                                                'Visita domiciliaria cancelada'     => 'danger',
+                                                'Visita domiciliaria reprogramada'  => 'warning',
+                                                'Poligrafia agendada'               => 'gray',
+                                                'Poligrafia realizada'              => 'success',
+                                                'Poligrafia reprogramada'           => 'warning',
+                                                'Vetting realizado'                 => 'success',
+                                                'No se presento'                    => 'gray',
+                                            }),
+                    TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable()->default('-'),
+                    TextColumn::make('result_document')->label('Documento de resultado')->toggleable()->default('-')
+                    ->formatStateUsing(fn ($record) => $record->result_document ? 'Ver Informe': '-')
+                    ->url(fn( $record) => $record->result_document ? route('ope.service-request.read-documents', ['base64' => base64_encode('code='.$record->code)]) : null),
+                    TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')
+                ]
+            )
+            ->filters([
+                Filter::make('created_at')
+                ->form([
+                    Forms\Components\DatePicker::make('created_from')->label('Solicitado desde'),
+                    Forms\Components\DatePicker::make('created_until')->label('Solicitado hasta')->default(now()),
+                ])
+                ->query(function (Builder $query, array $data): Builder {
+                    return $query
+                        ->when(
+                            $data['created_from'],
+                            fn (Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
+                        )
+                        ->when(
+                            $data['created_until'],
+                            fn (Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
+                        );
+                })
+            ])
+            ->bulkActions([
+                BulkAction::make('export')
+                    ->label('Exportar en Excel')
+                    ->color('gray')
+                    ->action(function (Collection $records) {
+                        return Excel::download(new ServiceRequestExport($records), 'Solicitudes de servicio - ' . now() . '.xlsx');
+                    })
+                    ->icon('heroicon-o-arrow-down-tray')
+            ])
+            ->actions([
+                Action::make('edit')
+                ->label('editar')
+                ->icon('heroicon-o-pencil')
+                ->color('primary')
+                ->url(fn ($record): string => route('ope.service-request.edit', $record->id))
+                ->hidden(fn ($record): bool => $record->status !== 'Pendiente'),
+                Action::make('cancel')
+                ->label('cancelar')
+                ->requiresConfirmation()
+                ->icon('heroicon-o-x-circle')
+                ->color('primary')
+                // ->url(fn ($record): string => route('ope.service-request.edit', $record->id))
+                ->hidden(fn ($record): bool => $record->status !== 'Pendiente')
+                ->action(fn ($record) => $record->update(['status' => 'Cancelada por el cliente']))
+            ]);
+    }
+
+
+    /**
+     * Define las opciones de la barra de búsqueda.
+     *
+     * @return array
+     */
+    protected $queryString = [
+        'tableFilters',
+        'tableSortColumn' => ['default' => 'created_at'],
+        'tableSortDirection' => ['default' => 'desc'],
+        'tableSearchQuery' => ['except' => ''],
+    ];
+
+    /**
+     * Define las acciones masivas disponibles en la tabla.
+     *
+     * @return array
+     */
+    // protected function getTableBulkActions(): array
+    // {
+    //     return [
+    //         BulkAction::make('export')
+    //             ->label('Exportar en Excel')
+    //             ->color('success')
+    //             ->action(function (Collection $records) {
+    //                 return Excel::download(new ServiceRequestExport($records), 'Solicitudes de servicio - ' . now() . '.xlsx');
+    //             })
+    //             ->icon('heroicon-o-arrow-down-tray')
+    //     ];
+    // }
+
+    /**
+     * Define los filtros de la tabla.
+     *
+     * @return array
+     */
+    // protected function getTableFilters(): array
+    // {
+    //     return [
+    //         Filter::make('created_at')
+    //             ->form([
+    //                 Forms\Components\DatePicker::make('created_from')->label('Solicitado desde'),
+    //                 Forms\Components\DatePicker::make('created_until')->label('Solicitado hasta')->default(now()),
+    //             ])
+    //             ->query(function (Builder $query, array $data): Builder {
+    //                 return $query
+    //                     ->when(
+    //                         $data['created_from'],
+    //                         fn (Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
+    //                     )
+    //                     ->when(
+    //                         $data['created_until'],
+    //                         fn (Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
+    //                     );
+    //             }),
+
+    //         // MultiSelectFilter::make('Estado')
+    //         //     ->options([
+    //         //         'Pendiente' => 'Pendiente',
+    //         //         'Realizada' => 'Realizada',
+    //         //         'Cancelada' => 'Cancelada',
+    //         //     ])->column('status'),
+
+    //         // MultiSelectFilter::make('Tipo de servicio')
+    //         //     ->options([
+    //         //         'Poligrafia'                => 'Poligrafia',
+    //         //         'Vetting'                   => 'Vetting',
+    //         //         'Visita domiciliaria'       => 'Visita domiciliaria',
+    //         //         'Análisis financiero'       => 'Análisis financiero',
+    //         //         'Investigaciones'           => 'Investigaciones',
+    //         //         'Estudio de seguridad'      => 'Estudio de seguridad',
+    //         //         'Estudio de confiabilidad'  => 'Estudio de confiabilidad',
+    //         //     ])->column('type_service')
+    //     ];
+    // }
+
+    /**
+     * Indica si la tabla es buscable.
+     *
+     * @return bool
+     */
+    public function isTableSearchable(): bool
+    {
+        return true;
+    }
+
+    public function placeholder()
+    {
+        return <<<HTML
+            <div>
+
+
+                <div class="overflow-x-auto bg-white">
+                    <table class="table w-full">
+                        <thead>
+                        <tr>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th><div class="h-4 bg-base-300 rounded animate-pulse"></div></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td></td>
+                            <td></td>
+                            <td><div class="h-4 bg-base-300 rounded animate-pulse"></div></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+            HTML;
+    }
+
+    /**
+     * Renderiza la vista del componente.
+     *
+     * @return View
+     */
+    public function render()
+    {
+        return view('livewire.module.servicerequest.list-service-request-livewire');
+    }
+}

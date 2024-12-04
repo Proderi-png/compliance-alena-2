@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Models\MettingDocument;
+
+use App\Models\CompaniesModel;
+use App\Models\Company;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use App\Models\MettingDocument\Assistant;
+use App\Models\MettingDocument\MettingDocumentStatus;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class MettingDocument extends Model
+{
+    use HasFactory;
+   // use HasUuids;
+    /**
+     * Habilitar la asignación masiva para poder guardar datos en la tabla del modelo.
+     * Con $guarded se debn especificar los campos que queremos evitar que se llenen por asignación masiva.
+     */
+    protected $guarded = [];
+
+    /**
+     * Obtener el cliente de una acta de reunion
+     * Relacion uno a muchos (inversa)
+     */
+    public function company()
+    {
+        return $this->belongsTo(CompaniesModel::class);
+    }
+
+
+    /**
+     * Obtener los asistentes de una acta de reunion
+     * Relacion muchos a muchos
+     */
+    public function assistants()
+    {
+        return $this->belongsToMany(Assistant::class)->withPivot('approved', 'ip_address', 'browser', 'device', 'comment', 'created_at', 'updated_at')->withTimestamps();
+    }
+
+    /**
+     * Obtener el estado de una acta de reunion
+     * Relacion uno a muchos (inversa)
+     */
+    public function status()
+    {
+        return $this->belongsTo(MettingDocumentStatus::class);
+    }
+}
