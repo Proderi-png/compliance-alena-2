@@ -123,6 +123,11 @@
                         </x-nav-link>
                     </li>
                     <li>
+                        <x-nav-link :href="route('ope.statistics.duediligences')" :active="request()->routeIs('ope.statistics.duediligences')" class="flex gap-4">
+                            <span class="flex-1">{{ __('Debida Diligencias') }}</span>
+                        </x-nav-link>
+                    </li>
+                    <li>
                         <x-nav-link :href="route('ope.statistics.visit')" :active="request()->routeIs('ope.statistics.visit')" class="flex gap-4">
                             <span class="flex-1">{{ __('visitas domiciliarias') }}</span>
                         </x-nav-link>

@@ -21,7 +21,7 @@ class ServiceRequestModel extends Model
     protected $table = 'service_requests';
     protected $guarded = [];
 
-    const TYPE_SERVICE  = ['Poligrafia', 'Estudio de seguridad', 'Vetting', 'Visita domiciliaria','Estudio de confiabilidad','Investigaciones','Análisis financiero'];
+    const TYPE_SERVICE  = ['Poligrafia', 'Estudio de seguridad', 'Vetting','Debida Diligencia', 'Visita domiciliaria','Estudio de confiabilidad','Investigaciones','Análisis financiero'];
     const RESULT        = ['Favorable','Desfavorable','Sin Definir','No reacción significativa de engaño','Reacción significativa de engaño','No opinion', 'Para revisión'];
     const STATUS        = ['Pendiente','En proceso','Realizado','Visita domiciliaria agendada','Visita domiciliaria cancelada','Visita domiciliaria reprogramada','Poligrafia agendada','Poligrafia realizada','Poligrafia reprogramada','Cancelada','Cancelada por el cliente','Vetting realizado','No se presento'];
     const STATUS_ACCOUNTING = ['Facturado', 'Por facturar'];
