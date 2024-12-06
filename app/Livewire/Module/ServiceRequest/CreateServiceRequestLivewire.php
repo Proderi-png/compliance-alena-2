@@ -48,10 +48,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
     public $is_combo_services = false;
     public $workstation = "";
     public $uniqid;
-    public $financial_state_file = "";
-    public $other_file = "";
     public $address = "";
     public $city = "";
+    public $financial_state_file = "";
+    public $other_file = "";
     public $inspektor_file = "";
     public $knowledge_format_file = "";
     public $bank_certification_file = "";
@@ -64,13 +64,13 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
     public $shareholding_composition_file = "";
     public $chamber_commerce_file = "";
     public $statement_income_file = "";
+    public $counterparty = "";
+    public $type_document = '';
+    public $person_type = '';
     public $type_service = [];
     public $type_combo = "";
     public $name_of_the_evaluated = '';
     public $identification_number = '';
-    public $counterparty = "";
-    public $type_document = '';
-    public $person_type = '';
     public $customer_comment = '';
     public $formats = [];
 
@@ -124,7 +124,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
 
                     Select::make('type_document')
                         ->label('Tipo de documento')
-                        ->options(['CC' => 'Cedula de Ciudadania', 'NIT' => 'Nit', 'PP' => 'Permiso de Permanencia', 'PEP' => 'Personas expuestas políticamente'])
+                        ->options(['Cedula de Ciudadania' => 'Cedula de Ciudadania', 'NIT' => 'NIT', 'Permiso de Permanencia' => 'Permiso de Permanencia', 'Personas expuestas políticamente' => 'Personas expuestas políticamente'])
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
@@ -150,7 +150,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         }),
                     Select::make('counterparty')
                         ->label('Contra Parte')
-                        ->options(['proveedor' => 'Proveedor', 'cliente' => 'Cliente', 'empleado' => 'Empleado', 'accionista ' => 'Accionista', 'Otros' => 'Otros'])
+                        ->options(['Proveedor' => 'Proveedor', 'Cliente' => 'Cliente', 'Empleado' => 'Empleado', 'Accionista ' => 'Accionista', 'Otros' => 'Otros'])
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
