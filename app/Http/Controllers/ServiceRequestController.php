@@ -79,17 +79,20 @@ class ServiceRequestController extends Controller
 
     public function operador_assigned()
     {
-        $totalRequests = ServiceRequests::count('user_operador_id', Auth::user()->id);
-        $requestsInProcess = ServiceRequests::countwhereNotIn( ['Pendiente', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento'],'user_operador_id', Auth::user()->id);
+        $requestsInProcess = ServiceRequests::countwhereNotIn( ['Pendiente', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento','Intensificada'],'user_operador_id', Auth::user()->id);
         $requestsMade = ServiceRequests::countStatus('Realizado');
-        $requestsdbi = ServiceRequests::countStatus('Intensificada');
+        $requestsdbi = ServiceRequests::countStatusIn(['Intensificada'],'user_operador_id',Auth::user()->id);
         $canceledRequests = ServiceRequests::countStatusIn( ['Cancelada', 'Cancelada por el cliente'], 'user_operador_id', Auth::user()->id);
-        return view('module.operador.assigned',compact('totalRequests', 'requestsInProcess', 'requestsMade', 'canceledRequests','requestsdbi'));
+        return view('module.operador.assigned',compact( 'requestsInProcess', 'requestsMade', 'canceledRequests','requestsdbi'));
     }
+
+
 
     public function operador_finished()
     {
-        return view('module.operador.finished');
+        $requestsMade = ServiceRequests::countStatus('Realizado');
+        $canceledRequests = ServiceRequests::countStatusIn( ['Cancelada', 'Cancelada por el cliente'], 'user_operador_id', Auth::user()->id);
+        return view('module.operador.finished',compact('requestsMade','canceledRequests'));
     }
 
 

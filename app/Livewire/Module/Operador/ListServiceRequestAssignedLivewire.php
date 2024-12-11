@@ -55,7 +55,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
         ];
         $query = ServiceRequest::query()
             //->where('user_operador_id', Auth::user()->id)
-            ->whereIn('status', ['En proceso', 'Visita domiciliaria agendada', 'Visita domiciliaria cancelada', 'Visita domiciliaria reprogramada', 'Poligrafia agendada', 'Poligrafia realizada', 'Poligrafia reprogramada', 'Vetting realizado', 'Intensificada']);
+            ->whereIn('status', ['En proceso', 'Intensificada','Pendiente']);
 
         return $query;
     }
@@ -84,9 +84,6 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'Pendiente' => 'info',
                             'En proceso' => 'warning',
                             'Intensificada' => 'warning',
-                            'Realizado' => 'success',
-                            'Cancelada' => 'danger',
-                            'Cancelada por el cliente' => 'danger',
                         }),
                     TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true)->default('-'),
                     TextColumn::make('customer_comment')->label('Comentario del cliente')->toggleable(isToggledHiddenByDefault: true),
