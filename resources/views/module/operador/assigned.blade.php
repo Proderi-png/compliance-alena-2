@@ -22,6 +22,14 @@
 
                 </div>
 
+                <div class="stat">
+                    <div class="stat-figure text-secondary">
+                        <x-heroicon-o-clock class="h-8 w-8 text-yellow-500" />
+                    </div>
+                    <div class="stat-title">Debida Diligencia Intensificada</div>
+                    <div class="stat-value text-3xl">{{ $requestsdbi }}</div>
+
+                </div>
 
                 <div class="stat">
                     <div class="stat-figure text-secondary">

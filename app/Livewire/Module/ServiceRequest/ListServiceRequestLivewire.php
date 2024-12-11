@@ -51,7 +51,7 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
     {
         return $table
             ->query(ServiceRequest::query()->where('user_id', Auth::user()->id))
-            ->poll('5s')
+            ->poll('10s')
             ->defaultSort('created_at', 'desc')
             ->columns(
                 [
