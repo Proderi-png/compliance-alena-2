@@ -47,9 +47,6 @@ return new class extends Migration
                 'Favorable',
                 'Desfavorable',
                 'Sin Definir',
-                'No reacción significativa de engaño',
-                'Reacción significativa de engaño',
-                'No opinion',
                 'Para revisión'
                 ])->nullable()->default('Sin Definir');
                 // $table->string('result')->nullable()->comment('Resultado');
@@ -87,16 +84,9 @@ return new class extends Migration
                 'Pendiente',
                 'En proceso',
                 'Realizado',
-                'Visita domiciliaria agendada',
-                'Visita domiciliaria cancelada',
-                'Visita domiciliaria reprogramada',
-                'Poligrafia agendada',
-                'Poligrafia realizada',
-                'Poligrafia reprogramada',
                 'Cancelada',
+                'Intensificada',
                 'Cancelada por el cliente',
-                'Vetting realizado',
-                'No se presento',
                 ])->nullable()->default('Pendiente')->comment('Estado');
             $table->dateTime('date_end_service')->nullable()->comment('Fecha finalizado del servicio');
             $table->timestamps();
