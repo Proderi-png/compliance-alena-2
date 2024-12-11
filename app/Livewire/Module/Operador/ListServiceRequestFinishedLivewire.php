@@ -43,18 +43,8 @@ class ListServiceRequestFinishedLivewire extends Component implements HasForms, 
 
     protected function getTableQuery(): Builder
     {
-        // return ServiceRequest::query()
-        // ->where(function (Builder $query) {
-        //     $query->where('status', 'Pendiente')
-        //         ->whereNull('user_operador_id');
-        // });
-
-        $user_vettings = [
-            "66ac9af0-e55e-434f-aab4-bf3ed13e5d2c",
-            "9d114ce6-5c6e-4f76-98f7-87f1923ad91f"
-        ];
         $query = ServiceRequest::query()
-            //->where('user_operador_id', Auth::user()->id)
+            ->where('user_operador_id', Auth::user()->id)
             ->whereIn('status', ['Realizado','Cancelada','Cancelada por el cliente','No se presento']);
 
         return $query;

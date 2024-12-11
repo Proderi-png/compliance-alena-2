@@ -30,19 +30,14 @@ class ServiceRequestController extends Controller
     public function index()
     {
         $totalRequests = ServiceRequests::count();
+        $requestsdbi = ServiceRequests::countStatus('Intensificada');
         $awaitingRequests = ServiceRequests::countStatus('Pendiente');
-        $requestsInProcess = ServiceRequests::countwhereNotIn( ['Pendiente', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
+        $requestsInProcess = ServiceRequests::countwhereNotIn( ['Pendiente','Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
         $requestsMade = ServiceRequests::countStatus('Realizado');
         $canceledRequests = ServiceRequests::countStatusIn( ['Cancelada', 'Cancelada por el cliente']);
-
-        // $totalRequests = 0;
-        // $awaitingRequests = 0;
-        // $requestsInProcess = 0;
-        // $requestsMade = 0;
-        // $canceledRequests = 0;
         $columnChartSeriesModel = 0;
 
-        return view('module.servicerequest.index',compact('totalRequests', 'awaitingRequests', 'requestsInProcess', 'requestsMade', 'canceledRequests', 'columnChartSeriesModel'));
+        return view('module.servicerequest.index',compact('requestsdbi','totalRequests', 'awaitingRequests', 'requestsInProcess', 'requestsMade', 'canceledRequests', 'columnChartSeriesModel'));
     }
 
     public function create()
@@ -70,10 +65,6 @@ class ServiceRequestController extends Controller
      */
     public function operador_unattended()
     {
-        // return ServiceRequestModel::where('status', 'Pendiente')
-        // ->with('user')
-        // ->get()
-        // ->pluck('user.company.name','user_id');
         return view('module.operador.unattended');
     }
 

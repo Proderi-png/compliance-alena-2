@@ -85,16 +85,7 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
                                                 'Realizada'                         => 'success',
                                                 'Realizado'                         => 'success',
                                                 'Cancelada'                         => 'danger',
-                                                'Cancelado'                         => 'danger',
                                                 'Cancelada por el cliente'          => 'danger',
-                                                'Visita domiciliaria agendada'      => 'success',
-                                                'Visita domiciliaria cancelada'     => 'danger',
-                                                'Visita domiciliaria reprogramada'  => 'warning',
-                                                'Poligrafia agendada'               => 'gray',
-                                                'Poligrafia realizada'              => 'success',
-                                                'Poligrafia reprogramada'           => 'warning',
-                                                'Vetting realizado'                 => 'success',
-                                                'No se presento'                    => 'gray',
                                             }),
                     TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true)->default('-'),
                     TextColumn::make('result_document')->label('Documento de resultado')->toggleable(isToggledHiddenByDefault: true)->default('-')
@@ -158,17 +149,6 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
                         ->url(fn ($record): string => route('ope.service-request.edit', $record->id))
                         ->hidden(fn ($record): bool => $record->status !== 'Pendiente'),
 
-                    // Action::make('cancel')
-                    //     ->label('cancelar')
-                    //     ->requiresConfirmation()
-                    //     ->icon('heroicon-o-x-circle')
-                    //     ->color('danger')
-                    //     ->hidden(fn ($record): bool => $record->status !== 'Pendiente')
-                    //     ->action(function ($record){
-                    //         $record->update(['status' => 'Cancelada']);
-                    //         Mail::queue(new NotificationStatusProcessMail($record->code,$record));
-                    //     }),
-
                     Action::make('cancel')
                     ->label('cancelar')
                     ->icon('heroicon-o-x-circle')
@@ -190,8 +170,7 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
 
 
                 ])
-                // ->button()
-                // ->label('Acción')
+   
 
             ]);
     }

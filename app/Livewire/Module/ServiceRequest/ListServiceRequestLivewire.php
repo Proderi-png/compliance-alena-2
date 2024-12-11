@@ -68,47 +68,40 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                     TextColumn::make('address')->label('Dirección')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('city')->label('Ciudad')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('status')->label('Estado')->badge()->sortable()->searchable()->toggleable()
-                                            ->color(fn (string $state): string => match ($state) {
-                                                'Pendiente'                         => 'info',
-                                                'En proceso'                        => 'warning',
-                                                'Realizada'                         => 'success',
-                                                'Realizado'                         => 'success',
-                                                'Cancelada'                         => 'danger',
-                                                'Cancelado'                         => 'danger',
-                                                'Cancelada por el cliente'          => 'danger',
-                                                'Visita domiciliaria agendada'      => 'success',
-                                                'Visita domiciliaria cancelada'     => 'danger',
-                                                'Visita domiciliaria reprogramada'  => 'warning',
-                                                'Poligrafia agendada'               => 'gray',
-                                                'Poligrafia realizada'              => 'success',
-                                                'Poligrafia reprogramada'           => 'warning',
-                                                'Vetting realizado'                 => 'success',
-                                                'No se presento'                    => 'gray',
-                                            }),
+                        ->color(fn(string $state): string => match ($state) {
+                            'Pendiente' => 'info',
+                            'En proceso' => 'warning',
+                            'Realizada' => 'success',
+                            'Realizado' => 'success',
+                            'Cancelada' => 'danger',
+                            'Cancelado' => 'danger',
+                            'Cancelada por el cliente' => 'danger',
+                            'Intensificada' => 'warning'
+                        }),
                     TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable()->default('-'),
                     TextColumn::make('result_document')->label('Documento de resultado')->toggleable()->default('-')
-                    ->formatStateUsing(fn ($record) => $record->result_document ? 'Ver Informe': '-')
-                    ->url(fn( $record) => $record->result_document ? route('ope.service-request.read-documents', ['base64' => base64_encode('code='.$record->code)]) : null),
+                        ->formatStateUsing(fn($record) => $record->result_document ? 'Ver Informe' : '-')
+                        ->url(fn($record) => $record->result_document ? route('ope.service-request.read-documents', ['base64' => base64_encode('code=' . $record->code)]) : null),
                     TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')
                 ]
             )
             ->filters([
                 Filter::make('created_at')
-                ->form([
-                    Forms\Components\DatePicker::make('created_from')->label('Solicitado desde'),
-                    Forms\Components\DatePicker::make('created_until')->label('Solicitado hasta')->default(now()),
-                ])
-                ->query(function (Builder $query, array $data): Builder {
-                    return $query
-                        ->when(
-                            $data['created_from'],
-                            fn (Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
-                        )
-                        ->when(
-                            $data['created_until'],
-                            fn (Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
-                        );
-                })
+                    ->form([
+                        Forms\Components\DatePicker::make('created_from')->label('Solicitado desde'),
+                        Forms\Components\DatePicker::make('created_until')->label('Solicitado hasta')->default(now()),
+                    ])
+                    ->query(function (Builder $query, array $data): Builder {
+                        return $query
+                            ->when(
+                                $data['created_from'],
+                                fn(Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
+                            )
+                            ->when(
+                                $data['created_until'],
+                                fn(Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
+                            );
+                    })
             ])
             ->bulkActions([
                 BulkAction::make('export')
@@ -121,19 +114,19 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
             ])
             ->actions([
                 Action::make('edit')
-                ->label('editar')
-                ->icon('heroicon-o-pencil')
-                ->color('primary')
-                ->url(fn ($record): string => route('ope.service-request.edit', $record->id))
-                ->hidden(fn ($record): bool => $record->status !== 'Pendiente'),
+                    ->label('editar')
+                    ->icon('heroicon-o-pencil')
+                    ->color('primary')
+                    ->url(fn($record): string => route('ope.service-request.edit', $record->id))
+                    ->hidden(fn($record): bool => $record->status !== 'Pendiente'),
                 Action::make('cancel')
-                ->label('cancelar')
-                ->requiresConfirmation()
-                ->icon('heroicon-o-x-circle')
-                ->color('primary')
-                // ->url(fn ($record): string => route('ope.service-request.edit', $record->id))
-                ->hidden(fn ($record): bool => $record->status !== 'Pendiente')
-                ->action(fn ($record) => $record->update(['status' => 'Cancelada por el cliente']))
+                    ->label('cancelar')
+                    ->requiresConfirmation()
+                    ->icon('heroicon-o-x-circle')
+                    ->color('primary')
+                    // ->url(fn ($record): string => route('ope.service-request.edit', $record->id))
+                    ->hidden(fn($record): bool => $record->status !== 'Pendiente')
+                    ->action(fn($record) => $record->update(['status' => 'Cancelada por el cliente']))
             ]);
     }
 

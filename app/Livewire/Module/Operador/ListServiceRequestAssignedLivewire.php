@@ -54,8 +54,8 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
             "9d114ce6-5c6e-4f76-98f7-87f1923ad91f"
         ];
         $query = ServiceRequest::query()
-            //->where('user_operador_id', Auth::user()->id)
-            ->whereIn('status', ['En proceso', 'Intensificada','Pendiente']);
+            ->where('user_operador_id', Auth::user()->id)
+            ->whereIn('status', ['En proceso', 'Intensificada', 'Pendiente']);
 
         return $query;
     }

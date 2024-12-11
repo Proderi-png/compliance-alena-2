@@ -118,38 +118,8 @@
 
                 @can('operador.service')
                     <li>
-                        <x-nav-link :href="route('ope.statistics.vetting')" :active="request()->routeIs('ope.statistics.vetting')" class="flex gap-4">
-                            <span class="flex-1">{{ __('Vetting') }}</span>
-                        </x-nav-link>
-                    </li>
-                    <li>
                         <x-nav-link :href="route('ope.statistics.duediligences')" :active="request()->routeIs('ope.statistics.duediligences')" class="flex gap-4">
                             <span class="flex-1">{{ __('Debida Diligencias') }}</span>
-                        </x-nav-link>
-                    </li>
-                    <li>
-                        <x-nav-link :href="route('ope.statistics.visit')" :active="request()->routeIs('ope.statistics.visit')" class="flex gap-4">
-                            <span class="flex-1">{{ __('visitas domiciliarias') }}</span>
-                        </x-nav-link>
-                    </li>
-                    <li>
-                        <x-nav-link :href="route('ope.statistics.polygraphy')" :active="request()->routeIs('ope.statistics.polygraphy')" class="flex gap-4">
-                            <span class="flex-1">{{ __('poligrafias') }}</span>
-                        </x-nav-link>
-                    </li>
-                    <li>
-                        <x-nav-link :href="route('ope.statistics.study')" :active="request()->routeIs('ope.statistics.study')" class="flex gap-4">
-                            <span class="flex-1">{{ __('estudio de confiabilidad') }}</span>
-                        </x-nav-link>
-                    </li>
-                    <li>
-                        <x-nav-link :href="route('ope.statistics.analisis')" :active="request()->routeIs('ope.statistics.analisis')" class="flex gap-4">
-                            <span class="flex-1">{{ __('analsis financiero') }}</span>
-                        </x-nav-link>
-                    </li>
-                    <li>
-                        <x-nav-link :href="route('ope.statistics.investigations')" :active="request()->routeIs('ope.statistics.investigations')" class="flex gap-4">
-                            <span class="flex-1">{{ __('investigaciones') }}</span>
                         </x-nav-link>
                     </li>
                 @endcan

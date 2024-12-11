@@ -29,15 +29,7 @@ class DueDiligences extends Component
         'En proceso'                        => '#fc8181',
         'Realizada'                         => '#fc8181',
         'Cancelada'                         => '#fc8181',
-        'No se presento'                    => 'f6ad55',
-        'Vetting realizado'                 => '#90cdf4',
-        'Poligrafia agendada'               => '#66DA26',
-        'Poligrafia realizada'              => '#90cdf4',
-        'Poligrafia reprogramada'           => 'f6ad55',
-        'Cancelada por el cliente'          => '#90cdf4',
-        'Visita domiciliaria agendada'      => 'f6ad55',
-        'Visita domiciliaria cancelada'     => '#fc8181',
-        'Visita domiciliaria reprogramada'  => 'f6ad55',
+        'Intensificada'                    => 'f6ad55',
     ];
 
 
@@ -80,8 +72,8 @@ class DueDiligences extends Component
 
     public function render()
 {
-    // Obtener solo los registros del servicio "Vetting"
-    $Vetting = ServiceRequestModel::when($this->estado ?? null, function ($query) {
+    // Obtener solo los registros del servicio "DueDiligences"
+    $DueDiligences = ServiceRequestModel::when($this->estado ?? null, function ($query) {
         $query->where('status', $this->estado);
     })
     ->when($this->Concepto ?? null, function ($query) {
@@ -97,27 +89,27 @@ class DueDiligences extends Component
     ->get();
 
     // Agrupar los registros de Vetting por año y Mes
-    $Mes = $Vetting->groupBy(function($item) {
+    $Mes = $DueDiligences->groupBy(function($item) {
         return $item->created_at->format('Y-M');
     });
 
     // Agrupar los registros de Vetting por Mes y Dia
-    $Grouped = $Vetting->groupBy(function($item) {
+    $Grouped = $DueDiligences->groupBy(function($item) {
         return $item->created_at->format('M-d');
     });
 
     // Agrupar los registros de Vetting por Concepto
-    $Concept = $Vetting->groupBy(function($item) {
+    $Concept = $DueDiligences->groupBy(function($item) {
         return $item->result;
     });
 
     // Agrupar los registros de Vetting por Cliente
-    $Cliente = $Vetting->groupBy(function($item) {
+    $Cliente = $DueDiligences->groupBy(function($item) {
         return $item->user->company->name;
     });
 
     // Agrupar los registros de Vetting por Estado
-    $Status = $Vetting->groupBy(function($item) {
+    $Status = $DueDiligences->groupBy(function($item) {
         return $item->status;
     });
 

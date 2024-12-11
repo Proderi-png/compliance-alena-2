@@ -11,11 +11,7 @@
                 </x-button-href>
             </x-content.card-header>
         @endcan
-
-
-
         <livewire:Admin.Clients.ClientsLivewire lazy/>
-
     </x-content.section>
 
 </x-app-layout>
