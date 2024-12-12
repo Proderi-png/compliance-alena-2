@@ -71,17 +71,16 @@ class ServiceRequestController extends Controller
     public function operador_assigned()
     {
         $requestsInProcess = ServiceRequests::countwhereNotIn( ['Pendiente', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento','Intensificada'],'user_operador_id', Auth::user()->id);
-        $requestsMade = ServiceRequests::countStatus('Realizado');
         $requestsdbi = ServiceRequests::countStatusIn(['Intensificada'],'user_operador_id',Auth::user()->id);
         $canceledRequests = ServiceRequests::countStatusIn( ['Cancelada', 'Cancelada por el cliente'], 'user_operador_id', Auth::user()->id);
-        return view('module.operador.assigned',compact( 'requestsInProcess', 'requestsMade', 'canceledRequests','requestsdbi'));
+        return view('module.operador.assigned',compact( 'requestsInProcess', 'canceledRequests','requestsdbi'));
     }
 
 
 
     public function operador_finished()
     {
-        $requestsMade = ServiceRequests::countStatus('Realizado');
+        $requestsMade = ServiceRequests::countStatusIn(['Realizado'],'user_operador_id',Auth::user()->id);
         $canceledRequests = ServiceRequests::countStatusIn( ['Cancelada', 'Cancelada por el cliente'], 'user_operador_id', Auth::user()->id);
         return view('module.operador.finished',compact('requestsMade','canceledRequests'));
     }
@@ -135,36 +134,31 @@ class ServiceRequestController extends Controller
     public function readDocuments($base64)
     {
         // Obtener la información del navegador
-        $ipAddress = request()->ip();
-        $device = Browser::deviceType();
-        $browser = Browser::browserName();
+    $ipAddress = request()->ip();
+    $device = Browser::deviceType();
+    $browser = Browser::browserName();
 
-        // Decodificar string en base64
-        $data = $this->getParamsBase64($base64);
+    // Decodificar string en base64
+    $data = $this->getParamsBase64($base64);
 
-        $url = ServiceRequests::urlResultBycode($data['code']);
+    $url = ServiceRequests::urlResultBycode($data['code']);
 
-        if(!$url?->result_document || !$url)
-        {
-            return abort(404, 'No se encontro Documento, por favor valide si la url este correcta');
-        }
-
-        ReadDocuments::create([
-            'service_request_id' => $url->id,
-            'ip_address' => $ipAddress,
-            'browser' => $browser,
-            'device' => $device,
-        ]);
-
-        if (filter_var($url->result_document, FILTER_VALIDATE_URL) !== false) {
-            return Redirect::to($url->result_document);
-        } else {
-            return StorageService::download(["file" =>$url->result_document]);
-        }
-
-
-
+    if (!$url?->result_document || !$url) {
         return abort(404, 'No se encontro Documento, por favor valide si la url este correcta');
+    }
+
+    ReadDocuments::create([
+        'service_request_id' => $url->id,
+        'ip_address' => $ipAddress,
+        'browser' => $browser,
+        'device' => $device,
+    ]);
+
+    if (filter_var($url->result_document, FILTER_VALIDATE_URL) !== false) {
+        return Redirect::to($url->result_document);
+    } else {
+        return StorageService::download(["file" => $url->result_document]);
+    }
     }
 
     public function sendComments($base64)

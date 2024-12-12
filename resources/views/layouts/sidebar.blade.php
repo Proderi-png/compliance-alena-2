@@ -135,13 +135,20 @@
         @endcanany
 
         @can('Oficial de Cumplimiento')
-        <x-nav-collapsible :title="'Estadisticas'" :active="request()->routeIs('ope.statistics.*')">
-            <li>
-                <x-nav-link :href="route('ope.statistics.duediligences')" :active="request()->routeIs('ope.statistics.duediligences')" class="flex gap-4">
-                    <span class="flex-1">{{ __('Debida Diligencias') }}</span>
-                </x-nav-link>
-            </li>
-        </x-nav-collapsible>
+            <x-nav-collapsible :title="'Estadisticas'" :active="request()->routeIs('ope.statistics.*')">
+                <li>
+                    <x-nav-link :href="route('ope.statistics.duediligences')" :active="request()->routeIs('ope.statistics.duediligences')" class="flex gap-4">
+                        <span class="flex-1">{{ __('Debida Diligencias') }}</span>
+                    </x-nav-link>
+                </li>
+            </x-nav-collapsible>
+            <x-nav-collapsible :title="'Informes'" :active="request()->routeIs('ope.reports.*')">
+                <li>
+                    <x-nav-link :href="route('ope.reports.generar')" :active="request()->routeIs('ope.reports.generar')" class="flex gap-4">
+                        <span class="flex-1">{{ __('Generar') }}</span>
+                    </x-nav-link>
+                </li>
+            </x-nav-collapsible>
         @endcan
 
         @canany(['root', 'operador.service', 'contador', 'administrativo', 'admin', 'management'])

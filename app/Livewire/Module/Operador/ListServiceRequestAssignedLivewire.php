@@ -13,6 +13,7 @@ use App\Mail\Operador\NotificationVisitMail;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Builder;
+use Filament\Forms\Components\Textarea;
 
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -278,9 +279,8 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             return $get('vinculo') === 'archivo' && $get('status') === 'Realizado';
                         }),
 
-                    RichEditor::make('comments')
+                    textarea::make('comments')
                         ->label('observaciones')
-                        ->toolbarButtons([])
                         ->visible(function (Get $get) {
                             return $get('vinculo') === 'archivo' || $get('vinculo') === 'url' && $get('status') === 'Realizado' || $get('status') === 'Intensificada';
                         }),
@@ -294,7 +294,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             return $get('status') === 'Cancelada';
                         })
                 ];
-            case 'Intencificada':
+            case 'Intensificada':
                 return [
                     Select::make('status')
                         ->label('Cambio de estado')
@@ -385,6 +385,68 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
     {
         switch ($record->status) {
             case 'En proceso':
+                if ($data['status'] == 'Realizado') {
+                    if ($data['vinculo'] == 'url') {
+                        $link = $data['url'];
+                        $service = $record->update([
+                            'status' => 'Realizado',
+                            'result' => $data['concepto'],
+                            'operador_to_customer_comment' => $data['comments'],
+                            'result_document' => $link,
+                            'status_accounting' => 'Por facturar',
+                            'date_end_service' => now()
+                        ]);
+
+                        $this->dispatch('alert', [
+                            'title' => 'Gracias!',
+                            'text' => 'Cambio guardado exitosamente.',
+                            'icon' => 'success'
+                        ]);
+
+                    } else {
+                        $folderPath = 'CLIENTES/' . $record->user->company->name . "/" . date('Y') . "/" . date('m') . "/" . $record->name_of_the_evaluated;
+                        $link = ServiceRequests::uploadFile($data['archivo'], $folderPath);
+                        $service = $record->update([
+                            'status' => 'Realizado',
+                            'result' => $data['concepto'],
+                            'result_document' => array_values($link)[0],
+                            'status_accounting' => 'Por facturar',
+                            'date_end_service' => now()
+                        ]);
+                        $this->dispatch('alert', [
+                            'title' => 'Gracias!',
+                            'text' => 'Cambio guardado exitosamente.',
+                            'icon' => 'success'
+                        ]);
+                    }
+                    Mail::queue(new NotificationResultMail($record->code, $record));
+                } elseif ($data['status'] == "Cancelada") {
+                    $service = $record->update([
+                        'status' => 'Cancelada',
+                        'operador_to_customer_comment' => $data['comments']
+                    ]);
+                    $this->dispatch('alert', [
+                        'title' => 'Gracias!',
+                        'text' => 'Cambio guardado exitosamente.',
+                        'icon' => 'success'
+                    ]);
+                    Mail::queue(new NotificationStatusProcessMail($record->code, $record));
+
+                } elseif ($data['status'] == "Intensificada") {
+                    $service = $record->update([
+                        'status' => 'Intensificada',
+                        'operador_to_customer_comment' => $data['comments']
+                    ]);
+                    $this->dispatch('alert', [
+                        'title' => 'Gracias!',
+                        'text' => 'Cambio guardado exitosamente.',
+                        'icon' => 'success'
+                    ]);
+                    Mail::queue(new NotificationStatusProcessMail($record->code, $record));
+
+                }
+                break;
+            case 'Intensificada':
                 if ($data['status'] == 'Realizado') {
                     if ($data['vinculo'] == 'url') {
                         $link = $data['url'];
