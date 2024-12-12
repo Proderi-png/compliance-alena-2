@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 use App\Services\SharePointService;
 use Illuminate\Support\Facades\Storage;
 use App\Services\StorageService;
-
+use Illuminate\Support\Facades\Log;
 
 
 
@@ -94,6 +94,7 @@ class ServiceRequests
 
     public static function uploadFile($arrayfile, $folderPath, $serviceStorage = "default")
     {
+        Log::info('llamada al uploadfile');
         $storage = new StorageService(
             $arrayfile,
             $folderPath,

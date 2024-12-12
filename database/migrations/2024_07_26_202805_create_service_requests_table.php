@@ -43,6 +43,7 @@ return new class extends Migration
             $table->longText('operador_to_supplier_comment')->nullable()->comment('Comnentario del operador al proveedor');
             $table->longText('operador_to_customer_comment')->nullable()->comment('Comnentario del operador al cliente');
             $table->json('formats')->nullable()->comment('Documentos de formatos');
+            $table->json('members')->nullable()->comment('Miembros adicionales');
             $table->enum('result',[
                 'Favorable',
                 'Desfavorable',

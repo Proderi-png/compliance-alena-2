@@ -11,7 +11,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Contracts\View\View;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Checkbox;
-
+use Filament\Forms\Components\Repeater;
 use Filament\Forms;
 use Illuminate\Support\Str;
 use Illuminate\Support\Arr;
@@ -23,12 +23,12 @@ use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Textarea;
 use Illuminate\Support\Facades\Storage;
-
+use Filament\Support\Enums\Alignment;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\FileUpload;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Filament\Forms\Components\CheckboxList;
-
+use Illuminate\Support\Facades\Log;
 use Filament\Forms\Get;
 
 use App\Models\ServiceRequestModel as ServiceRequest;
@@ -74,6 +74,8 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
     public $customer_comment = '';
     public $formats = [];
 
+    public $members =[];
+
     public $newServiceRequest;
     public $urlAPI = '';
 
@@ -107,34 +109,48 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 ->columns(2)
                 ->extraAttributes(['class' => 'bg-white'])
                 ->schema([
-                    TextInput::make('name_of_the_evaluated')
-                        ->label('Nombre del evaluado')
-                        ->rules(['required', 'regex:/^[a-zA-Z0-9\s\p{L}]+$/u', 'max:100'])
-                        ->required()
-                        ->reactive()
-                        ->dehydrateStateUsing(function ($state) {
-                            $this->name_of_the_evaluated = Str::title($state);
-                        }),
-
-                    TextInput::make('identification_number')
-                        ->label('Número de identificación')
-                        ->required()
-                        ->numeric()
-                        ->reactive(),
 
                     Select::make('type_document')
                         ->label('Tipo de documento')
                         ->options(['Cedula de Ciudadania' => 'Cedula de Ciudadania', 'NIT' => 'NIT', 'Permiso de Permanencia' => 'Permiso de Permanencia', 'Personas expuestas políticamente' => 'Personas expuestas políticamente'])
+                        ->reactive()
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
                                 'Debida Diligencia',
                             ], $get)
                         )
-                        ->reactive()
                         ->dehydrateStateUsing(function ($state) {
                             $this->type_document = Str::title($state);
                         }),
+
+                    TextInput::make('identification_number')
+                        ->label('Número de identificación')
+                        ->required()
+                        ->numeric()
+                        ->hidden(
+                            fn(Get $get) =>
+                            $this->validatesHidden([
+                                'Debida Diligencia',
+                            ], $get)
+                        )
+                        ->reactive(),
+
+                    TextInput::make('name_of_the_evaluated')
+                        ->label('Nombre del evaluado')
+                        ->rules(['required', 'regex:/^[a-zA-Z0-9\s\p{L}]+$/u', 'max:100'])
+                        ->hidden(
+                            fn(Get $get) =>
+                            $this->validatesHidden([
+                                'Debida Diligencia',
+                            ], $get)
+                        )
+                        ->required()
+                        ->reactive()
+                        ->dehydrateStateUsing(function ($state) {
+                            $this->name_of_the_evaluated = Str::title($state);
+                        }),
+
                     Select::make('person_type')
                         ->label('Tipo de Persona')
                         ->options(['Natural' => 'Natural', 'Juridica' => 'Juridica'])
@@ -176,83 +192,12 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
-                                'Poligrafia',
-                                'Visita domiciliaria',
-                                'Investigaciones',
-                                'Estudio de confiabilidad',
-                                'Estudio de seguridad',
+                                'Debida Diligencia',
                             ], $get)
                         )
                         ->reactive()
                         ->dehydrateStateUsing(function ($state) {
                             $this->workstation = Str::title($state);
-                        }),
-
-                    TextInput::make('phone_1')
-                        ->label('Celular')
-                        ->prefix('+57')
-                        ->numeric()
-                        ->required(
-                            fn(Get $get) =>
-                            $this->validatesRequired([
-                                'Poligrafia',
-                                'Visita domiciliaria',
-                                'Estudio de confiabilidad',
-                                'Estudio de seguridad'
-                            ], $get)
-                        )
-                        ->hidden(
-                            fn(Get $get) =>
-                            $this->validatesHidden([
-                                'Poligrafia',
-                                'Visita domiciliaria',
-                                'Investigaciones',
-                                'Estudio de confiabilidad',
-                                'Estudio de seguridad',
-                            ], $get)
-                        )
-                        ->reactive(),
-
-                    TextInput::make('phone_2')
-                        ->label('Teléfono')
-                        ->prefix('60x')
-                        ->tel()
-                        ->numeric()
-                        ->hidden(
-                            fn(Get $get) =>
-                            $this->validatesHidden([
-                                'Poligrafia',
-                                'Visita domiciliaria',
-                                'Investigaciones',
-                                'Estudio de confiabilidad',
-                                'Estudio de seguridad',
-                            ], $get)
-                        )
-                        ->reactive(),
-
-                    TextInput::make('address')
-                        ->label('Dirección')
-                        ->required(
-                            fn(Get $get) =>
-                            $this->validatesRequired([
-                                'Visita domiciliaria',
-                                'Estudio de confiabilidad',
-                                'Estudio de seguridad'
-                            ], $get)
-                        )
-                        ->hidden(
-                            fn(Get $get) =>
-                            $this->validatesHidden([
-                                'Poligrafia',
-                                'Visita domiciliaria',
-                                'Investigaciones',
-                                'Estudio de confiabilidad',
-                                'Estudio de seguridad',
-                            ], $get)
-                        )
-                        ->reactive()
-                        ->dehydrateStateUsing(function ($state) {
-                            $this->address = Str::title($state);
                         }),
 
                     TextInput::make('city')
@@ -269,20 +214,13 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         ->required(
                             fn(Get $get) =>
                             $this->validatesRequired([
-                                'Poligrafia',
-                                'Visita domiciliaria',
-                                'Estudio de confiabilidad',
-                                'Estudio de seguridad'
+                                'Debida Diligencia',
                             ], $get)
                         )
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
-                                'Poligrafia',
-                                'Visita domiciliaria',
-                                'Investigaciones',
-                                'Estudio de confiabilidad',
-                                'Estudio de seguridad',
+                                'Debida Diligencia',
                             ], $get)
                         )
                         ->reactive()
@@ -292,8 +230,34 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
 
                 ]),
 
+            Repeater::make('members')
+                ->label('Miembros Adicionales')
+                ->reactive()
+                ->hidden(fn(Get $get) =>
+                    $get('person_type') != 'Juridica')
+                ->schema([
+                    TextInput::make('name')
+                        ->label('Nombre Completo'),
+                    TextInput::make('identification_number')
+                        ->label('Numero de Identificacion'),
+                    Select::make('role')
+                        ->label('Rol')
+                        ->options([
+                            'representante legal ' => 'Representante legal ',
+                            'accionista ' => 'Accionista ',
+                            'junta directiva' => 'Junta directiva',
+                            'maximo organo' => 'Maximo organo',
+                            'apoderado' => 'Apoderado',
+                            'revisor fiscal' => 'Revisor fiscal',
+                        ])
+                ])
+                ->columns(3)
+                ->createItemButtonLabel('Agregar Miembro')
+                ->reorderable(false)
 
-           Card::make()
+                ->addActionAlignment(Alignment::Start),
+
+            Card::make()
                 ->schema([
                     Fieldset::make('Documentos')
                         ->columns(3)
@@ -306,7 +270,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                    return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
+                                    return (string) str( uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('identification_document_file-');
                                 })
                                 ->maxSize(5024)
                                 ->acceptedFileTypes([
@@ -318,7 +282,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
-                                ,
+                            ,
                             FileUpload::make('rut_file')
                                 ->label('RUT')
                                 ->disk('local')
@@ -326,7 +290,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                    return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('rut_file-');
                                 })
                                 ->maxSize(5024)
                                 ->acceptedFileTypes([
@@ -338,14 +302,14 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
-                               ,
+                            ,
                             FileUpload::make('chamber_commerce_file')
                                 ->label('Archivo de cámara de comercio')
                                 ->disk('local')
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                    return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('chamber_commerce_file-');
                                 })
                                 ->reactive()
                                 ->required(
@@ -362,7 +326,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
-                                ,
+                            ,
 
                             FileUpload::make('financial_state_file')
                                 ->label('Archivo de estado financiero')
@@ -370,7 +334,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                    return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('financial_state_file-');
                                 })
                                 ->reactive()
                                 ->required(
@@ -387,14 +351,14 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
-                               ,
+                            ,
                             FileUpload::make('shareholding_composition_file')
                                 ->label('Archivo de composición accionaria')
                                 ->disk('local')
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                    return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('shareholding_composition_file-');
                                 })
                                 ->maxSize(5024)
                                 ->acceptedFileTypes([
@@ -418,7 +382,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                    return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('statement_income_file-');
                                 })
                                 ->maxSize(5024)
                                 ->acceptedFileTypes([
@@ -441,7 +405,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                    return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('commercial_references_file-');
                                 })
                                 ->maxSize(5024)
                                 ->acceptedFileTypes([
@@ -464,7 +428,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                    return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('bank_certification_file-');
                                 })
                                 ->maxSize(5024)
                                 ->acceptedFileTypes([
@@ -485,11 +449,11 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->label('Archivo de formato de conocimiento')
                                 ->disk('local')
                                 ->reactive()
-                               ->required()
+                                ->required()
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                    return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('knowledge_format_file-');
                                 })
                                 ->maxSize(5024)
                                 ->acceptedFileTypes([
@@ -501,7 +465,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
-                                ,
+                            ,
 
                             FileUpload::make('other_file')
                                 ->label('Otros Archivos')
@@ -509,7 +473,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                    return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('other_file-');
                                 })
                                 ->maxSize(5024)
                                 ->acceptedFileTypes([
@@ -521,7 +485,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
-                                ,
+                            ,
 
 
                         ]),
@@ -591,6 +555,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
 
     public function savefile($file)
     {
+        Log::info($file);
         $folderPath = 'CONSULTORES/' . $this->newServiceRequest->user->company->name . "/" . date('Y') . "/" . date('m') . "/" . $this->name_of_the_evaluated . "/Formatos";
         $link = ServiceRequests::uploadFile($file, $folderPath);
         return $link;
@@ -604,11 +569,9 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
         $this->save();
         $fotmatos = $this->createjson();
         $this->newServiceRequest->update(['formats' => $fotmatos]);
-        Mail::queue(new NotificationNewMail($this->uniqid, $this->newServiceRequest));
+        //Mail::queue(new NotificationNewMail($this->uniqid, $this->newServiceRequest));
         DB::commit();
-
         $message = "Solicitud de servicio enviada con éxito.";
-
         return redirect()->route('ope.service-request.index')->with('success', $message);
     }
 
@@ -616,39 +579,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
     {
 
         $value = $this->type_service;
-
         $this->create($value);
-        $this->insertFormats();
-
-        switch ($value) {
-            case 'Poligrafia':
-
-                $this->newServiceRequest->polygraphRequest()->create([
-                    'type_of_test' => $this->type_of_test
-                ]);
-                break;
-            case 'Vetting':
-                $this->newServiceRequest->vettingRequest()->create([
-                    'cost_center' => $this->cost_center
-                ]);
-                break;
-
-            case 'Estudio de seguridad':
-                $this->newServiceRequest->vettingRequest()->create([
-                    'cost_center' => $this->cost_center
-                ]);
-                break;
-            case 'Estudio de confiabilidad':
-                $this->newServiceRequest->polygraphRequest()->create([
-                    'type_of_test' => $this->type_of_test
-                ]);
-
-                $this->newServiceRequest->vettingRequest()->create([
-                    'cost_center' => $this->cost_center
-                ]);
-                break;
-
-        }
 
     }
 
@@ -679,17 +610,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
             'city' => $this->city,
             'customer_comment' => $this->customer_comment,
             'status' => 'Pendiente',
-            'user_id' => Auth::user()->id
+            'user_id' => Auth::user()->id,
+            'members' =>$this->members
         ]);
     }
-
-    private function insertFormats()
-    {
-        $this->newServiceRequest->update([
-            'formats' => $this->formats
-        ]);
-    }
-
 
     private function validatesHidden(array $types_services, Get $get)
     {

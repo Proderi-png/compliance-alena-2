@@ -74,9 +74,6 @@ class NewMettingForm extends Component
                 'element' => 'assistant-message-added',
                 'msg' => 'Asistente añadido <i class="fa-solid fa-check"></i>'
             ]);
-            // $this->search = '';
-            // $this->openSearch = false;
-            // $this->searchAssistants = [];
         } else {
             $this->dispatch('showMessage', [
                 'element' => 'assistant-message-added',
@@ -117,7 +114,6 @@ class NewMettingForm extends Component
             'conclusions_and_commitments' => $this->conclusions_and_commitments,
             'company_id' => $this->customer,
             'user_id' => Auth::user()->id,
-            // 'status_id'    => '9d997a74-44a5-48a1-a4cd-0e561d9ad103'
             'status_id' => 1
         ]);
 
@@ -212,9 +208,6 @@ class NewMettingForm extends Component
             "performed_activities" => $this->performed_activities,
             "conclusions_and_commitments" => $this->conclusions_and_commitments,
         ];
-
-        // dd("Modo desarrollo activado", json_encode($this->dataForRequest));
-
         // Solicitud http a Power Automate
         $response = Http::post(
             'https://prod-11.brazilsouth.logic.azure.com:443/workflows/1628b706559e452a9059d779eda47123/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=IxVwZg_YX6C97e4p2kc7NVKtP4Ozzmi96y22QGoXZo0',

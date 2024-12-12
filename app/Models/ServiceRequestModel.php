@@ -18,6 +18,7 @@ class ServiceRequestModel extends Model
     use HasFactory;
     use HasUuids;
 
+
     protected $table = 'service_requests';
     protected $guarded = [];
 
@@ -29,6 +30,7 @@ class ServiceRequestModel extends Model
 
     protected $casts = [
         'formats' => 'array',
+        'members' => 'array',
     ];
 
 

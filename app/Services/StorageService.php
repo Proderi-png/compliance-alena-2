@@ -5,7 +5,7 @@ use App\Services\SharePointService;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Http;
 use Carbon\Carbon;
-
+use Illuminate\Support\Facades\Log;
 
 
 
@@ -309,6 +309,8 @@ class StorageService
 
     public function get()
     {
+        Log::info("get:");
+        Log::info($this->url);
         return $this->url;
     }
 }

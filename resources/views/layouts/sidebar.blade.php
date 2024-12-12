@@ -41,6 +41,20 @@
                     <span class="flex-1">{{ __('Solicitud de Debidas Diligencias') }}</span>
                 </x-nav-link>
             </li>
+            <x-nav-collapsible :title="'Estadisticas'" :active="request()->routeIs('ope.statistics.*')">
+                <li>
+                    <x-nav-link :href="route('ope.statistics.duediligences')" :active="request()->routeIs('ope.statistics.duediligences')" class="flex gap-4">
+                        <span class="flex-1">{{ __('Debida Diligencias') }}</span>
+                    </x-nav-link>
+                </li>
+            </x-nav-collapsible>
+            <x-nav-collapsible :title="'Informes'" :active="request()->routeIs('ope.reports.*')">
+                <li>
+                    <x-nav-link :href="route('ope.reports.generar')" :active="request()->routeIs('ope.reports.generar')" class="flex gap-4">
+                        <span class="flex-1">{{ __('Generar') }}</span>
+                    </x-nav-link>
+                </li>
+            </x-nav-collapsible>
         @endcan
 
         @can('Oficial de Cumplimiento')
@@ -66,41 +80,6 @@
                 <li>
                     <x-nav-link :href="route('operador.finished')" :active="request()->routeIs('operador.finished')" class="flex gap-4">
                         <span class="flex-1">{{ __('Solicitudes finalizadas') }}</span>
-                    </x-nav-link>
-                </li>
-            </x-nav-collapsible>
-        @endcan
-
-        @can('contador')
-            <x-nav-collapsible :title="'Contable'" :active="request()->routeIs('accountant.*')">
-                <li>
-                    <x-nav-link :href="route('accountant.unbilled')" :active="request()->routeIs('accountant.unbilled')" class="flex gap-4">
-                        <span class="flex-1">{{ __('Sin Facturar') }}</span>
-                    </x-nav-link>
-                </li>
-                <li>
-                    <x-nav-link :href="route('accountant.billed')" :active="request()->routeIs('accountant.billed')" class="flex gap-4">
-                        <span class="flex-1">{{ __('Facturados') }}</span>
-                    </x-nav-link>
-                </li>
-            </x-nav-collapsible>
-        @endcan
-
-        @can('administrativo')
-            <x-nav-collapsible :title="'Administrativo'" :active="request()->routeIs('administrative.*')">
-                <li>
-                    <x-nav-link :href="route('administrative.unbilled')" :active="request()->routeIs('administrative.unbilled')" class="flex gap-4">
-                        <span class="flex-1">{{ __('Sin pagar') }}</span>
-                    </x-nav-link>
-                </li>
-                <li>
-                    <x-nav-link :href="route('administrative.accounted')" :active="request()->routeIs('administrative.accounted')" class="flex gap-4">
-                        <span class="flex-1">{{ __('Contabilizado') }}</span>
-                    </x-nav-link>
-                </li>
-                <li>
-                    <x-nav-link :href="route('administrative.billed')" :active="request()->routeIs('administrative.billed')" class="flex gap-4">
-                        <span class="flex-1">{{ __('Pagados') }}</span>
                     </x-nav-link>
                 </li>
             </x-nav-collapsible>
