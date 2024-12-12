@@ -59,46 +59,8 @@
                     @endforeach
                 </select>
             </div>
-            <div class="" >
-                <label for="status_accounting" class="block text-sm font-medium text-gray-700">estado financiero</label>
-                <select id="status_accounting" wire:model="filters.status_accounting"
-                    class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
-                    <option value="" selected>Seleccionar</option>
-                    @foreach ($optionsStatusAccounting as $value)
-                    <option value="{{$value}}">{{$value}}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="" >
-                <label for="payment_supplier" class="block text-sm font-medium text-gray-700">estado proveedor</label>
-                <select id="payment_supplier" wire:model="filters.payment_supplier"
-                    class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
-                    <option value="" selected>Seleccionar</option>
-                    @foreach ($optionsPaymentSupplier as $value)
-                    <option value="{{$value}}">{{$value}}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="" >
-                <label for="provider_polygraphy" class="block text-sm font-medium text-gray-700">proveedor de poligrafia</label>
-                <select id="provider_polygraphy" wire:model="filters.provider_polygraphy"
-                    class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
-                    <option value="" selected>Seleccionar</option>
-                    @foreach ($provider_polygraphy as $key => $value )
-                        <option value="{{$key}}">{{$value}}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="" >
-                <label for="provider_visit" class="block text-sm font-medium text-gray-700">proveedor de visita</label>
-                <select id="provider_visit" wire:model="filters.provider_visit"
-                    class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
-                    <option value="" selected>Seleccionar</option>
-                    @foreach ($provider_visit as $key => $value )
-                        <option value="{{$key}}">{{$value}}</option>
-                    @endforeach
-                </select>
-            </div>
+
+
         @endif
 
     </div>
