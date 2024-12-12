@@ -81,12 +81,6 @@
                 <th>identificación</th>
                 <th>estado</th>
                 <th>concepto</th>
-                @if (Auth::user()->operador == 2)
-                    <th>empresa</th>
-                    <th>proveedor de visita</th>
-                    <th>proveedor de poligrafia</th>
-                @endif
-
                 <th>creado</th>
               </tr>
             </thead>
@@ -100,12 +94,6 @@
                             <td>{{$item->identification_number}}</td>
                             <td>{{$item->status}}</td>
                             <td>{{$item->result}}</td>
-                            @if (Auth::user()->operador == 2)
-                                <td>{{$item->companies}}</td>
-                                <td>{{$item->provider_visit_name}}</td>
-                                <td>{{$item->provider_polygraphy_name}}</td>
-                            @endif
-
                             <td>{{$item->created_at}}</td>
                         </tr>
                     @endforeach

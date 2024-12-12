@@ -154,31 +154,8 @@
         @canany(['root', 'operador.service', 'contador', 'administrativo', 'admin', 'management'])
             <x-nav-collapsible :title="'Informes'" :active="request()->routeIs('ope.reports.*')">
                 <li>
-                    @canany(['root', 'management'])
-                        <x-nav-link :href="route('ope.reports.general')" :active="request()->routeIs('ope.reports.general')" class="flex gap-4">
-                            <span class="flex-1">{{ __('General') }}</span>
-                        </x-nav-link>
-                    @endcanany
 
                     @can('operador.service')
-                        <x-nav-link :href="route('ope.reports.generar')" :active="request()->routeIs('ope.reports.generar')" class="flex gap-4">
-                            <span class="flex-1">{{ __('Generar') }}</span>
-                        </x-nav-link>
-                    @endcan
-
-                    @can('contador')
-                        <x-nav-link :href="route('ope.reports.accountant')" :active="request()->routeIs('ope.reports.accountant')" class="flex gap-4">
-                            <span class="flex-1">{{ __('Generar') }}</span>
-                        </x-nav-link>
-                    @endcan
-
-                    @can('administrativo')
-                        <x-nav-link :href="route('ope.reports.administrative')" :active="request()->routeIs('ope.reports.administrative')" class="flex gap-4">
-                            <span class="flex-1">{{ __('Generar') }}</span>
-                        </x-nav-link>
-                    @endcan
-
-                    @can('admin')
                         <x-nav-link :href="route('ope.reports.generar')" :active="request()->routeIs('ope.reports.generar')" class="flex gap-4">
                             <span class="flex-1">{{ __('Generar') }}</span>
                         </x-nav-link>
@@ -198,7 +175,6 @@
                 @endcan
             </x-nav-collapsible>
         @endcan
-
 
         @canany(['root', 'root.user.index', 'operador.provider.index', 'operador.client.index'])
             <x-nav-collapsible :title="'Configuración'" :active="request()->routeIs('admin.*')">

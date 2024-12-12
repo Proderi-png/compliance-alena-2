@@ -58,9 +58,6 @@ class GenerarReports extends Component
         if(Auth::user()->operador == 2)
             $this->filters['operador'] = Auth::user()->id;
             $this->companies                = CompaniesModel::select('id','name')->whereNotIn('id', [Auth::user()->company_id] )->get()->pluck('name','id')->toArray();
-            $this->provider_polygraphy      = ProviderModel::select( 'id','name')->where('status', ProviderModel::ACTIVE)->whereRaw("services REGEXP '.*\"Poligrafia\".*'")->get()->pluck('name','id')->toArray();
-            $this->provider_visit           = ProviderModel::select( 'id','name')->where('status', ProviderModel::ACTIVE)->whereRaw("services REGEXP '.*\"Visita domiciliaria\".*'")->get()->pluck('name','id')->toArray();
-            // $this->optionsOperador          = User::select('id','name','lastname')->where('operador', 2)->get()->pluck('full_name','id')->toArray();
             $this->optionsOperador          = (Auth::user()->roles[0]->name == 'Operador') ? [Auth::user()->id => Auth::user()->full_name] : User::select('id','name','lastname')->where('operador', 2)->get()->pluck('full_name','id')->toArray();
     }
 
