@@ -346,10 +346,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('financial_state_file-');
                                 })
                                 ->reactive()
-                                ->required(
-                                    fn(Get $get) =>
-                                    $get('person_type') == 'Juridica'
-                                )
                                 ->maxSize(5024)
                                 ->acceptedFileTypes([
                                     'application/pdf',
@@ -383,7 +379,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                             FileUpload::make('statement_income_file')
                                 ->label('Archivo de declaración de renta')
                                 ->disk('local')
-                                ->required()
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
