@@ -568,7 +568,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
         $this->save();
         $fotmatos = $this->createjson();
         $this->newServiceRequest->update(['formats' => $fotmatos]);
-        //Mail::queue(new NotificationNewMail($this->uniqid, $this->newServiceRequest));
+        Mail::queue(new NotificationNewMail($this->uniqid, $this->newServiceRequest));
         DB::commit();
         $message = "Solicitud de servicio enviada con éxito.";
         return redirect()->route('ope.service-request.index')->with('success', $message);
