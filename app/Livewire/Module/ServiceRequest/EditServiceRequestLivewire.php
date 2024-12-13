@@ -241,16 +241,20 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
 
                 ]),
 
-            Repeater::make('members')
+                Repeater::make('members')
                 ->label('Miembros Adicionales')
                 ->reactive()
                 ->hidden(fn(Get $get) =>
                     $get('person_type') != 'Juridica')
                 ->schema([
-                    TextInput::make('name')
-                        ->label('Nombre Completo'),
+
+                        Select::make('type_document')
+                        ->label('Tipo de Documento')
+                        ->options(['Cedula de Ciudadania' => 'Cedula de Ciudadania', 'NIT' => 'NIT', 'Permiso de Permanencia' => 'Permiso de Permanencia', 'Personas expuestas políticamente' => 'Personas expuestas políticamente']),
                     TextInput::make('identification_number')
                         ->label('Numero de Identificacion'),
+                        TextInput::make('name')
+                        ->label('Nombre Completo'),
                     Select::make('role')
                         ->label('Rol')
                         ->options([
@@ -262,7 +266,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                             'revisor fiscal' => 'Revisor fiscal',
                         ])
                 ])
-                ->columns(3)
+                ->columns(4)
                 ->createItemButtonLabel('Agregar Miembro')
                 ->reorderable(false)
                 ->default($this->members)

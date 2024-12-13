@@ -236,10 +236,14 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 ->hidden(fn(Get $get) =>
                     $get('person_type') != 'Juridica')
                 ->schema([
-                    TextInput::make('name')
-                        ->label('Nombre Completo'),
+
+                        Select::make('type_document')
+                        ->label('Tipo de Documento')
+                        ->options(['Cedula de Ciudadania' => 'Cedula de Ciudadania', 'NIT' => 'NIT', 'Permiso de Permanencia' => 'Permiso de Permanencia', 'Personas expuestas políticamente' => 'Personas expuestas políticamente']),
                     TextInput::make('identification_number')
                         ->label('Numero de Identificacion'),
+                        TextInput::make('name')
+                        ->label('Nombre Completo'),
                     Select::make('role')
                         ->label('Rol')
                         ->options([
@@ -251,7 +255,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             'revisor fiscal' => 'Revisor fiscal',
                         ])
                 ])
-                ->columns(3)
+                ->columns(4)
                 ->createItemButtonLabel('Agregar Miembro')
                 ->reorderable(false)
                 ->addActionAlignment(Alignment::Start),
