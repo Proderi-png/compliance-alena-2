@@ -55,7 +55,7 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
             ->defaultSort('created_at', 'desc')
             ->columns(
                 [
-                    TextColumn::make('code')->label('Código')->sortable()->searchable()->toggleable(),
+                    TextColumn::make('code')->label('Código')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('type_service')->label('Tipo de servicio')->sortable()->searchable()->toggleable(),
                     TextColumn::make('type_document')->label('Tipo de documento')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('name_of_the_evaluated')->label('Nombre del evaluado')->sortable()->searchable()->toggleable(),
