@@ -550,19 +550,8 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
     public function submit()
     {
         $this->form->getState();
-
         $this->save();
-
-        if ($this->is_combo_services == true) {
-            $message = "Solicitud de servicio actualizada con éxito.";
-        } else {
-            $countServices = count($this->type_service);
-            if ($countServices == 1) {
-                $message = "Solicitud de servicio actualizada con éxito.";
-            } else {
-                $message = "$countServices solicitudes actualizadas con éxito.";
-            }
-        }
+         $message = "Solicitud de servicio actualizada con éxito.";
         return redirect()->route('ope.service-request.index')->with('success', $message);
     }
 
