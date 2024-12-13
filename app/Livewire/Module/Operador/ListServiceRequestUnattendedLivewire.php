@@ -142,12 +142,12 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
                         ['record' => $record],
                     ))->modalSubmitAction(false)->modalCancelAction(fn (StaticAction $action) => $action->label('Cerrar')),
 
-                    Action::make('edit')
-                        ->label('editar')
-                        ->icon('heroicon-o-pencil')
-                        ->color('primary')
-                        ->url(fn ($record): string => route('ope.service-request.edit', $record->id))
-                        ->hidden(fn ($record): bool => $record->status !== 'Pendiente'),
+                    // Action::make('edit')
+                    //     ->label('editar')
+                    //     ->icon('heroicon-o-pencil')
+                    //     ->color('primary')
+                    //     ->url(fn ($record): string => route('ope.service-request.edit', $record->id))
+                    //     ->hidden(fn ($record): bool => $record->status !== 'Pendiente'),
 
                     Action::make('cancel')
                     ->label('cancelar')
@@ -170,7 +170,7 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
 
 
                 ])
-   
+
 
             ]);
     }

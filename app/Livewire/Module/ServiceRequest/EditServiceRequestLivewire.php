@@ -21,6 +21,8 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\CheckboxList;
+use Filament\Forms\Components\Repeater;
+use Filament\Support\Enums\Alignment;
 use App\Services\CompaniesService;
 
 use Filament\Forms\Get;
@@ -64,6 +66,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
     public $counterparty = "";
     public $type_document = '';
     public $person_type = '';
+    public $members =[];
 
     public $newServiceRequest;
     public $urlAPI = '';
@@ -73,14 +76,11 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
     public function mount($id)
     {
         $this->serviceRequest   = ServiceRequests::getServiceRequest($id);
-        $is_combo_services      = ($this->serviceRequest->type_service == "Estudio de seguridad" || $this->serviceRequest->type_service == "Estudio de confiabilidad") ? true : false;
         $this->uniqid           = $this->serviceRequest->code;
 
 
         $this->form->fill([
-            'is_combo_services'         => $is_combo_services,
-            'type_service'              => [$this->serviceRequest->type_service],
-            'type_combo'                => $this->serviceRequest->type_service,
+            'type_service'              => $this->serviceRequest->type_service,
             'name_of_the_evaluated'     => $this->serviceRequest->name_of_the_evaluated,
             'identification_number'     => $this->serviceRequest->identification_number,
             'workstation'               => $this->serviceRequest?->workstation,
@@ -94,6 +94,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
             'type_document'             => $this->serviceRequest->type_document,
             'person_type'               => $this->serviceRequest->person_type,
             'counterparty'              => $this->serviceRequest->counterparty,
+            'members' => $this->serviceRequest->members ?? [],
         ]);
     }
 
@@ -102,461 +103,400 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
         return [
 
             Card::make()
-            ->schema([
-                Radio::make('type_service')
-                    ->label('Tipo de servicio')
-                    ->reactive()
-                    ->options(function () {
-                        return Auth::user()->hasRole('Oficial de Cumplimiento')
-                            ? array('Debida Diligencia' => 'Debida Diligencia')
-                            : CompaniesService::pluckService(Auth::user()->company->id);
-                    })
-                    ->hint('Escoja los servicios necesarios, de forma individual.')
-                    ->hintIcon('heroicon-s-information-circle')
-                    ->required()
-            ]),
-        Fieldset::make('Información del evaluado')
-            ->columns(2)
-            ->extraAttributes(['class' => 'bg-white'])
-            ->schema([
-                TextInput::make('name_of_the_evaluated')
-                    ->label('Nombre del evaluado')
-                    ->rules(['required', 'regex:/^[a-zA-Z0-9\s\p{L}]+$/u', 'max:100'])
-                    ->required()
-                    ->reactive()
-                    ->dehydrateStateUsing(function ($state) {
-                        $this->name_of_the_evaluated = Str::title($state);
-                    }),
+                ->schema([
+                    Radio::make('type_service')
+                        ->label('Tipo de servicio')
+                        ->reactive()
+                        ->options(function () {
+                            return Auth::user()->hasRole('Oficial de Cumplimiento')
+                                ? array('Debida Diligencia' => 'Debida Diligencia')
+                                : CompaniesService::pluckService(Auth::user()->company->id);
+                        })
+                        ->hint('Escoja los servicios necesarios, de forma individual.')
+                        ->hintIcon('heroicon-s-information-circle')
+                        ->required()
+                ]),
+            Fieldset::make('Información del evaluado')
+                ->columns(2)
+                ->extraAttributes(['class' => 'bg-white'])
+                ->schema([
 
-                TextInput::make('identification_number')
-                    ->label('Número de identificación')
-                    ->required()
-                    ->numeric()
-                    ->reactive(),
+                    Select::make('type_document')
+                        ->label('Tipo de documento')
+                        ->options(['Cedula De Ciudadania' => 'Cedula de Ciudadania', 'Nit' => 'NIT', 'Permiso De Permanencia' => 'Permiso de Permanencia', 'Personas Expuestas Políticamente' => 'Personas expuestas políticamente'])
+                        ->reactive()
+                        ->hidden(
+                            fn(Get $get) =>
+                            $this->validatesHidden([
+                                'Debida Diligencia',
+                            ], $get)
+                        )
+                        ->dehydrateStateUsing(function ($state) {
+                            $this->type_document = Str::title($state);
+                        }),
 
-                Select::make('type_document')
-                    ->label('Tipo de documento')
-                    ->options(['Cedula De Ciudadania' => 'Cedula de Ciudadania', 'NIT' => 'NIT', 'Permiso De Permanencia' => 'Permiso de Permanencia', 'Personas Expuestas Políticamente' => 'Personas expuestas políticamente'])
-                    ->hidden(
-                        fn(Get $get) =>
-                        $this->validatesHidden([
-                            'Debida Diligencia',
-                        ], $get)
-                    )
-                    ->reactive()
-                    ->dehydrateStateUsing(function ($state) {
-                        $this->type_document = Str::title($state);
-                    }),
-                Select::make('person_type')
-                    ->label('Tipo de Persona')
-                    ->options(['Natural' => 'Natural', 'Juridica' => 'Juridica'])
-                    ->hidden(
-                        fn(Get $get) =>
-                        $this->validatesHidden([
-                            'Debida Diligencia',
-                        ], $get)
-                    )
-                    ->reactive()
-                    ->dehydrateStateUsing(function ($state) {
-                        $this->person_type = Str::title($state);
-                    }),
-                Select::make('counterparty')
-                    ->label('Contra Parte')
-                    ->options(['Proveedor' => 'proveedor', 'Cliente' => 'cliente', 'Empleado' => 'empleado', 'Accionista ' => 'accionista', 'Otros' => 'Otros'])
-                    ->hidden(
-                        fn(Get $get) =>
-                        $this->validatesHidden([
-                            'Debida Diligencia',
-                        ], $get)
-                    )
-                    ->reactive()
-                    ->dehydrateStateUsing(function ($state) {
-                        $this->counterparty = Str::title($state);
-                    }),
+                    TextInput::make('identification_number')
+                        ->label('Número de identificación')
+                        ->required()
+                        ->numeric()
+                        ->hidden(
+                            fn(Get $get) =>
+                            $this->validatesHidden([
+                                'Debida Diligencia',
+                            ], $get)
+                        )
+                        ->reactive(),
 
-                TextInput::make('Other')
-                    ->label('Otros')
-                    ->reactive()
-                    ->hidden(
-                        fn(Get $get) =>
-                        $get('counterparty') != 'Otros'
-                    ),
+                    TextInput::make('name_of_the_evaluated')
+                        ->label('Nombre del evaluado')
+                        ->rules(['required', 'regex:/^[a-zA-Z0-9\s\p{L}]+$/u', 'max:100'])
+                        ->hidden(
+                            fn(Get $get) =>
+                            $this->validatesHidden([
+                                'Debida Diligencia',
+                            ], $get)
+                        )
+                        ->required()
+                        ->reactive()
+                        ->dehydrateStateUsing(function ($state) {
+                            $this->name_of_the_evaluated = Str::title($state);
+                        }),
 
-                TextInput::make('workstation')
-                    ->label('Cargo')
-                    ->rules(['regex:/^[a-zA-Z0-9\s\p{L}]+$/u', 'max:100'])
-                    ->hidden(
-                        fn(Get $get) =>
-                        $this->validatesHidden([
-                            'Poligrafia',
-                            'Visita domiciliaria',
-                            'Investigaciones',
-                            'Estudio de confiabilidad',
-                            'Estudio de seguridad',
-                        ], $get)
-                    )
-                    ->reactive()
-                    ->dehydrateStateUsing(function ($state) {
-                        $this->workstation = Str::title($state);
-                    }),
+                    Select::make('person_type')
+                        ->label('Tipo de Persona')
+                        ->options(['Natural' => 'Natural', 'Juridica' => 'Juridica'])
+                        ->hidden(
+                            fn(Get $get) =>
+                            $this->validatesHidden([
+                                'Debida Diligencia',
+                            ], $get)
+                        )
+                        ->reactive()
+                        ->dehydrateStateUsing(function ($state) {
+                            $this->person_type = Str::title($state);
+                        }),
+                    Select::make('counterparty')
+                        ->label('Contra Parte')
+                        ->options(['Proveedor' => 'Proveedor', 'Cliente' => 'Cliente', 'Empleado' => 'Empleado', 'Accionista ' => 'Accionista', 'Otros' => 'Otros'])
+                        ->hidden(
+                            fn(Get $get) =>
+                            $this->validatesHidden([
+                                'Debida Diligencia',
+                            ], $get)
+                        )
+                        ->reactive()
+                        ->dehydrateStateUsing(function ($state) {
+                            $this->counterparty = Str::title($state);
+                        }),
 
-                TextInput::make('phone_1')
-                    ->label('Celular')
-                    ->prefix('+57')
-                    ->numeric()
-                    ->required(
-                        fn(Get $get) =>
-                        $this->validatesRequired([
-                            'Poligrafia',
-                            'Visita domiciliaria',
-                            'Estudio de confiabilidad',
-                            'Estudio de seguridad'
-                        ], $get)
-                    )
-                    ->hidden(
-                        fn(Get $get) =>
-                        $this->validatesHidden([
-                            'Poligrafia',
-                            'Visita domiciliaria',
-                            'Investigaciones',
-                            'Estudio de confiabilidad',
-                            'Estudio de seguridad',
-                        ], $get)
-                    )
-                    ->reactive(),
+                    TextInput::make('Other')
+                        ->label('Otros')
+                        ->reactive()
+                        ->hidden(
+                            fn(Get $get) =>
+                            $get('counterparty') != 'Otros'
+                        ),
 
-                TextInput::make('phone_2')
-                    ->label('Teléfono')
-                    ->prefix('60x')
-                    ->tel()
-                    ->numeric()
-                    ->hidden(
-                        fn(Get $get) =>
-                        $this->validatesHidden([
-                            'Poligrafia',
-                            'Visita domiciliaria',
-                            'Investigaciones',
-                            'Estudio de confiabilidad',
-                            'Estudio de seguridad',
-                        ], $get)
-                    )
-                    ->reactive(),
+                    TextInput::make('workstation')
+                        ->label('Cargo')
+                        ->rules(['regex:/^[a-zA-Z0-9\s\p{L}]+$/u', 'max:100'])
+                        ->hidden(
+                            fn(Get $get) =>
+                            $this->validatesHidden([
+                                'Debida Diligencia',
+                            ], $get)
+                        )
+                        ->reactive()
+                        ->dehydrateStateUsing(function ($state) {
+                            $this->workstation = Str::title($state);
+                        }),
 
-                TextInput::make('address')
-                    ->label('Dirección')
-                    ->required(
-                        fn(Get $get) =>
-                        $this->validatesRequired([
-                            'Visita domiciliaria',
-                            'Estudio de confiabilidad',
-                            'Estudio de seguridad'
-                        ], $get)
-                    )
-                    ->hidden(
-                        fn(Get $get) =>
-                        $this->validatesHidden([
-                            'Poligrafia',
-                            'Visita domiciliaria',
-                            'Investigaciones',
-                            'Estudio de confiabilidad',
-                            'Estudio de seguridad',
-                        ], $get)
-                    )
-                    ->reactive()
-                    ->dehydrateStateUsing(function ($state) {
-                        $this->address = Str::title($state);
-                    }),
+                    TextInput::make('city')
+                        ->label('Ciudad')
+                        ->rules(['required', 'regex:/^[a-zA-Z0-9\s\p{L}]+$/u', 'max:100'])
+                        ->datalist([
+                            'Barranquilla',
+                            'Santa Marta',
+                            'Valledupar',
+                            'Cartagena',
+                            'Medellin',
+                            'Bogóta',
+                        ])
+                        ->required(
+                            fn(Get $get) =>
+                            $this->validatesRequired([
+                                'Debida Diligencia',
+                            ], $get)
+                        )
+                        ->hidden(
+                            fn(Get $get) =>
+                            $this->validatesHidden([
+                                'Debida Diligencia',
+                            ], $get)
+                        )
+                        ->reactive()
+                        ->dehydrateStateUsing(function ($state) {
+                            $this->city = Str::title($state);
+                        }),
 
-                TextInput::make('city')
-                    ->label('Ciudad')
-                    ->rules(['required', 'regex:/^[a-zA-Z0-9\s\p{L}]+$/u', 'max:100'])
-                    ->datalist([
-                        'Barranquilla',
-                        'Santa Marta',
-                        'Valledupar',
-                        'Cartagena',
-                        'Medellin',
-                        'Bogóta',
-                    ])
-                    ->required(
-                        fn(Get $get) =>
-                        $this->validatesRequired([
-                            'Poligrafia',
-                            'Visita domiciliaria',
-                            'Estudio de confiabilidad',
-                            'Estudio de seguridad'
-                        ], $get)
-                    )
-                    ->hidden(
-                        fn(Get $get) =>
-                        $this->validatesHidden([
-                            'Poligrafia',
-                            'Visita domiciliaria',
-                            'Investigaciones',
-                            'Estudio de confiabilidad',
-                            'Estudio de seguridad',
-                        ], $get)
-                    )
-                    ->reactive()
-                    ->dehydrateStateUsing(function ($state) {
-                        $this->city = Str::title($state);
-                    }),
+                ]),
 
-            ]),
+            Repeater::make('members')
+                ->label('Miembros Adicionales')
+                ->reactive()
+                ->hidden(fn(Get $get) =>
+                    $get('person_type') != 'Juridica')
+                ->schema([
+                    TextInput::make('name')
+                        ->label('Nombre Completo'),
+                    TextInput::make('identification_number')
+                        ->label('Numero de Identificacion'),
+                    Select::make('role')
+                        ->label('Rol')
+                        ->options([
+                            'representante legal ' => 'Representante legal ',
+                            'accionista ' => 'Accionista ',
+                            'junta directiva' => 'Junta directiva',
+                            'maximo organo' => 'Maximo organo',
+                            'apoderado' => 'Apoderado',
+                            'revisor fiscal' => 'Revisor fiscal',
+                        ])
+                ])
+                ->columns(3)
+                ->createItemButtonLabel('Agregar Miembro')
+                ->reorderable(false)
+                ->default($this->members)
+                ->addActionAlignment(Alignment::Start),
 
-
-       Card::make()
-            ->schema([
-                Fieldset::make('Documentos')
-                    ->columns(3)
-                    ->extraAttributes(['class' => 'bg-white'])
-                    ->schema([
-                        FileUpload::make('identification_document_file')
-                            ->label('Documento de identidad')
-                            ->disk('local')
-                            ->required()
-                            ->visibility('public')
-                            ->directory('due_diligences')
-                            ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
-                            })
-                            ->maxSize(5024)
-                            ->acceptedFileTypes([
-                                'application/pdf',
-                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                'application/msword',
-                                'application/vnd.ms-excel',
-                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                'application/vnd.ms-powerpoint',
-                                'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                            ])
+            Card::make()
+                ->schema([
+                    Fieldset::make('Documentos')
+                        ->columns(3)
+                        ->extraAttributes(['class' => 'bg-white'])
+                        ->schema([
+                            FileUpload::make('identification_document_file')
+                                ->label('Documento de identidad')
+                                ->disk('local')
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                    return (string) str( uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('identification_document_file-');
+                                })
+                                ->maxSize(5024)
+                                ->acceptedFileTypes([
+                                    'application/pdf',
+                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                    'application/msword',
+                                    'application/vnd.ms-excel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                    'application/vnd.ms-powerpoint',
+                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                                ])
                             ,
-                        FileUpload::make('rut_file')
-                            ->label('RUT')
-                            ->disk('local')
-                            ->required()
-                            ->visibility('public')
-                            ->directory('due_diligences')
-                            ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
-                            })
-                            ->maxSize(5024)
-                            ->acceptedFileTypes([
-                                'application/pdf',
-                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                'application/msword',
-                                'application/vnd.ms-excel',
-                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                'application/vnd.ms-powerpoint',
-                                'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                            ])
-                           ,
-                        FileUpload::make('chamber_commerce_file')
-                            ->label('Archivo de cámara de comercio')
-                            ->disk('local')
-                            ->visibility('public')
-                            ->directory('due_diligences')
-                            ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
-                            })
-                            ->reactive()
-                            ->required(
-                                fn(Get $get) =>
-                                $get('person_type') == 'Juridica'
-                            )
-                            ->maxSize(5024)
-                            ->acceptedFileTypes([
-                                'application/pdf',
-                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                'application/msword',
-                                'application/vnd.ms-excel',
-                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                'application/vnd.ms-powerpoint',
-                                'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                            ])
+                            FileUpload::make('rut_file')
+                                ->label('RUT')
+                                ->disk('local')
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('rut_file-');
+                                })
+                                ->maxSize(5024)
+                                ->acceptedFileTypes([
+                                    'application/pdf',
+                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                    'application/msword',
+                                    'application/vnd.ms-excel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                    'application/vnd.ms-powerpoint',
+                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                                ])
+                            ,
+                            FileUpload::make('chamber_commerce_file')
+                                ->label('Archivo de cámara de comercio')
+                                ->disk('local')
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('chamber_commerce_file-');
+                                })
+                                ->reactive()
+                                ->maxSize(5024)
+                                ->acceptedFileTypes([
+                                    'application/pdf',
+                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                    'application/msword',
+                                    'application/vnd.ms-excel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                    'application/vnd.ms-powerpoint',
+                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                                ])
                             ,
 
-                        FileUpload::make('financial_state_file')
-                            ->label('Archivo de estado financiero')
-                            ->disk('local')
-                            ->visibility('public')
-                            ->directory('due_diligences')
-                            ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
-                            })
-                            ->reactive()
-                            ->required(
-                                fn(Get $get) =>
-                                $get('person_type') == 'Juridica'
-                            )
-                            ->maxSize(5024)
-                            ->acceptedFileTypes([
-                                'application/pdf',
-                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                'application/msword',
-                                'application/vnd.ms-excel',
-                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                'application/vnd.ms-powerpoint',
-                                'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                            ])
-                           ,
-                        FileUpload::make('shareholding_composition_file')
-                            ->label('Archivo de composición accionaria')
-                            ->disk('local')
-                            ->visibility('public')
-                            ->directory('due_diligences')
-                            ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
-                            })
-                            ->maxSize(5024)
-                            ->acceptedFileTypes([
-                                'application/pdf',
-                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                'application/msword',
-                                'application/vnd.ms-excel',
-                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                'application/vnd.ms-powerpoint',
-                                'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                            ])
-                            ->reactive()
-                            ->required(
-                                fn(Get $get) =>
-                                $get('person_type') == 'Juridica'
-                            ),
-                        FileUpload::make('statement_income_file')
-                            ->label('Archivo de declaración de renta')
-                            ->disk('local')
-                            ->required()
-                            ->visibility('public')
-                            ->directory('due_diligences')
-                            ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
-                            })
-                            ->maxSize(5024)
-                            ->acceptedFileTypes([
-                                'application/pdf',
-                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                'application/msword',
-                                'application/vnd.ms-excel',
-                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                'application/vnd.ms-powerpoint',
-                                'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                            ])
-                            ->reactive()
-                            ->required(
-                                fn(Get $get) =>
-                                $get('person_type') == 'Juridica'
-                            ),
-                        FileUpload::make('commercial_references_file')
-                            ->label('Archivo de referencias comerciales')
-                            ->disk('local')
-                            ->visibility('public')
-                            ->directory('due_diligences')
-                            ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
-                            })
-                            ->maxSize(5024)
-                            ->acceptedFileTypes([
-                                'application/pdf',
-                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                'application/msword',
-                                'application/vnd.ms-excel',
-                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                'application/vnd.ms-powerpoint',
-                                'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                            ])
-                            ->reactive()
-                            ->required(
-                                fn(Get $get) =>
-                                $get('person_type') == 'Juridica'
-                            ),
-                        FileUpload::make('bank_certification_file')
-                            ->label('Archivo de certificación bancaria')
-                            ->disk('local')
-                            ->visibility('public')
-                            ->directory('due_diligences')
-                            ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
-                            })
-                            ->maxSize(5024)
-                            ->acceptedFileTypes([
-                                'application/pdf',
-                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                'application/msword',
-                                'application/vnd.ms-excel',
-                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                'application/vnd.ms-powerpoint',
-                                'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                            ])
-                            ->reactive()
-                            ->required(
-                                fn(Get $get) =>
-                                $get('person_type') == 'Juridica'
-                            ),
-                        FileUpload::make('knowledge_format_file')
-                            ->label('Archivo de formato de conocimiento')
-                            ->disk('local')
-                            ->reactive()
-                           ->required()
-                            ->visibility('public')
-                            ->directory('due_diligences')
-                            ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
-                            })
-                            ->maxSize(5024)
-                            ->acceptedFileTypes([
-                                'application/pdf',
-                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                'application/msword',
-                                'application/vnd.ms-excel',
-                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                'application/vnd.ms-powerpoint',
-                                'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                            ])
+                            FileUpload::make('financial_state_file')
+                                ->label('Archivo de estado financiero')
+                                ->disk('local')
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('financial_state_file-');
+                                })
+                                ->reactive()
+                                ->required(
+                                    fn(Get $get) =>
+                                    $get('person_type') == 'Juridica'
+                                )
+                                ->maxSize(5024)
+                                ->acceptedFileTypes([
+                                    'application/pdf',
+                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                    'application/msword',
+                                    'application/vnd.ms-excel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                    'application/vnd.ms-powerpoint',
+                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                                ])
+                            ,
+                            FileUpload::make('shareholding_composition_file')
+                                ->label('Archivo de composición accionaria')
+                                ->disk('local')
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('shareholding_composition_file-');
+                                })
+                                ->maxSize(5024)
+                                ->acceptedFileTypes([
+                                    'application/pdf',
+                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                    'application/msword',
+                                    'application/vnd.ms-excel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                    'application/vnd.ms-powerpoint',
+                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                                ])
+                                ->reactive(),
+                            FileUpload::make('statement_income_file')
+                                ->label('Archivo de declaración de renta')
+                                ->disk('local')
+                                ->required()
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('statement_income_file-');
+                                })
+                                ->maxSize(5024)
+                                ->acceptedFileTypes([
+                                    'application/pdf',
+                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                    'application/msword',
+                                    'application/vnd.ms-excel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                    'application/vnd.ms-powerpoint',
+                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                                ])
+                                ->reactive(),
+                            FileUpload::make('commercial_references_file')
+                                ->label('Archivo de referencias comerciales')
+                                ->disk('local')
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('commercial_references_file-');
+                                })
+                                ->maxSize(5024)
+                                ->acceptedFileTypes([
+                                    'application/pdf',
+                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                    'application/msword',
+                                    'application/vnd.ms-excel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                    'application/vnd.ms-powerpoint',
+                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                                ])
+                                ->reactive(),
+                            FileUpload::make('bank_certification_file')
+                                ->label('Archivo de certificación bancaria')
+                                ->disk('local')
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('bank_certification_file-');
+                                })
+                                ->maxSize(5024)
+                                ->acceptedFileTypes([
+                                    'application/pdf',
+                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                    'application/msword',
+                                    'application/vnd.ms-excel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                    'application/vnd.ms-powerpoint',
+                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                                ])
+                                ->reactive(),
+                            FileUpload::make('knowledge_format_file')
+                                ->label('Archivo de formato de conocimiento')
+                                ->disk('local')
+                                ->reactive()
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('knowledge_format_file-');
+                                })
+                                ->maxSize(5024)
+                                ->acceptedFileTypes([
+                                    'application/pdf',
+                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                    'application/msword',
+                                    'application/vnd.ms-excel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                    'application/vnd.ms-powerpoint',
+                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                                ])
                             ,
 
-                        FileUpload::make('other_file')
-                            ->label('Otros Archivos')
-                            ->disk('local')
-                            ->visibility('public')
-                            ->directory('due_diligences')
-                            ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                return (string) str($this->uniqid . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('formato-');
-                            })
-                            ->maxSize(5024)
-                            ->acceptedFileTypes([
-                                'application/pdf',
-                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                'application/msword',
-                                'application/vnd.ms-excel',
-                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                'application/vnd.ms-powerpoint',
-                                'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                            ])
+                            FileUpload::make('other_file')
+                                ->label('Otros Archivos')
+                                ->disk('local')
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('other_file-');
+                                })
+                                ->maxSize(5024)
+                                ->acceptedFileTypes([
+                                    'application/pdf',
+                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                    'application/msword',
+                                    'application/vnd.ms-excel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                    'application/vnd.ms-powerpoint',
+                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                                ])
                             ,
 
 
-                    ]),
+                        ]),
 
 
-                Fieldset::make('Comentarios')
-                    ->columns(1)
-                    ->extraAttributes(['class' => 'bg-white'])
-                    ->schema([
-                        Textarea::make('customer_comment')
-                            ->label('Escriba su Comentario')
-                            ->rows(3)
-                            ->cols(3)
-                            ->minLength(2)
-                            ->maxLength(255)
-                            ->reactive(),
-                    ]),
+                    Fieldset::make('Comentarios')
+                        ->columns(1)
+                        ->extraAttributes(['class' => 'bg-white'])
+                        ->schema([
+                            Textarea::make('customer_comment')
+                                ->label('Escriba su Comentario')
+                                ->rows(3)
+                                ->cols(3)
+                                ->minLength(2)
+                                ->maxLength(255)
+                                ->reactive(),
+                        ]),
 
-            ])->hidden(
-                fn(Get $get) =>
-                $get('type_service') == [] &&
-                $get('type_combo') == ''
-            ),
+                ])->hidden(
+                    fn(Get $get) =>
+                    $get('type_service') == [] &&
+                    $get('type_combo') == ''
+                ),
 
         ];
     }
@@ -611,9 +551,8 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
     public function submit()
     {
         $this->form->getState();
+
         $this->save();
-        $fotmatos = $this->createjson();
-        $this->serviceRequest->update(['formats' => $fotmatos]);
 
         if ($this->is_combo_services == true) {
             $message = "Solicitud de servicio actualizada con éxito.";
@@ -630,78 +569,8 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
 
     private function save(): void
     {
-        if ($this->is_combo_services == true) {
-
-            if ($this->type_combo == "Estudio de seguridad") {
-
-                // Crear registro en la DB
-                $this->create($this->type_combo);
-
-
-                $this->serviceRequest->vettingRequest()->update([
-                    'cost_center' => $this->cost_center
-                ]);
-
-            } else if ($this->type_combo == "Estudio de confiabilidad") {
-                // Crear registro en la DB
-                $this->create($this->type_combo);
-
-
-                $this->serviceRequest->polygraphRequest()->update([
-                    'type_of_test' => $this->type_of_test
-                ]);
-
-                $this->serviceRequest->vettingRequest()->update([
-                    'cost_center' => $this->cost_center
-                ]);
-
-            }
-        }else {
-            $mapped = Arr::map($this->type_service, function ($value, $key) {
-                if ($value == "Poligrafia") {
-                    // Crear registro en la DB
-                    $this->create($value);
-
-
-                    $this->serviceRequest->polygraphRequest()->update([
-                        'type_of_test' => $this->type_of_test
-                    ]);
-
-                } else if ($value == "Vetting") {
-                    // Crear registro en la DB
-                    $this->serviceRequest->update([
-                        'type_service'              => $value,
-                        'name_of_the_evaluated'     => $this->name_of_the_evaluated,
-                        'identification_number'     => $this->identification_number,
-                        'customer_comment'          => $this->customer_comment,
-                    ]);
-
-                    $this->serviceRequest->vettingRequest()->update([
-                        'cost_center' => $this->cost_center
-                    ]);
-
-                } else if ($value == "Visita domiciliaria") {
-
-                    // Crear registro en la DB
-                    $this->create($value);
-
-
-                } else if ($value == "Análisis financiero") {
-
-                    // Crear registro en la DB
-                    $this->serviceRequest->update([
-                        'type_service'              => $value,
-                        'name_of_the_evaluated'     => $this->name_of_the_evaluated,
-                        'identification_number'     => $this->identification_number,
-                        'customer_comment'          => $this->customer_comment,
-                    ]);
-
-                } else if ($value == "Investigaciones") {
-                    // Crear registro en la DB
-                    $this->create($value);
-                }
-            });
-        };
+        $value = $this->type_service;
+        $this->create($value);
     }
 
 
@@ -710,6 +579,8 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
      */
     private function create($type_service)
     {
+        $fotmatos = $this->createjson();
+
         if ($this->counterparty != 'otros') {
 
             $contraparte = $this->counterparty;
@@ -733,7 +604,9 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
             'city' => $this->city,
             'customer_comment' => $this->customer_comment,
             'status' => 'Pendiente',
-            'user_id' => Auth::user()->id
+            'user_id' => Auth::user()->id,
+            'members' =>$this->members,
+            'formats' => $fotmatos
         ]);
     }
 
@@ -749,80 +622,12 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
      */
     private function validatesHidden($types_services, Get $get)
     {
-        $hide = 0;
-        $notHide = 0;
-
-        foreach ($types_services as $key => $value) {
-
-            if ($this->is_combo_services == false) {
-                /**
-                 * Verificar si existe el servicio en el array de servicios
-                 * seleccionados por el cliente
-                 */
-                if (in_array($value, $get('type_service'))) {
-                    // Aumentar la variable no_ocultar
-                    $notHide++;
-                } else {
-                    // Automentar la variable ocultar
-                    $hide++;
-                }
-            } else {
-
-                if ($value == $get('type_combo')) {
-                    // Aumentar la variable no_ocultar
-                    $notHide++;
-                } else {
-                    // Automentar la variable ocultar
-                    $hide++;
-                }
-            }
-        }
-
-        // Validamos cual variable es mayor.
-        if ($notHide >= 1) {
-            return false;
-        } else {
-            return true;
-        }
+        return !in_array($get('type_service'), $types_services);
     }
 
     private function validatesRequired($types_services = [], Get $get)
     {
-        $required = 0;
-        $notRequired = 0;
-
-        foreach ($types_services as $key => $value) {
-
-            if ($this->is_combo_services == false) {
-                /**
-                 * Verificar si existe el servicio en el array de servicios
-                 * seleccionados por el cliente
-                 */
-                if (in_array($value, $get('type_service'))) {
-                    // Aumentar la variable no_ocultar
-                    $required++;
-                } else {
-                    // Automentar la variable ocultar
-                    $notRequired++;
-                }
-            } else {
-
-                if ($value == $get('type_combo')) {
-                    // Aumentar la variable no_ocultar
-                    $required++;
-                } else {
-                    // Automentar la variable ocultar
-                    $notRequired++;
-                }
-            }
-        }
-
-        // Validamos cual variable es mayor.
-        if ($required >= 1) {
-            return true;
-        } else {
-            return false;
-        }
+        return in_array($get('type_service'), $types_services);
     }
 
     // Validar si un campo es requerido

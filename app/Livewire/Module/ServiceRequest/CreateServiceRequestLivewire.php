@@ -254,7 +254,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 ->columns(3)
                 ->createItemButtonLabel('Agregar Miembro')
                 ->reorderable(false)
-
                 ->addActionAlignment(Alignment::Start),
 
             Card::make()

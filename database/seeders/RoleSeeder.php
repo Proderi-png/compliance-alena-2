@@ -277,7 +277,7 @@ class RoleSeeder extends Seeder
             'description'   => 'Permisos de solicitud de servicios',
             'category'      => 'Modulo',
             'subcategory'   => 'Solicitudes'
-        ])->assignRole([$roleCliente,$roleStandard, $roleAdmin,$rolecumplimiento]);
+        ])->assignRole([$roleCliente,$roleStandard, $roleAdmin]);
 
         Permission::create([
             'uuid'          => Str::uuid(),

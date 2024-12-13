@@ -58,6 +58,14 @@
         @endcan
 
         @can('Oficial de Cumplimiento')
+            <li class="menu-title">
+                <span>{{ __('Servicios') }}</span>
+            </li>
+            <li>
+                <x-nav-link :href="route('ope.service-request.index')" :active="request()->routeIs('ope.service-request.*')" class="flex gap-4">
+                    <span class="flex-1">{{ __('Solicitud de Debidas Diligencias') }}</span>
+                </x-nav-link>
+            </li>
             <li>
                 <x-nav-link :href="route('metting-documents.index')" :active="request()->routeIs('metting-documents.*')" class="flex gap-4">
                     <span class="flex-1">{{ __('Actas de Reunion') }}</span>

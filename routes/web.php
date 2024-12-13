@@ -30,7 +30,7 @@ Route::get('/prueba', [proderiController::class, 'prueba']);
 | Rutas módulo operaciones/service-request/
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'can:service.requests'])->group(function () {
+Route::middleware(['auth', 'check.permissions:service.requests,Oficial de Cumplimiento'])->group(function () {
     Route::get('/operaciones/service-request', [ServiceRequestController::class, 'index'])->name('ope.service-request.index');
     Route::get('/operaciones/service-request/import', [ServiceRequestController::class, 'import'])->name('ope.service-request.import');
     // Route::post('/operaciones/service-request/import', [ServiceRequestController::class, 'import_store'])->name('ope.service-request.store');
