@@ -41,16 +41,24 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
      *
      * @return Builder
      */
-    // protected function getTableQuery(): Builder
-    // {
-    //     return ServiceRequest::query()->where('user_id', Auth::user()->id);
-    // }
+    protected function getTableQuery(): Builder
+    {
+
+        $user_operator = ["9dbd1a4f-92bc-4307-b0c4-b66f5cea5790", "9dbd197c-1d3c-4486-bff5-f1ef217fa630", "9dbd1c11-1074-460f-8f8d-8d8513685259"];
+        $query = ServiceRequest::query()->whereIn('status', ['Pendiente', 'En proceso', 'Realizada', 'Realizado', 'Cancelada', 'Cancelado', 'Cancelada por el cliente', 'Intensificada']);
+        if (in_array(Auth::user()->id, $user_operator)) {
+            $query->whereIn('user_operator_id', $user_operator);
+        } else {
+            $query->where('user_operator_id', Auth::user()->id);
+        }
+        return $query;
+    }
 
 
     public function table(Table $table): Table
     {
         return $table
-            ->query(ServiceRequest::query()->where('user_id', Auth::user()->id))
+            ->query($this->getTableQuery())
             ->poll('10s')
             ->defaultSort('created_at', 'desc')
             ->columns(
@@ -77,7 +85,8 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                             'Cancelado' => 'danger',
                             'Cancelada por el cliente' => 'danger',
                             'Intensificada' => 'warning'
-                        }),
+                        })
+                        ->description(fn($record):string=>$record->userOperator->name."".$record->userOperator->lastname),
                     TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable()->default('-'),
                     TextColumn::make('result_document')->label('Documento de resultado')->toggleable()->default('-')
                         ->formatStateUsing(fn($record) => $record->result_document ? 'Ver Informe' : '-')
