@@ -74,7 +74,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
     public $customer_comment = '';
     public $formats = [];
 
-    public $members =[];
+    public $members = [];
 
     public $newServiceRequest;
     public $urlAPI = '';
@@ -166,7 +166,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         }),
                     Select::make('counterparty')
                         ->label('ContraParte')
-                        ->options(['Proveedor' => 'Proveedor', 'Cliente' => 'Cliente', 'Empleado' => 'Empleado', 'Accionista ' => 'Accionista', 'Otros' => 'Otros'])
+                        ->options(['Proveedor' => 'Proveedor', 'Cliente' => 'Cliente', 'Empleado' => 'Empleado', 'Accionista ' => 'Accionista', 'Contratista' => 'Contratista','beneficiario '=>'beneficiario ', 'Otros' => 'Otros'])
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
@@ -237,12 +237,12 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                     $get('person_type') != 'Juridica')
                 ->schema([
 
-                        Select::make('type_document')
+                    Select::make('type_document')
                         ->label('Tipo de Documento')
                         ->options(['Cedula de Ciudadania' => 'Cedula de Ciudadania', 'NIT' => 'NIT', 'Permiso de Permanencia' => 'Permiso de Permanencia', 'Personas expuestas políticamente' => 'Personas expuestas políticamente']),
                     TextInput::make('identification_number')
                         ->label('Numero de Identificacion'),
-                        TextInput::make('name')
+                    TextInput::make('name')
                         ->label('Nombre Completo'),
                     Select::make('role')
                         ->label('Rol')
@@ -252,7 +252,8 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             'junta directiva' => 'Junta directiva',
                             'maximo organo' => 'Maximo organo',
                             'apoderado' => 'Apoderado',
-                            'revisor fiscal' => 'Revisor fiscal',
+                            'revisor fiscal principal','revisor fiscal principal',
+                            'revisor fiscal suplente','revisor fiscal suplente'
                         ])
                 ])
                 ->columns(4)
@@ -273,7 +274,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                    return (string) str( uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('identification_document_file-');
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('identification_document_file-');
                                 })
                                 ->maxSize(5024)
                                 ->acceptedFileTypes([
@@ -604,7 +605,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
             'customer_comment' => $this->customer_comment,
             'status' => 'Pendiente',
             'user_id' => Auth::user()->id,
-            'members' =>$this->members
+            'members' => $this->members
         ]);
     }
 
