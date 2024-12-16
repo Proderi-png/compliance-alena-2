@@ -105,7 +105,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         ->hintIcon('heroicon-s-information-circle')
                         ->required()
                 ]),
-            Fieldset::make('Información del evaluado')
+            Fieldset::make('Información')
                 ->columns(2)
                 ->extraAttributes(['class' => 'bg-white'])
                 ->schema([
@@ -137,7 +137,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         ->reactive(),
 
                     TextInput::make('name_of_the_evaluated')
-                        ->label('Nombre del evaluado')
+                        ->label('Nombre Completo')
                         ->rules(['required', 'regex:/^[a-zA-Z0-9\s\p{L}]+$/u', 'max:100'])
                         ->hidden(
                             fn(Get $get) =>
@@ -165,7 +165,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             $this->person_type = Str::title($state);
                         }),
                     Select::make('counterparty')
-                        ->label('Contra Parte')
+                        ->label('ContraParte')
                         ->options(['Proveedor' => 'Proveedor', 'Cliente' => 'Cliente', 'Empleado' => 'Empleado', 'Accionista ' => 'Accionista', 'Otros' => 'Otros'])
                         ->hidden(
                             fn(Get $get) =>

@@ -34,6 +34,7 @@
             @foreach ($record->members as $member)
             <div>
                 <b>Nombre:</b> {{ $member['name'] }}<br>
+                <b>Tipo de Documento:</b> {{ $member['type_document'] }}<br>
                 <b>Número de Identificación:</b> {{ $member['identification_number'] }}<br>
                 <b> Rol:</b> {{ $member['role'] }}<br>
             </div>
