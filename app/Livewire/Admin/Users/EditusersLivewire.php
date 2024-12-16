@@ -35,6 +35,7 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
         "Operador"          => 2,
         "Admin"             => 2,
         "Management"        => 5,
+        "Oficial de Cumplimiento" => 6,
     ];
 
     public function mount($user): void
