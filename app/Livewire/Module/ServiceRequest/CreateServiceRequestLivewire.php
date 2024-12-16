@@ -289,7 +289,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             FileUpload::make('rut_file')
                                 ->label('RUT')
                                 ->disk('local')
-                                ->required()
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
@@ -381,7 +380,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             FileUpload::make('statement_income_file')
                                 ->label('Archivo de declaración de renta')
                                 ->disk('local')
-                                ->required()
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
@@ -420,11 +418,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
-                                ->reactive()
-                                ->required(
-                                    fn(Get $get) =>
-                                    $get('person_type') == 'Juridica'
-                                ),
+                                ->reactive(),
                             FileUpload::make('bank_certification_file')
                                 ->label('Archivo de certificación bancaria')
                                 ->disk('local')
@@ -443,11 +437,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
-                                ->reactive()
-                                ->required(
-                                    fn(Get $get) =>
-                                    $get('person_type') == 'Juridica'
-                                ),
+                                ->reactive(),
                             FileUpload::make('knowledge_format_file')
                                 ->label('Archivo de formato de conocimiento')
                                 ->disk('local')

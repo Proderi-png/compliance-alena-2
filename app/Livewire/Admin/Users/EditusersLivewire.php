@@ -95,7 +95,8 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
                                     'Contador'          => 'Contador',
                                     'Operador'          => 'Operador',
                                     'Admin'             => 'Administrador',
-                                    'Management'        => "Gerencia"
+                                    'Management'        => "Gerencia",
+                                    'Oficial de Cumplimiento' => "Oficial de Cumplimiento"
                                 ]),
                             Select::make('status')
                                 ->label('Estado')
