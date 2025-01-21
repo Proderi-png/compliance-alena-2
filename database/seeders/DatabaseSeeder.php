@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Database\Seeders\MettingDocument\MettingDocumentStatusSeeder;
 use Illuminate\Database\Seeder;
 use Database\Seeders\UserSeeder;
 use Database\Seeders\RoleSeeder;
@@ -22,13 +23,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $companyId = Str::uuid();
-        $userId = Str::uuid();
-        $this->call(CompanySeeder::class, false, ['id' => $companyId]);
-        $this->call(RoleSeeder::class);
-        $this->call(UserSeeder::class,false,['user' => $userId, 'company' => $companyId]);
-        $this->call(ProfileSeeder::class,false,['id' => $userId]);
-        // $this->call(ProviderSeeder::class);
+        //$companyId = Str::uuid();
+       // $userId = Str::uuid();
+        //$this->call(CompanySeeder::class, false, ['id' => $companyId]);
+       // $this->call(RoleSeeder::class);
+       // $this->call(UserSeeder::class,false,['user' => $userId, 'company' => $companyId]);
+        //$this->call(ProfileSeeder::class,false,['id' => $userId]);
+        //$this->call(ProfileSeeder::class,false,['id' => $userId]);
+        $this->call(MettingDocumentStatusSeeder::class);
         // $this->call(ServiceRequestsSeeder::class,false,['user' => $userId, 'company' => $companyId]);
     }
 }
