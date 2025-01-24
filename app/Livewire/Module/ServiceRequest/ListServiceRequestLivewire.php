@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Module\ServiceRequest;
 
+use Carbon\Carbon;
 use Livewire\Component;
 
 use App\Exports\ServiceRequestExport;
@@ -85,12 +86,32 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                             'Cancelada por el cliente' => 'danger',
                             'Intensificada' => 'warning'
                         })
-                        ->description(fn($record):string=>$record->userOperator->name."".$record->userOperator->lastname),
+                        ->description(fn($record): string => $record->userOperator->name . "" . $record->userOperator->lastname),
                     TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable()->default('-'),
                     TextColumn::make('result_document')->label('Documento de resultado')->toggleable()->default('-')
                         ->formatStateUsing(fn($record) => $record->result_document ? 'Ver Informe' : '-')
                         ->url(fn($record) => $record->result_document ? route('ope.service-request.read-documents', ['base64' => base64_encode('code=' . $record->code)]) : null),
-                    TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')
+                    TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud'),
+                    TextColumn::make('vencimiento')
+                        ->label('Vencimiento')
+                        ->formatStateUsing(function ($record) {
+                            $fechaCreacion = Carbon::parse($record->created_at); // Obtén la fecha de la columna `created_at`
+                            $fechaActual = Carbon::now();
+                            $diferenciaMeses = $fechaCreacion->diffInMonths($fechaActual);
+
+                            if ($diferenciaMeses >= 12) {
+                                return 'Vencido';
+                            } elseif ($diferenciaMeses >= 9) {
+                                return 'Próximo a vencer';
+                            }
+
+                            return 'Vigente';
+                        })
+                        ->colors([
+                            'danger' => fn($state) => $state === 'Vencido',
+                            'warning' => fn($state) => $state === 'Próximo a vencer',
+                            'success' => fn($state) => $state === 'Vigente',
+                        ]),
                 ]
             )
             ->filters([
