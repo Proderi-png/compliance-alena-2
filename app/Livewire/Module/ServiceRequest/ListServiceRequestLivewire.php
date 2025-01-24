@@ -85,8 +85,7 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                             'Cancelado' => 'danger',
                             'Cancelada por el cliente' => 'danger',
                             'Intensificada' => 'warning'
-                        })
-                        ->description(fn($record): string => $record->userOperator->name . "" . $record->userOperator->lastname),
+                        }),
                     TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable()->default('-'),
                     TextColumn::make('result_document')->label('Documento de resultado')->toggleable()->default('-')
                         ->formatStateUsing(fn($record) => $record->result_document ? 'Ver Informe' : '-')
