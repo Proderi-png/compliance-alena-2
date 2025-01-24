@@ -48,7 +48,7 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
         if (in_array(Auth::user()->id, $user_operator)) {
             $query->whereIn('user_operador_id', $user_operator);
         } else {
-            $query->where('user_operador_id', Auth::user()->id);
+            $query->where('user_id', Auth::user()->id);
         }
         return $query;
     }
