@@ -92,26 +92,32 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                         ->formatStateUsing(fn($record) => $record->result_document ? 'Ver Informe' : '-')
                         ->url(fn($record) => $record->result_document ? route('ope.service-request.read-documents', ['base64' => base64_encode('code=' . $record->code)]) : null),
                     TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud'),
-                    TextColumn::make('vencimiento')
-                        ->label('Vencimiento')
-                        ->formatStateUsing(function ($record) {
-                            $fechaCreacion = Carbon::parse($record->created_at); // Obtén la fecha de la columna `created_at`
-                            $fechaActual = Carbon::now();
-                            $diferenciaMeses = $fechaCreacion->diffInMonths($fechaActual);
+                    TextColumn::make('created_at')
+    ->label('Vencimiento')
+    ->badge() // Habilitar el diseño tipo badge
+    ->formatStateUsing(function ($record) {
+        if (!$record->created_at) {
+            return 'Sin información'; // Estado por defecto si `created_at` es nulo
+        }
 
-                            if ($diferenciaMeses >= 12) {
-                                return 'Vencido';
-                            } elseif ($diferenciaMeses >= 9) {
-                                return 'Próximo a vencer';
-                            }
+        $fechaCreacion = Carbon::parse($record->created_at);
+        $fechaActual = Carbon::now();
+        $diferenciaMeses = $fechaCreacion->diffInMonths($fechaActual);
 
-                            return 'Vigente';
-                        })
-                        ->colors([
-                            'danger' => fn($state) => $state === 'Vencido',
-                            'warning' => fn($state) => $state === 'Próximo a vencer',
-                            'success' => fn($state) => $state === 'Vigente',
-                        ]),
+        if ($diferenciaMeses >= 12) {
+            return 'Vencido';
+        } elseif ($diferenciaMeses >= 9) {
+            return 'Próximo a vencer';
+        }
+
+        return 'Vigente';
+    })
+    ->colors([
+        'danger' => fn($state) => $state === 'Vencido',
+        'warning' => fn($state) => $state === 'Próximo a vencer',
+        'success' => fn($state) => $state === 'Vigente',
+        'secondary' => fn($state) => $state === 'Sin información',
+    ])
                 ]
             )
             ->filters([
