@@ -45,7 +45,7 @@
 
             <!-- Botón de restablecimiento -->
             <div class="flex items-center justify-end mt-6">
-                <x-button class="bg-blue-600 hover:bg-blue-700 active:bg-blue-800 focus:ring-blue-500">
+                <x-button class="btn bg-green-600 hover:bg-green-700 focus:bg-green-700 active:bg-green-900 text-white font-bold gap-2">
                     {{ __('Restablecer Contraseña') }}
                 </x-button>
             </div>
