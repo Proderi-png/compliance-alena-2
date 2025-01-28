@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Module\ServiceRequest;
 
+use Carbon\Carbon;
 use Livewire\Component;
 
 use App\Exports\ServiceRequestExport;
@@ -48,7 +49,7 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
         if (in_array(Auth::user()->id, $user_operator)) {
             $query->whereIn('user_operador_id', $user_operator);
         } else {
-            $query->where('user_operador_id', Auth::user()->id);
+            $query->where('user_id', Auth::user()->id);
         }
         return $query;
     }
@@ -84,13 +85,38 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                             'Cancelado' => 'danger',
                             'Cancelada por el cliente' => 'danger',
                             'Intensificada' => 'warning'
-                        })
-                        ->description(fn($record):string=>$record->userOperator->name."".$record->userOperator->lastname),
+                        }),
                     TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable()->default('-'),
                     TextColumn::make('result_document')->label('Documento de resultado')->toggleable()->default('-')
                         ->formatStateUsing(fn($record) => $record->result_document ? 'Ver Informe' : '-')
                         ->url(fn($record) => $record->result_document ? route('ope.service-request.read-documents', ['base64' => base64_encode('code=' . $record->code)]) : null),
-                    TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')
+                    TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud'),
+                    TextColumn::make('created_at')
+    ->label('Vencimiento')
+    ->badge() // Habilitar el diseño tipo badge
+    ->formatStateUsing(function ($record) {
+        if (!$record->created_at) {
+            return 'Sin información'; // Estado por defecto si `created_at` es nulo
+        }
+
+        $fechaCreacion = Carbon::parse($record->created_at);
+        $fechaActual = Carbon::now();
+        $diferenciaMeses = $fechaCreacion->diffInMonths($fechaActual);
+
+        if ($diferenciaMeses >= 12) {
+            return 'Vencido';
+        } elseif ($diferenciaMeses >= 9) {
+            return 'Próximo a vencer';
+        }
+
+        return 'Vigente';
+    })
+    ->colors([
+        'danger' => fn($state) => $state === 'Vencido',
+        'warning' => fn($state) => $state === 'Próximo a vencer',
+        'success' => fn($state) => $state === 'Vigente',
+        'secondary' => fn($state) => $state === 'Sin información',
+    ])
                 ]
             )
             ->filters([
