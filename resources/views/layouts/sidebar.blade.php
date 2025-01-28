@@ -74,7 +74,7 @@
         @endcan
 
         @can('operador.service')
-            <x-nav-collapsible :title="'Operaciones'" :active="request()->routeIs('operador.*')">
+            <x-nav-collapsible :title="'Debidas Diligencias'" :active="request()->routeIs('operador.*')">
                 <li>
                     <x-nav-link :href="route('operador.unattended')" :active="request()->routeIs('operador.unattended')" class="flex gap-4">
                         <span class="flex-1">{{ __('Solicitudes pendientes') }}</span>

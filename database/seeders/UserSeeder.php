@@ -31,7 +31,7 @@ class UserSeeder extends Seeder
             'name'          => 'Steven',
             'lastname'      => 'Carrascal',
             'email'         => 'it@proderi.com',
-            'password'      => bcrypt('1004372778'),
+            'password'      => bcrypt('Admin.2025**'),
             'operador'      => User::OPERATOR,
             'status'        => User::ACTIVE
         ])->assignRole('Root');
