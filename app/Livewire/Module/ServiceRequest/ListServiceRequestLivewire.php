@@ -91,7 +91,7 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                         ->formatStateUsing(fn($record) => $record->result_document ? 'Ver Informe' : '-')
                         ->url(fn($record) => $record->result_document ? route('ope.service-request.read-documents', ['base64' => base64_encode('code=' . $record->code)]) : null),
                     TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud'),
-                    TextColumn::make('created_at')
+                    TextColumn::make('updated_at')
     ->label('Vencimiento')
     ->badge() // Habilitar el diseño tipo badge
     ->formatStateUsing(function ($record) {
