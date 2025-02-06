@@ -3,6 +3,8 @@
 /public/build
 /public/hot
 /public/storage
+/public/css
+/public/js
 /storage/*.key
 /vendor
 .env
@@ -13,6 +15,7 @@
 composer.lock
 Homestead.json
 Homestead.yaml
+package-lock.json
 auth.json
 npm-debug.log
 yarn-error.log
