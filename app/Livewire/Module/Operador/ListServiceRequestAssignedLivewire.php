@@ -278,17 +278,28 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         ->visible(function (Get $get) {
                             return $get('vinculo') === 'archivo' && $get('status') === 'Realizado';
                         }),
+                    
+                    TextInput::make('queries')
+                        ->label('No. consulta')
+                        ->required()
+                        ->numeric()
+                        ->reactive()
+                        ->visible(function (Get $get) {
+                            return $get('vinculo') === 'archivo' || $get('vinculo') === 'url' && $get('status') === 'Realizado' || $get('status') === 'Intensificada';
+                        }),
 
                     textarea::make('comments')
                         ->label('observaciones')
                         ->visible(function (Get $get) {
                             return $get('vinculo') === 'archivo' || $get('vinculo') === 'url' && $get('status') === 'Realizado' || $get('status') === 'Intensificada';
+                        })
+                        ->required(function(Get $get){
+                            return $get('concepto') == "Desfavorable";
                         }),
 
                     //cancelacion
-                    RichEditor::make('comments')
+                    textarea::make('comments')
                         ->label('motivo de cancelación')
-                        ->toolbarButtons([])
                         ->required(fn(Get $get) => $get('status') === 'Cancelada')
                         ->visible(function (Get $get) {
                             return $get('status') === 'Cancelada';
@@ -362,17 +373,26 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             return $get('vinculo') === 'archivo' && $get('status') === 'Realizado';
                         }),
 
-                    RichEditor::make('comments')
-                        ->label('observaciones')
-                        ->toolbarButtons([])
+                    TextInput::make('queries')
+                        ->label('No. consulta')
+                        ->required()
+                        ->numeric()
+                        ->reactive()
                         ->visible(function (Get $get) {
                             return $get('vinculo') === 'archivo' || $get('vinculo') === 'url' && $get('status') === 'Realizado' || $get('status') === 'Intensificada';
                         }),
+                    textarea::make('comments')
+                        ->label('observaciones')
+                        ->visible(function (Get $get) {
+                            return $get('vinculo') === 'archivo' || $get('vinculo') === 'url' && $get('status') === 'Realizado' || $get('status') === 'Intensificada';
+                        })
+                        ->required(function(Get $get){
+                            return $get('concepto') == "Desfavorable";
+                        }),
 
                     //cancelacion
-                    RichEditor::make('comments')
+                    textarea::make('comments')
                         ->label('motivo de cancelación')
-                        ->toolbarButtons([])
                         ->required(fn(Get $get) => $get('status') === 'Cancelada')
                         ->visible(function (Get $get) {
                             return $get('status') === 'Cancelada';
@@ -410,6 +430,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'status' => 'Realizado',
                             'result' => $data['concepto'],
                             'result_document' => array_values($link)[0],
+                            'operador_to_customer_comment' => $data['comments'],
                             'status_accounting' => 'Por facturar',
                             'date_end_service' => now()
                         ]);
@@ -419,7 +440,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'icon' => 'success'
                         ]);
                     }
-                    Mail::queue(new NotificationResultMail($record->code, $record));
+                    Mail::queue(new NotificationResultMail($record->code, $record, $data['queries']));
                 } elseif ($data['status'] == "Cancelada") {
                     $service = $record->update([
                         'status' => 'Cancelada',
@@ -473,6 +494,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'result' => $data['concepto'],
                             'result_document' => array_values($link)[0],
                             'status_accounting' => 'Por facturar',
+                            'operador_to_customer_comment' => $data['comments'],
                             'date_end_service' => now()
                         ]);
                         $this->dispatch('alert', [
@@ -481,7 +503,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'icon' => 'success'
                         ]);
                     }
-                    Mail::queue(new NotificationResultMail($record->code, $record));
+                    Mail::queue(new NotificationResultMail($record->code, $record, $data['queries']));
                 } elseif ($data['status'] == "Cancelada") {
                     $service = $record->update([
                         'status' => 'Cancelada',
