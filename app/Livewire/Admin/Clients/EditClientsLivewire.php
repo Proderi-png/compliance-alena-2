@@ -286,13 +286,14 @@ class EditClientsLivewire extends Component implements Forms\Contracts\HasForms
                                 ->reactive()
                                 ->required()
                                 ->options([
-                                    'Poligrafia'                => 'Poligrafia',
-                                    'Estudio de seguridad'      => 'Estudio de seguridad',
-                                    'Vetting'                   => 'Vetting',
-                                    'Visita domiciliaria'       => 'Visita domiciliaria',
-                                    'Estudio de confiabilidad'  => 'Estudio de confiabilidad',
-                                    'Investigaciones'           => 'Investigaciones',
-                                    'Análisis financiero'       => 'Análisis financiero'
+                                    // 'Poligrafia'                => 'Poligrafia',
+                                    // 'Estudio de seguridad'      => 'Estudio de seguridad',
+                                    // 'Vetting'                   => 'Vetting',
+                                    // 'Visita domiciliaria'       => 'Visita domiciliaria',
+                                    // 'Estudio de confiabilidad'  => 'Estudio de confiabilidad',
+                                    // 'Investigaciones'           => 'Investigaciones',
+                                    // 'Análisis financiero'       => 'Análisis financiero',
+                                    'Debida Diligencia'         => 'Debida Diligencia'
                                 ])
                                 ->disableOptionsWhenSelectedInSiblingRepeaterItems(),
                                 TextInput::make('cost')
