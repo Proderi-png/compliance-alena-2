@@ -31,7 +31,6 @@ use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\FileUpload;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -50,10 +49,6 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
 
     protected function getTableQuery(): Builder
     {
-        $user_vettings = [
-            "66ac9af0-e55e-434f-aab4-bf3ed13e5d2c",
-            "9d114ce6-5c6e-4f76-98f7-87f1923ad91f"
-        ];
         $query = ServiceRequest::query()
             ->where('user_operador_id', Auth::user()->id)
             ->whereIn('status', ['En proceso', 'Intensificada', 'Pendiente']);
@@ -86,12 +81,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'En proceso' => 'warning',
                             'Intensificada' => 'warning',
                         }),
-                    TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true)->default('-'),
                     TextColumn::make('customer_comment')->label('Comentario del cliente')->toggleable(isToggledHiddenByDefault: true),
-                    TextColumn::make('date_end_service')->label('Fecha de terminado el servicio')->toggleable(isToggledHiddenByDefault: true),
-                    TextColumn::make('result_document')->label('Documento de resultado')->toggleable(isToggledHiddenByDefault: true)->default('-')
-                        ->formatStateUsing(fn($record) => $record->result_document ? 'Ver Informe' : '-')
-                        ->url(fn($record) => $record->result_document ? $record->result_document : null),
                     TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')
                 ]
             )
@@ -255,16 +245,16 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         }),
 
                     FileUpload::make('archivo')
-                        ->label('Informe')
+                        ->label('Informes')
                         ->disk('local')
                         ->visibility('public')
                         ->multiple()
                         ->required(fn(Get $get) => $get('status') === 'Realizado')
                         ->directory('ope-service-request')
-                        ->maxFiles(1)
-                        ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file, $record): string {
-                            return (string) str($record->code . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('informe-');
-                        })
+    
+                        // ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file, $record): string {
+                        //     return (string) str($record->code . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('informe-');
+                        // })
                         ->maxSize(10024)
                         ->acceptedFileTypes([
                             'application/pdf',
@@ -349,16 +339,15 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         }),
 
                     FileUpload::make('archivo')
-                        ->label('Informe')
+                        ->label('Informes')
                         ->disk('local')
                         ->visibility('public')
                         ->multiple()
                         ->required(fn(Get $get) => $get('status') === 'Realizado')
                         ->directory('ope-service-request')
-                        ->maxFiles(1)
-                        ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file, $record): string {
-                            return (string) str($record->code . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('informe-');
-                        })
+                        // ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file, $record): string {
+                        //     return (string) str($record->code . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('informe-');
+                        // })
                         ->maxSize(10024)
                         ->acceptedFileTypes([
                             'application/pdf',
@@ -408,17 +397,17 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                 if ($data['status'] == 'Realizado') {
                     if ($data['vinculo'] == 'url') {
                         $link = $data['url'];
-                        $service = $record->update([
-                            'status' => 'Realizado',
-                            'result' => $data['concepto'],
-                            'operador_to_customer_comment' => $data['comments'],
-                            'result_document' => $link,
-                            'status_accounting' => 'Por facturar',
-                            'date_end_service' => now()
+                        $record->update([
+                            'status'                        => 'Realizado',
+                            'result'                        => $data['concepto'],
+                            'operador_to_customer_comment'  => $data['comments'],
+                            'result_document'               => $link,
+                            'status_accounting'             => 'Por facturar',
+                            'date_end_service'              => now()
                         ]);
 
                         $this->dispatch('alert', [
-                            'title' => 'Gracias!',
+                            'title'=> 'Gracias!',
                             'text' => 'Cambio guardado exitosamente.',
                             'icon' => 'success'
                         ]);
@@ -426,40 +415,42 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                     } else {
                         $folderPath = 'CLIENTES/' . $record->user->company->name . "/" . date('Y') . "/" . date('m') . "/" . $record->name_of_the_evaluated;
                         $link = ServiceRequests::uploadFile($data['archivo'], $folderPath);
-                        $service = $record->update([
-                            'status' => 'Realizado',
-                            'result' => $data['concepto'],
-                            'result_document' => array_values($link)[0],
-                            'operador_to_customer_comment' => $data['comments'],
-                            'status_accounting' => 'Por facturar',
-                            'date_end_service' => now()
+                        $links = count($link) >= 2 ? json_encode(array_values($link), JSON_UNESCAPED_SLASHES) : array_values($link)[0];
+
+                        $record->update([
+                            'status'                        => 'Realizado',
+                            'result'                        => $data['concepto'],
+                            'result_document'               => $links,
+                            'operador_to_customer_comment'  => $data['comments'],
+                            'status_accounting'             => 'Por facturar',
+                            'date_end_service'              => now()
                         ]);
                         $this->dispatch('alert', [
-                            'title' => 'Gracias!',
+                            'title'=> 'Gracias!',
                             'text' => 'Cambio guardado exitosamente.',
                             'icon' => 'success'
                         ]);
                     }
                     Mail::queue(new NotificationResultMail($record->code, $record, $data['queries']));
                 } elseif ($data['status'] == "Cancelada") {
-                    $service = $record->update([
-                        'status' => 'Cancelada',
+                    $record->update([
+                        'status'                       => 'Cancelada',
                         'operador_to_customer_comment' => $data['comments']
                     ]);
                     $this->dispatch('alert', [
-                        'title' => 'Gracias!',
+                        'title'=> 'Gracias!',
                         'text' => 'Cambio guardado exitosamente.',
                         'icon' => 'success'
                     ]);
                     Mail::queue(new NotificationStatusProcessMail($record->code, $record));
 
                 } elseif ($data['status'] == "Intensificada") {
-                    $service = $record->update([
-                        'status' => 'Intensificada',
+                    $record->update([
+                        'status'                       => 'Intensificada',
                         'operador_to_customer_comment' => $data['comments']
                     ]);
                     $this->dispatch('alert', [
-                        'title' => 'Gracias!',
+                        'title'=> 'Gracias!',
                         'text' => 'Cambio guardado exitosamente.',
                         'icon' => 'success'
                     ]);
@@ -471,17 +462,17 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                 if ($data['status'] == 'Realizado') {
                     if ($data['vinculo'] == 'url') {
                         $link = $data['url'];
-                        $service = $record->update([
-                            'status' => 'Realizado',
-                            'result' => $data['concepto'],
+                        $record->update([
+                            'status'                       => 'Realizado',
+                            'result'                       => $data['concepto'],
                             'operador_to_customer_comment' => $data['comments'],
-                            'result_document' => $link,
-                            'status_accounting' => 'Por facturar',
-                            'date_end_service' => now()
+                            'result_document'              => $link,
+                            'status_accounting'            => 'Por facturar',
+                            'date_end_service'             => now()
                         ]);
 
                         $this->dispatch('alert', [
-                            'title' => 'Gracias!',
+                            'title'=> 'Gracias!',
                             'text' => 'Cambio guardado exitosamente.',
                             'icon' => 'success'
                         ]);
@@ -489,40 +480,41 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                     } else {
                         $folderPath = 'CLIENTES/' . $record->user->company->name . "/" . date('Y') . "/" . date('m') . "/" . $record->name_of_the_evaluated;
                         $link = ServiceRequests::uploadFile($data['archivo'], $folderPath);
-                        $service = $record->update([
-                            'status' => 'Realizado',
-                            'result' => $data['concepto'],
-                            'result_document' => array_values($link)[0],
-                            'status_accounting' => 'Por facturar',
+                        $links = count($link) >= 2 ? json_encode(array_values($link), JSON_UNESCAPED_SLASHES) : array_values($link)[0];
+                        $record->update([
+                            'status'                       => 'Realizado',
+                            'result'                       => $data['concepto'],
+                            'result_document'              => $links,
+                            'status_accounting'            => 'Por facturar',
                             'operador_to_customer_comment' => $data['comments'],
-                            'date_end_service' => now()
+                            'date_end_service'             => now()
                         ]);
                         $this->dispatch('alert', [
-                            'title' => 'Gracias!',
+                            'title'=> 'Gracias!',
                             'text' => 'Cambio guardado exitosamente.',
                             'icon' => 'success'
                         ]);
                     }
                     Mail::queue(new NotificationResultMail($record->code, $record, $data['queries']));
                 } elseif ($data['status'] == "Cancelada") {
-                    $service = $record->update([
-                        'status' => 'Cancelada',
+                    $record->update([
+                        'status'                       => 'Cancelada',
                         'operador_to_customer_comment' => $data['comments']
                     ]);
                     $this->dispatch('alert', [
-                        'title' => 'Gracias!',
+                        'title'=> 'Gracias!',
                         'text' => 'Cambio guardado exitosamente.',
                         'icon' => 'success'
                     ]);
                     Mail::queue(new NotificationStatusProcessMail($record->code, $record));
 
                 } elseif ($data['status'] == "Intensificada") {
-                    $service = $record->update([
-                        'status' => 'Intensificada',
+                    $record->update([
+                        'status'                       => 'Intensificada',
                         'operador_to_customer_comment' => $data['comments']
                     ]);
                     $this->dispatch('alert', [
-                        'title' => 'Gracias!',
+                        'title'=> 'Gracias!',
                         'text' => 'Cambio guardado exitosamente.',
                         'icon' => 'success'
                     ]);

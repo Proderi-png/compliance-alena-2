@@ -21,12 +21,8 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Contracts\View\View;
 
-use Filament\Forms\Components\RichEditor;
 use Filament\Tables\Actions\ActionGroup;
 use Filament\Actions\StaticAction;
-// use GuzzleHttp\Psr7\ServerRequest;
-use App\Mail\Operador\NotificationStatusProcessMail;
-use Illuminate\Support\Facades\Mail;
 
 class ListServiceRequestFinishedLivewire extends Component implements HasForms, HasTable
 {
@@ -90,9 +86,18 @@ class ListServiceRequestFinishedLivewire extends Component implements HasForms, 
                                                 'No se presento'                    => 'gray',
                                             }),
                     TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true)->default('-'),
-                    TextColumn::make('result_document')->label('Documento de resultado')->toggleable(isToggledHiddenByDefault: true)->default('-')
+                    TextColumn::make('result_document')->label('Documento de resultado')->toggleable()->default('-')
                     ->formatStateUsing(fn ($record) => $record->result_document ? 'Ver Informe': '-')
-                    ->url(fn( $record) => $record->result_document ? $record->result_document : null),
+                    ->action(
+                        Action::make('modalresultdocument')
+                        ->label('Informes de la solicitud')
+                        ->icon('heroicon-o-eye')
+                        ->color('success')
+                        ->modalContent(fn ($record): View => view(
+                            'livewire.module.modal.resultdocuments',
+                            ['record' => $record],
+                        ))->modalSubmitAction(false)->modalCancelAction(fn (StaticAction $action) => $action->label('Cerrar')),
+                    ),
                     TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')
                 ]
             )

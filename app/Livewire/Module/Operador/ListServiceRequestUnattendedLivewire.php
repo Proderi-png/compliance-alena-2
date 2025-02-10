@@ -19,16 +19,11 @@ use Filament\Tables\Actions\Action;
 use Filament\Tables\Filters\SelectFilter;
 
 use Filament\Tables\Table;
-use Filament\Tables\Actions\BulkAction;
 use Illuminate\Contracts\View\View;
-use Illuminate\Database\Eloquent\Collection;
 
 use Filament\Forms\Components\RichEditor;
-use Filament\Forms\Components\TextInput;
 use Filament\Tables\Actions\ActionGroup;
-use Filament\Forms\Components\Select;
 use Filament\Actions\StaticAction;
-// use GuzzleHttp\Psr7\ServerRequest;
 use App\Mail\Operador\NotificationStatusProcessMail;
 use Illuminate\Support\Facades\Mail;
 
@@ -87,10 +82,6 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
                                                 'Cancelada'                         => 'danger',
                                                 'Cancelada por el cliente'          => 'danger',
                                             }),
-                    TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true)->default('-'),
-                    TextColumn::make('result_document')->label('Documento de resultado')->toggleable(isToggledHiddenByDefault: true)->default('-')
-                    ->formatStateUsing(fn ($record) => $record->result_document ? 'Ver Informe': '-')
-                    ->url(fn( $record) => $record->result_document ? $record->result_document : null),
                     TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')
                 ]
             )
@@ -141,13 +132,6 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
                         'livewire.module.modal.info',
                         ['record' => $record],
                     ))->modalSubmitAction(false)->modalCancelAction(fn (StaticAction $action) => $action->label('Cerrar')),
-
-                    // Action::make('edit')
-                    //     ->label('editar')
-                    //     ->icon('heroicon-o-pencil')
-                    //     ->color('primary')
-                    //     ->url(fn ($record): string => route('ope.service-request.edit', $record->id))
-                    //     ->hidden(fn ($record): bool => $record->status !== 'Pendiente'),
 
                     Action::make('cancel')
                     ->label('cancelar')
