@@ -550,7 +550,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
     public function savefile($file)
     {
         Log::info($file);
-        $folderPath = 'CONSULTORES/' . $this->newServiceRequest->user->company->name . "/" . date('Y') . "/" . date('m') . "/" . $this->name_of_the_evaluated . "/Formatos";
+        $folderPath = 'CONSULTORES/' . $this->newServiceRequest->user->company->name . "/" . date('Y') . "/" . date('m') . "/" . $this->identification_number . "/Formatos";
         $link = ServiceRequests::uploadFile($file, $folderPath);
         return $link;
     }
