@@ -25,13 +25,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        //$companyId = Str::uuid();
-       // $userId = Str::uuid();
-        //$this->call(CompanySeeder::class, false, ['id' => $companyId]);
-       // $this->call(RoleSeeder::class);
-       // $this->call(UserSeeder::class,false,['user' => $userId, 'company' => $companyId]);
-        //$this->call(ProfileSeeder::class,false,['id' => $userId]);
-        //$this->call(ProfileSeeder::class,false,['id' => $userId]);
+        $companyId = Str::uuid();
+        $userId = Str::uuid();
+        $this->call(CompanySeeder::class, false, ['id' => $companyId]);
+        $this->call(RoleSeeder::class);
+        $this->call(UserSeeder::class, false, ['user' => $userId, 'company' => $companyId]);
+        $this->call(ProfileSeeder::class, false, ['id' => $userId]);
+        $this->call(ProfileSeeder::class, false, ['id' => $userId]);
         $this->call(MettingDocumentStatusSeeder::class);
         // $this->call(ServiceRequestsSeeder::class,false,['user' => $userId, 'company' => $companyId]);
     }

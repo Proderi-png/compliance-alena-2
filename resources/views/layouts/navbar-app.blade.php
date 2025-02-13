@@ -63,7 +63,7 @@
                     class="menu menu-compact dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-52">
                     <!-- Link profile -->
                     <li>
-                        {{-- <a href="{{ route('profile.index') }}">{{ __('Profile') }}</a> --}}
+                        <a href="{{ route('profile.index') }}">{{ __('Perfil de Usuario') }}</a>
                     </li>
 
                     <!-- Directiva can para verificar si el usuario tiene o no un permiso -->

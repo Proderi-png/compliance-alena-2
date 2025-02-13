@@ -3,11 +3,9 @@
 namespace App\Mail\Operador;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Content;
-use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
+use Carbon\Carbon;
 
 class NotificationResultMail extends Mailable
 {
@@ -17,20 +15,36 @@ class NotificationResultMail extends Mailable
 
     public $code;
     public $item;
+    public $number_queries;
+    public $date;
+    public $comment;
+
     /**
      * Create a new message instance.
      */
-    public function __construct($code, $item)
+    public function __construct($code, $item,$number_queries)
     {
         $this->code = $code;
         $this->item = $item;
+        $this->number_queries = $number_queries;
+
+        setlocale(LC_TIME, 'es_ES.UTF-8');
+        $this->date = Carbon::now()->translatedFormat('d \d\e F \d\e Y');
+        
+        if($item->operador_to_customer_comment != null)
+        {
+            $this->comment = $item->operador_to_customer_comment;
+        }else
+        {
+            $this->comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
+        }
     }
 
     public function build()
     {
         return $this->subject('Resultado de solicitud de: '.$this->item->type_service.' - '.$this->item->name_of_the_evaluated)
                     ->to($this->item->user->email)
-                    ->view('emails.operador.notification-result', ['item' => $this->item]);
+                    ->view('emails.operador.notification-result', ['item' => $this->item, 'number_queries' => $this->number_queries, 'date' => $this->date, "comment" => $this->comment]);
     }
 
     /**

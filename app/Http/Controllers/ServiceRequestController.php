@@ -134,31 +134,41 @@ class ServiceRequestController extends Controller
     public function readDocuments($base64)
     {
         // Obtener la información del navegador
-    $ipAddress = request()->ip();
-    $device = Browser::deviceType();
-    $browser = Browser::browserName();
+        $ipAddress = request()->ip();
+        $device = Browser::deviceType();
+        $browser = Browser::browserName();
 
-    // Decodificar string en base64
-    $data = $this->getParamsBase64($base64);
+        // Decodificar string en base64
+        $data = $this->getParamsBase64($base64);
 
-    $url = ServiceRequests::urlResultBycode($data['code']);
+        $url = ServiceRequests::urlResultBycode($data['code']);
 
-    if (!$url?->result_document || !$url) {
-        return abort(404, 'No se encontro Documento, por favor valide si la url este correcta');
-    }
+        if (!$url?->result_document || !$url) {
+            return abort(404, 'No se encontro Documento, por favor valide si la url este correcta');
+        }
+        $url_document = $url->result_document;
+        
+        if(isset($data['informe']))
+        {
+            $url_array = json_decode($url->result_document, true);
+            if(is_array($url_array))
+            {
+                $url_document = $url_array[$data['informe']];
+            }
+        }
 
-    ReadDocuments::create([
-        'service_request_id' => $url->id,
-        'ip_address' => $ipAddress,
-        'browser' => $browser,
-        'device' => $device,
-    ]);
+        ReadDocuments::create([
+            'service_request_id' => $url->id,
+            'ip_address' => $ipAddress,
+            'browser' => $browser,
+            'device' => $device,
+        ]);
 
-    if (filter_var($url->result_document, FILTER_VALIDATE_URL) !== false) {
-        return Redirect::to($url->result_document);
-    } else {
-        return StorageService::download(["file" => $url->result_document]);
-    }
+        if (filter_var($url->result_document, FILTER_VALIDATE_URL) !== false) {
+            return Redirect::to($url->result_document);
+        } else {
+            return StorageService::download(["file" =>$url_document]);
+        }
     }
 
     public function sendComments($base64)

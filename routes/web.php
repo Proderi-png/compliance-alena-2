@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\MettingDocument\MettingDocumentController;
 use App\Http\Controllers\proderiController;
 use App\Http\Controllers\ReportsController;
+use App\Http\Controllers\User\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ServiceRequestController;
 use App\Http\Controllers\StatisticsController;
@@ -20,6 +21,16 @@ Route::middleware([
     Route::get('/dashboard', function () {
         return view('module.dashboard.index');
     })->name('dashboard');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Rutas módulo profile/
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth'])->group(function () {
+    Route::get('/profile', [ProfileController::class,'index'])->name('profile.index');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
 });
 
 

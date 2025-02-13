@@ -25,10 +25,7 @@ use App\Models\ServiceRequestModel as ServiceRequest;
 use Filament\Tables\Actions\Action;
 
 use Filament\Tables\Table;
-
-use Filament\Tables\Filters\MultiSelectFilter;
-use Filament\Tables\Columns\BadgeColumn;
-use Filament\Tables\Columns\LinkColumn;
+use Filament\Actions\StaticAction;
 
 class ListServiceRequestLivewire extends Component implements HasForms, HasTable
 {
@@ -88,10 +85,19 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                         }),
                     TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable()->default('-'),
                     TextColumn::make('result_document')->label('Documento de resultado')->toggleable()->default('-')
-                        ->formatStateUsing(fn($record) => $record->result_document ? 'Ver Informe' : '-')
-                        ->url(fn($record) => $record->result_document ? route('ope.service-request.read-documents', ['base64' => base64_encode('code=' . $record->code)]) : null),
+                    ->formatStateUsing(fn ($record) => $record->result_document ? 'Ver Informe': '-')
+                    ->action(
+                        Action::make('modalresultdocument')
+                        ->label('Informes de la solicitud')
+                        ->icon('heroicon-o-eye')
+                        ->color('success')
+                        ->modalContent(fn ($record): View => view(
+                            'livewire.module.modal.resultdocuments',
+                            ['record' => $record],
+                        ))->modalSubmitAction(false)->modalCancelAction(fn (StaticAction $action) => $action->label('Cerrar')),
+                    ),
                     TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud'),
-                    TextColumn::make('created_at')
+                    TextColumn::make('updated_at')
     ->label('Vencimiento')
     ->badge() // Habilitar el diseño tipo badge
     ->formatStateUsing(function ($record) {

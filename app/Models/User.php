@@ -18,6 +18,8 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
 
+use App\Notifications\ResetPasswordNotification;
+
 class User extends Authenticatable
 {
     use HasApiTokens;
@@ -125,5 +127,10 @@ class User extends Authenticatable
     public function serviceRequestsAsOperador()
     {
         return $this->hasMany(ServiceRequest::class, 'user_operador_id');
+    }
+
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new ResetPasswordNotification($token));
     }
 }
