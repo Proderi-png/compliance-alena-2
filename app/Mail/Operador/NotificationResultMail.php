@@ -18,6 +18,8 @@ class NotificationResultMail extends Mailable
     public $number_queries;
     public $date;
     public $comment;
+    public $observations = '';
+    public $color;
 
     /**
      * Create a new message instance.
@@ -31,20 +33,26 @@ class NotificationResultMail extends Mailable
         setlocale(LC_TIME, 'es_ES.UTF-8');
         $this->date = Carbon::now()->translatedFormat('d \d\e F \d\e Y');
         
-        if($item->operador_to_customer_comment != null)
+        if($item->result == "Desfavorable")
         {
-            $this->comment = $item->operador_to_customer_comment;
-        }else
+            $this->color = "red;";
+            $this->comment = "presenta a la fecha investigaciones y/o condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, Corrupción y Soborno Transnacional.";
+        }elseif($item->result == "Favorable")
         {
+            $this->color = "green;";
+            $this->comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
+        }else{
+            $this->color = "orange;";
             $this->comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
         }
+        $this->observations = "Obsercaciones: ".$item->operador_to_customer_comment;
     }
 
     public function build()
     {
         return $this->subject('Resultado de solicitud de: '.$this->item->type_service.' - '.$this->item->name_of_the_evaluated)
                     ->to($this->item->user->email)
-                    ->view('emails.operador.notification-result', ['item' => $this->item, 'number_queries' => $this->number_queries, 'date' => $this->date, "comment" => $this->comment]);
+                    ->view('emails.operador.notification-result', ['item' => $this->item, 'number_queries' => $this->number_queries, 'date' => $this->date, "comment" => $this->comment,'observations' => $this->observations]);
     }
 
     /**

@@ -72,7 +72,6 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                     TextColumn::make('phone_2')->label('Celular 2')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('address')->label('Dirección')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('city')->label('Ciudad')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
-                    TextColumn::make('operador_to_customer_comment')->label('Comentario del operador')->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('status')->label('Estado')->badge()->sortable()->searchable()->toggleable()
                         ->color(fn(string $state): string => match ($state) {
                             'Pendiente' => 'info',
@@ -97,6 +96,7 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                             ['record' => $record],
                         ))->modalSubmitAction(false)->modalCancelAction(fn (StaticAction $action) => $action->label('Cerrar')),
                     ),
+                    TextColumn::make('operador_to_customer_comment')->label('Observaciones')->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud'),
                     TextColumn::make('updated_at')
     ->label('Vencimiento')
