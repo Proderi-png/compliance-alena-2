@@ -35,7 +35,7 @@
                     </p>
                     <br>
                     <br>
-                    <p style="text-align: center;margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">por lo tanto, se emite el concepto <strong>{{$item->result}}</strong>.
+                    <p style="text-align: center;margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">por lo tanto, se emite el concepto <strong>{{$item->result}} <br> <span>{{$item->operador_to_customer_comment}}</span></strong>.
                         <br>
                         <br>
     

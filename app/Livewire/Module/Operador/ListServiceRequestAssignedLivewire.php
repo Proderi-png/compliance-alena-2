@@ -82,6 +82,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'Intensificada' => 'warning',
                         }),
                     TextColumn::make('customer_comment')->label('Comentario del cliente')->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('operador_to_customer_comment')->label('Comentario del operador')->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')
                 ]
             )
@@ -227,7 +228,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         ->options([
                             'Favorable' => 'Favorable',
                             'Desfavorable' => 'Desfavorable',
-                            'Para revisión' => 'Para revisión',
+                            'Favorable con observación' => 'Favorable con observación',
                         ])->required(fn(Get $get) => $get('status') === 'Realizado')
                         ->visible(function (Get $get) {
                             return $get('status') === 'Realizado';
@@ -321,7 +322,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         ->options([
                             'Favorable' => 'Favorable',
                             'Desfavorable' => 'Desfavorable',
-                            'Para revisión' => 'Para revisión',
+                            'Favorable con observación' => 'Favorable con observación',
                         ])->required(fn(Get $get) => $get('status') === 'Realizado')
                         ->visible(function (Get $get) {
                             return $get('status') === 'Realizado';
