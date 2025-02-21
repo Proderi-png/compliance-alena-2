@@ -48,7 +48,7 @@ return new class extends Migration
                 'Favorable',
                 'Desfavorable',
                 'Sin Definir',
-                'Para revisión'
+                'Favorable con observación',
                 ])->nullable()->default('Sin Definir');
                 // $table->string('result')->nullable()->comment('Resultado');
             $table->string('result_document')->nullable()->comment('Url del documento');
