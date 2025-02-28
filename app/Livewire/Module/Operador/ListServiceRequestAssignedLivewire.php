@@ -73,7 +73,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                     TextColumn::make('type_document')->label('Tipo de documento')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('name_of_the_evaluated')->label('Nombre del evaluado')->sortable()->searchable()->toggleable(),
                     TextColumn::make('identification_number')->label('Num. de identificación')->sortable()->searchable()->toggleable(),
-                    TextColumn::make('counterparty')->label('Contra Parte')->sortable()->searchable(),
+                    TextColumn::make('counterparty')->label('Contraparte')->sortable()->searchable(),
                     TextColumn::make('person_type')->label('Tipo de Persona')->sortable()->searchable(),
                     TextColumn::make('status')->label('Estado')->badge()->sortable()->searchable()->toggleable()
                         ->color(fn(string $state): string => match ($state) {

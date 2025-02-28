@@ -165,8 +165,15 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             $this->person_type = Str::title($state);
                         }),
                     Select::make('counterparty')
-                        ->label('ContraParte')
-                        ->options(['Proveedor' => 'Proveedor', 'Cliente' => 'Cliente', 'Empleado' => 'Empleado', 'Accionista ' => 'Accionista', 'Contratista' => 'Contratista','beneficiario '=>'beneficiario ', 'Otros' => 'Otros'])
+                        ->label('Contraparte')
+                        ->options([
+                            'Proveedor'     => 'Proveedor',
+                            'Cliente'       => 'Cliente',
+                            'Empleado'      => 'Empleado',
+                            'Accionista '   => 'Accionista',
+                            'Contratista'   => 'Contratista',
+                            'beneficiario ' =>'beneficiario ',
+                            'Otros'         => 'Otros'])
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
@@ -356,7 +363,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ])
                             ,
                             FileUpload::make('shareholding_composition_file')
-                                ->label('Archivo de composición accionaria')
+                                ->label('Certificado de composición accionaria')
                                 ->disk('local')
                                 ->visibility('public')
                                 ->directory('due_diligences')
@@ -379,7 +386,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     $get('person_type') == 'Juridica'
                                 ),
                             FileUpload::make('statement_income_file')
-                                ->label('Archivo de declaración de renta')
+                                ->label('Archivo de declaración de renta(ultimo año)')
                                 ->disk('local')
                                 ->visibility('public')
                                 ->directory('due_diligences')
