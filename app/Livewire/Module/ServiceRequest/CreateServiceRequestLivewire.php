@@ -56,6 +56,8 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
     public $knowledge_format_file = "";
     public $bank_certification_file = "";
     public $commercial_references_file = "";
+    public $payment_slip_file = "";
+    public $credit_application_file = "";
     public $rut_file = "";
     public $Other = "";
     public $phone_1 = "";
@@ -80,6 +82,799 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
     public $urlAPI = '';
 
     public $array = [];
+
+    public $options = [
+        "Proveedor" => [
+            "Natural" => [
+                "identification_document_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ],
+            "Juridica" => [
+                "identification_document_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ]
+        ],
+        "Cliente" => [
+            "Natural" => [
+                "identification_document_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ],
+            "Juridica" => [
+                "identification_document_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ]
+        ],
+        "Contratista" => [
+            "Natural" => [
+                "identification_document_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ],
+            "Juridica" => [
+                "identification_document_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ]
+        ],
+        "Empleado" => [
+            "Natural" => [
+                "identification_document_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ],
+            "Juridica" =>  [
+                "identification_document_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ],
+        ],
+        "Cliente DDI" => [
+            "Natural" => [
+                "identification_document_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "credit_application_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "payment_slip_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ],
+            "Juridica" =>  [
+                "identification_document_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "credit_application_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "payment_slip_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ],
+        ],
+        "Saniamiento" => [
+            "Natural" => [
+                "identification_document_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "other_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ]
+            ],
+            "Juridica" =>  [
+                "identification_document_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible"  => false
+                ],
+                "other_file" => [
+                    "required" => true,
+                    "visible"  => true
+                ]
+            ],
+        ],
+        "Accionista" => [
+            "Natural" => [
+                "identification_document_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ],
+            "Juridica" =>  [
+                "identification_document_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ],
+        ],
+        "beneficiario" => [
+            "Natural" => [
+                "identification_document_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ],
+            "Juridica" =>  [
+                "identification_document_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ],
+        ],
+        "Otros" => [
+            "Natural" => [
+                "identification_document_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ],
+            "Juridica" =>  [
+                "identification_document_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible"  => true
+                ]
+            ],
+        ],
+    ];
 
     public function mount(): void
     {
@@ -112,7 +907,12 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
 
                     Select::make('type_document')
                         ->label('Tipo de documento')
-                        ->options(['Cedula de Ciudadania' => 'Cedula de Ciudadania', 'NIT' => 'NIT', 'Permiso de Permanencia' => 'Permiso de Permanencia', 'Personas expuestas políticamente' => 'Personas expuestas políticamente'])
+                        ->options([
+                            'Cedula de Ciudadania'              => 'Cedula de Ciudadania',
+                            'NIT'                               => 'NIT',
+                            'Permiso de Permanencia'            => 'Permiso de Permanencia',
+                            'Personas expuestas políticamente'  => 'Personas expuestas políticamente'
+                        ])
                         ->reactive()
                         ->hidden(
                             fn(Get $get) =>
@@ -153,7 +953,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
 
                     Select::make('person_type')
                         ->label('Tipo de Persona')
-                        ->options(['Natural' => 'Natural', 'Juridica' => 'Juridica'])
+                        ->options([
+                            'Natural' => 'Natural',
+                            'Juridica' => 'Juridica'
+                        ])
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
@@ -170,10 +973,13 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             'Proveedor'     => 'Proveedor',
                             'Cliente'       => 'Cliente',
                             'Empleado'      => 'Empleado',
-                            'Accionista '   => 'Accionista',
+                            'Accionista'   => 'Accionista',
                             'Contratista'   => 'Contratista',
-                            'beneficiario ' =>'beneficiario ',
-                            'Otros'         => 'Otros'])
+                            'beneficiario' => 'beneficiario ',
+                            'Cliente DDI'   => 'Cliente DDI',
+                            'Saniamiento'   => 'Saniamiento',
+                            'Otros'         => 'Otros'
+                            ])
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
@@ -246,7 +1052,12 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
 
                     Select::make('type_document')
                         ->label('Tipo de Documento')
-                        ->options(['Cedula de Ciudadania' => 'Cedula de Ciudadania', 'NIT' => 'NIT', 'Permiso de Permanencia' => 'Permiso de Permanencia', 'Personas expuestas políticamente' => 'Personas expuestas políticamente']),
+                        ->options([
+                            'Cedula de Ciudadania'              => 'Cedula de Ciudadania',
+                            'NIT'                               => 'NIT',
+                            'Permiso de Permanencia'            => 'Permiso de Permanencia',
+                            'Personas expuestas políticamente'  => 'Personas expuestas políticamente']
+                        ),
                     TextInput::make('identification_number')
                         ->label('Numero de Identificacion'),
                     TextInput::make('name')
@@ -254,13 +1065,13 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                     Select::make('role')
                         ->label('Rol')
                         ->options([
-                            'representante legal ' => 'Representante legal ',
-                            'accionista ' => 'Accionista ',
-                            'junta directiva' => 'Junta directiva',
-                            'maximo organo' => 'Maximo organo',
-                            'apoderado' => 'Apoderado',
-                            'revisor fiscal principal','revisor fiscal principal',
-                            'revisor fiscal suplente','revisor fiscal suplente'
+                            'representante legal '     => 'Representante legal ',
+                            'accionista '              => 'Accionista ',
+                            'junta directiva'          => 'Junta directiva',
+                            'maximo organo'            => 'Maximo organo',
+                            'apoderado'                => 'Apoderado',
+                            'revisor fiscal principal' => 'revisor fiscal principal',
+                            'revisor fiscal suplente'  => 'revisor fiscal suplente'
                         ])
                 ])
                 ->columns(4)
@@ -277,7 +1088,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             FileUpload::make('identification_document_file')
                                 ->label('Documento de identidad')
                                 ->disk('local')
-                                ->required()
+                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'identification_document_file')['required'])
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
@@ -293,6 +1104,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'identification_document_file')['visible'])
                             ,
                             FileUpload::make('rut_file')
                                 ->label('RUT')
@@ -312,6 +1124,8 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
+                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'rut_file')['required'])
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'rut_file')['visible'])
                             ,
                             FileUpload::make('chamber_commerce_file')
                                 ->label('Archivo de cámara de comercio')
@@ -322,10 +1136,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('chamber_commerce_file-');
                                 })
                                 ->reactive()
-                                ->required(
-                                    fn(Get $get) =>
-                                    $get('person_type') == 'Juridica'
-                                )
+                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'chamber_commerce_file')['required'])
                                 ->maxSize(5024)
                                 ->acceptedFileTypes([
                                     'application/pdf',
@@ -336,8 +1147,8 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'chamber_commerce_file')['visible'])
                             ,
-
                             FileUpload::make('financial_state_file')
                                 ->label('Archivo de estado financiero')
                                 ->disk('local')
@@ -347,10 +1158,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('financial_state_file-');
                                 })
                                 ->reactive()
-                                ->required(
-                                    fn(Get $get) =>
-                                    $get('person_type') == 'Juridica'
-                                )
+                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'financial_state_file')['required'])
                                 ->maxSize(5024)
                                 ->acceptedFileTypes([
                                     'application/pdf',
@@ -361,6 +1169,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'financial_state_file')['visible'])
                             ,
                             FileUpload::make('shareholding_composition_file')
                                 ->label('Certificado de composición accionaria')
@@ -381,10 +1190,9 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
                                 ->reactive()
-                                ->required(
-                                    fn(Get $get) =>
-                                    $get('person_type') == 'Juridica'
-                                ),
+                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'shareholding_composition_file')['required'])
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'shareholding_composition_file')['visible'])
+                            ,
                             FileUpload::make('statement_income_file')
                                 ->label('Archivo de declaración de renta(ultimo año)')
                                 ->disk('local')
@@ -404,10 +1212,9 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
                                 ->reactive()
-                                ->required(
-                                    fn(Get $get) =>
-                                    $get('person_type') == 'Juridica'
-                                ),
+                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'statement_income_file')['required'])
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'statement_income_file')['visible'])
+                            ,
                             FileUpload::make('commercial_references_file')
                                 ->label('Archivo de referencias comerciales')
                                 ->disk('local')
@@ -426,7 +1233,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
-                                ->reactive(),
+                                ->reactive()
+                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'commercial_references_file')['required'])
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'commercial_references_file')['visible'])
+                            ,
                             FileUpload::make('bank_certification_file')
                                 ->label('Archivo de certificación bancaria')
                                 ->disk('local')
@@ -445,7 +1255,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
-                                ->reactive(),
+                                ->reactive()
+                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'bank_certification_file')['required'])
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'bank_certification_file')['visible'])
+                            ,
                             FileUpload::make('knowledge_format_file')
                                 ->label('Archivo de formato de conocimiento')
                                 ->disk('local')
@@ -466,8 +1279,55 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
+                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'knowledge_format_file')['required'])
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'knowledge_format_file')['visible'])
                             ,
-
+                            FileUpload::make('credit_application_file')
+                                ->label('Solicitud de Crédito')
+                                ->disk('local')
+                                ->reactive()
+                                ->required()
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('credit_application_file-');
+                                })
+                                ->maxSize(5024)
+                                ->acceptedFileTypes([
+                                    'application/pdf',
+                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                    'application/msword',
+                                    'application/vnd.ms-excel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                    'application/vnd.ms-powerpoint',
+                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                                ])
+                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'credit_application_file')['required'])
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'credit_application_file')['visible'])
+                            ,
+                            FileUpload::make('payment_slip_file')
+                                ->label('Volante de pago')
+                                ->disk('local')
+                                ->reactive()
+                                ->required()
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('payment_slip_file-');
+                                })
+                                ->maxSize(5024)
+                                ->acceptedFileTypes([
+                                    'application/pdf',
+                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                    'application/msword',
+                                    'application/vnd.ms-excel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                    'application/vnd.ms-powerpoint',
+                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                                ])
+                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'payment_slip_file')['required'])
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'payment_slip_file')['visible'])
+                            ,
                             FileUpload::make('other_file')
                                 ->label('Otros Archivos')
                                 ->disk('local')
@@ -486,9 +1346,9 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     'application/vnd.ms-powerpoint',
                                     'application/vnd.openxmlformats-officedocument.presentationml.presentation'
                                 ])
+                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'other_file')['required'])
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'other_file')['visible'])
                             ,
-
-
                         ]),
 
 
@@ -516,42 +1376,31 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
 
     public function createjson()
     {
-        $array = [];
-        if ($this->chamber_commerce_file != "") {
-            $array['chamber_commerce_file'] = $this->savefile($this->chamber_commerce_file);
-        }
-        if ($this->financial_state_file != "") {
-            $array['financial_state_file'] = $this->savefile($this->financial_state_file);
-        }
-        if ($this->shareholding_composition_file != "") {
-            $array['shareholding_composition_file'] = $this->savefile($this->shareholding_composition_file);
-        }
-        if ($this->statement_income_file != "") {
-            $array['statement_income_file'] = $this->savefile($this->statement_income_file);
-        }
-        if ($this->identification_document_file != "") {
-            $array['identification_document_file'] = $this->savefile($this->identification_document_file);
-        }
-        if ($this->rut_file != "") {
-            $array['rut_file'] = $this->savefile($this->rut_file);
-        }
-        if ($this->commercial_references_file != "") {
-            $array['commercial_references_file'] = $this->savefile($this->commercial_references_file);
-        }
-        if ($this->bank_certification_file != "") {
-            $array['bank_certification_file'] = $this->savefile($this->bank_certification_file);
-        }
-        if ($this->knowledge_format_file != "") {
-            $array['knowledge_format_file'] = $this->savefile($this->knowledge_format_file);
-        }
-        if ($this->inspektor_file != "") {
-            $array['inspektor_file'] = $this->savefile($this->inspektor_file);
-        }
-        if ($this->other_file != "") {
-            $array['other_file'] = $this->savefile($this->other_file);
+        $files = [
+            'rut_file',
+            'other_file',
+            'inspektor_file',
+            'payment_slip_file',
+            'financial_state_file',
+            'chamber_commerce_file',
+            'statement_income_file',
+            'knowledge_format_file',
+            'bank_certification_file',
+            'credit_application_file',
+            'commercial_references_file',
+            'identification_document_file',
+            'shareholding_composition_file',
+        ];
+
+        $result = [];
+
+        foreach ($files as $file) {
+            if (!empty($this->$file)) {
+                $result[$file] = $this->savefile($this->$file);
+            }
         }
 
-        return $array;
+        return $result;
     }
 
     public function savefile($file)
@@ -566,11 +1415,11 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
     public function submit()
     {
         DB::beginTransaction();
-        $this->form->getState();
-        $this->save();
-        $fotmatos = $this->createjson();
-        $this->newServiceRequest->update(['formats' => $fotmatos]);
-        Mail::queue(new NotificationNewMail($this->uniqid, $this->newServiceRequest));
+            $this->form->getState();
+            $this->save();
+            $fotmatos = $this->createjson();
+            $this->newServiceRequest->update(['formats' => $fotmatos]);
+            Mail::queue(new NotificationNewMail($this->uniqid, $this->newServiceRequest));
         DB::commit();
         $message = "Solicitud de servicio enviada con éxito.";
         return redirect()->route('ope.service-request.index')->with('success', $message);
@@ -597,28 +1446,58 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
         }
 
         $this->newServiceRequest = ServiceRequest::create([
-            'type_service' => $type_service,
-            'code' => $this->uniqid,
-            'counterparty' => $contraparte,
+            'type_service'          => $type_service,
+            'code'                  => $this->uniqid,
+            'counterparty'          => $contraparte,
             'name_of_the_evaluated' => $this->name_of_the_evaluated,
             'identification_number' => $this->identification_number,
-            'type_document' => $this->type_document,
-            'person_type' => $this->person_type,
-            'workstation' => $this->workstation,
-            'phone_1' => $this->phone_1,
-            'phone_2' => $this->phone_2,
-            'address' => $this->address,
-            'city' => $this->city,
-            'customer_comment' => $this->customer_comment,
-            'status' => 'Pendiente',
-            'user_id' => Auth::user()->id,
-            'members' => $this->members
+            'type_document'         => $this->type_document,
+            'person_type'           => $this->person_type,
+            'workstation'           => $this->workstation,
+            'phone_1'               => $this->phone_1,
+            'phone_2'               => $this->phone_2,
+            'address'               => $this->address,
+            'city'                  => $this->city,
+            'customer_comment'      => $this->customer_comment,
+            'status'                => 'Pendiente',
+            'user_id'               => Auth::user()->id,
+            'members'               => $this->members
         ]);
     }
 
-    private function validatesHidden(array $types_services, Get $get)
+    private function getFileUploadOptions(Get $get, string $file_name): array
     {
-        return !in_array($get('type_service'), $types_services);
+        $counterparty = $get('counterparty');
+        $person_type  = $get('person_type');
+
+        if (
+            isset($this->options[$counterparty]) &&
+            isset($this->options[$counterparty][$person_type]) &&
+            isset($this->options[$counterparty][$person_type][$file_name])
+        ) {
+            return $this->options[$counterparty][$person_type][$file_name];
+        }
+
+        return [
+            'visible'  => false,
+            'required' => false,
+        ];
+    }
+
+    private function validatesFileuploadHidden(Get $get, array $values1, string $column1, ?array $values2 = null, ?string $column2 = null):bool
+    {
+        $isValid = in_array($get($column1), $values1);
+
+        if ($values2 !== null && $column2 !== null) {
+            $isValid = $isValid && in_array($get($column2), $values2);
+        }
+
+        return !$isValid;
+    }
+
+    private function validatesHidden(array $types_services, Get $get, $column = "type_service")
+    {
+        return !in_array($get($column), $types_services);
     }
 
     private function validatesRequired(array $types_services, Get $get)
