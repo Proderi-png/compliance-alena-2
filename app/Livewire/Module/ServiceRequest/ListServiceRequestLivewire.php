@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use App\Models\ServiceRequestModel as ServiceRequest;
+use App\Models\User;
 use Filament\Tables\Actions\Action;
 
 use Filament\Tables\Table;
@@ -43,10 +44,21 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
     {
         $user_operator = ["9dbd1a4f-92bc-4307-b0c4-b66f5cea5790", "9dbd197c-1d3c-4486-bff5-f1ef217fa630", "9dbd1c11-1074-460f-8f8d-8d8513685259"];
         $query = ServiceRequest::query()->whereIn('status', ['Pendiente', 'En proceso', 'Realizada', 'Realizado', 'Cancelada', 'Cancelado', 'Cancelada por el cliente', 'Intensificada']);
-        if (in_array(Auth::user()->id, $user_operator)) {
-            $query->whereIn('user_operador_id', $user_operator);
+
+
+        $activeCompanyId = session('active_company_id');
+
+        if ($activeCompanyId AND Auth::user()->hasRole('Oficial de Cumplimiento')) {
+            $usersInCompany = User::whereHas('company', function ($q) use ($activeCompanyId) {
+                $q->where('companies.id', $activeCompanyId);
+            })->pluck('id');
+            $query->whereIn('user_id', $usersInCompany);
         } else {
-            $query->where('user_id', Auth::user()->id);
+            if (in_array(Auth::user()->id, $user_operator)) {
+                $query->whereIn('user_operador_id', $user_operator);
+            } else {
+                $query->where('user_id', Auth::user()->id);
+            }
         }
         return $query;
     }
@@ -61,6 +73,10 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
             ->columns(
                 [
                     TextColumn::make('code')->label('Código')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('user.company.name')
+                    ->visible(fn () => auth()->user()->hasRole('Oficial de Cumplimiento'))
+                    ->description(fn ($record): string => $record->user->name." ".$record->user->lastname)
+                    ->label('Cliente')->sortable()->searchable()->toggleable(),
                     TextColumn::make('type_service')->label('Tipo de servicio')->sortable()->searchable()->toggleable(),
                     TextColumn::make('type_document')->label('Tipo de documento')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('name_of_the_evaluated')->label('Nombre del evaluado')->sortable()->searchable()->toggleable(),

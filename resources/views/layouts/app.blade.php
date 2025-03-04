@@ -53,6 +53,12 @@
         @livewireChartsScripts
         <!-- Scripts -->
         @vite(['resources/js/app.js'])
+        <script>
+            function handleCompanyChange(select) {
+                const companyId = select.value;
+                window.location.href = `/operaciones/set-company/${companyId}`; // Redirige al usuario
+            }
+        </script>
         <script src="https://kit.fontawesome.com/049e213d27.js" crossorigin="anonymous"></script>
     </body>
 </html>

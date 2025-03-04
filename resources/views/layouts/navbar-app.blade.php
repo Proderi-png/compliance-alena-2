@@ -23,28 +23,32 @@
             </div>
 
             <div class="hidden w-full max-w-sm lg:flex">
-                {{-- {{ Breadcrumbs::render('dashboard') }} --}}
             </div>
         </div>
 
         <!-- Items navbar -->
-        {{-- <div class="flex-none hidden lg:mr-2 lg:block">
-
-            <ul class="menu menu-horizontal p-0">
-                <!-- Navbar menu content here -->
-                <li>
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
-                    </x-nav-link>
-                </li>
-                <li>
-                    <x-nav-link :href="route('consultancies.index')" :active="request()->routeIs('consultancies.*')">
-                        {{ __('Consultancies') }}
-                    </x-nav-link>
-                </li>
-            </ul>
-
-        </div> --}}
+        @can('Oficial de Cumplimiento')
+            <div class="flex-none hidden px-6 lg:block">
+                <div class="flex items-center space-x-2">
+                    <!-- Label -->
+                    <label for="my-select" class="text-sm font-medium text-gray-800">EMPRESA: </label>
+            
+                    <!-- Select -->
+                    <select id="my-select" class="select select-success select-md w-full max-w-md" onchange="handleCompanyChange(this)">
+                        @if (Auth::user()->companies->isNotEmpty())
+                            <option disabled selected>Elige una empresa</option>
+                            @foreach (Auth::user()->companies as $company )
+                                <option value="{{$company->id}}"  {{ session('active_company_id') == $company->id ? 'selected' : '' }}>{{$company->name}} {{Auth::user()->company_id == $company->id ? '(default)': ''}}</option>
+                            @endforeach
+                        @else
+                            <option disabled selected>{{Auth::user()->company->name}} (default) </option>
+                        @endif
+                    
+                    </select>
+                </div>
+            </div>
+        @endcan
+        
 
         <!-- Dropdown del avatar de perfil -->
         <div class="flex-0 gap-3">
@@ -65,14 +69,6 @@
                     <li>
                         <a href="{{ route('profile.index') }}">{{ __('Perfil de Usuario') }}</a>
                     </li>
-
-                    <!-- Directiva can para verificar si el usuario tiene o no un permiso -->
-                    {{-- @can('admin.index')
-                        <!-- Link admin -->
-                        <li>
-                            <a href="{{ route('admin.index') }}">{{ __('Admin') }}</a>
-                        </li>
-                    @endcan --}}
 
                     <!-- Link logout -->
                     <form method="POST" action="{{ route('logout') }}">

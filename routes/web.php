@@ -53,6 +53,10 @@ Route::middleware(['auth', 'check.permissions:service.requests,Oficial de Cumpli
     })->name('ope.service-request.open-result');
 });
 
+Route::middleware(['auth','check.permissions:Oficial de Cumplimiento'])->group(function () {
+    Route::get('/operaciones/set-company/{company_id}', [ServiceRequestController::class, 'setCompany'])->name('ope.service-request.set-company');
+});
+
 /*
 |--------------------------------------------------------------------------
 | Rutas módulo Operador

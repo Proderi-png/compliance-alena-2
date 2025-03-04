@@ -57,4 +57,9 @@ class CompaniesModel extends Model
     {
         return $this->hasMany(User::class, 'company_id');
     }
+
+    public function users_asing()
+    {
+        return $this->belongsToMany(User::class, 'companies_model_user', 'company_id', 'user_id');
+    }
 }

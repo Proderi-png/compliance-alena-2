@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
-
+use App\Models\CompaniesModel;
 use Illuminate\Http\Request;
 use App\Services\ServiceRequests;
 use App\Models\ServiceRequestModel;
 use Illuminate\Support\Facades\Auth;
 use App\Models\ReadDocumentsModel as ReadDocuments;
-
+use App\Models\User;
 use App\Services\StorageService;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
@@ -83,6 +83,20 @@ class ServiceRequestController extends Controller
         $requestsMade = ServiceRequests::countStatusIn(['Realizado'],'user_operador_id',Auth::user()->id);
         $canceledRequests = ServiceRequests::countStatusIn( ['Cancelada', 'Cancelada por el cliente'], 'user_operador_id', Auth::user()->id);
         return view('module.operador.finished',compact('requestsMade','canceledRequests'));
+    }
+
+
+    public function setCompany($company_id)
+    {
+        $user = User::find(Auth::id());
+        $company = CompaniesModel::findOrFail($company_id);
+
+        if ($user->companies->contains($company)) {
+            session(['active_company_id' => $company->id]);
+            return redirect()->back()->with('success', 'Empresa cambiada exitosamente.');
+        }
+
+        return redirect()->back()->withErrors(['error' => 'No tienes acceso a esta empresa.']);
     }
 
 

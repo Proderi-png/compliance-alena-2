@@ -12,6 +12,8 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use App\Services\UsersService;
 use Illuminate\Support\Facades\Auth;
+use Filament\Forms\Get;
+use App\Models\CompaniesModel;
 
 class EditusersLivewire extends Component implements Forms\Contracts\HasForms
 {
@@ -28,6 +30,7 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
     public $departament;
     public $workstation;
     public $mobile;
+    public $assigned_company;
 
     public $roles = [
         "Administrativo"    => 4,
@@ -42,14 +45,15 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
     {
         $this->user = UsersService::getUserById($user);
         $this->form->fill([
-            'name'          => $this->user->name,
-            'lastname'      => $this->user->lastname,
-            'email'         => $this->user->email,
-            'Rol'           => $this->user->roles->first()?->name, // Obtiene el nombre del primer rol
-            'status'        => $this->user->status,
-            'departament'   => $this->user->profile->department,
-            'workstation'   => $this->user->profile->workstation,
-            'mobile'        => $this->user->profile->mobile,
+            'name'              => $this->user->name,
+            'lastname'          => $this->user->lastname,
+            'email'             => $this->user->email,
+            'Rol'               => $this->user->roles->first()?->name, // Obtiene el nombre del primer rol
+            'status'            => $this->user->status,
+            'departament'       => $this->user->profile->department,
+            'workstation'       => $this->user->profile->workstation,
+            'mobile'            => $this->user->profile->mobile,
+            'assigned_company'  => $this->user->companies->pluck('id')->toArray(),
         ]);
     }
 
@@ -140,6 +144,17 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
                                 ->required()
                         ]),
                 ]),
+            Card::make('Asignación de empresas (opcional)')
+                ->columns(1)
+                ->extraAttributes(['class' => 'bg-white'])
+                ->schema([
+                    Select::make('assigned_company')
+                    ->label('Empresas Asignadas')
+                    ->searchable()
+                    ->multiple()
+                    ->options(CompaniesModel::pluck('name', 'id'))
+                ])
+                ->visible(fn(Get $get) => $get('Rol') == 'Oficial de Cumplimiento'),
         ];
     }
 
@@ -178,6 +193,10 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
 
         // Sincroniza el rol
         $this->user->syncRoles([$this->Rol]);
+        // Actualiza las empresas asignadas
+        $companies = $this->assigned_company;
+        array_push($companies, Auth::user()->company->id);
+        $this->user->companies()->sync($companies);
     }
 
     public function placeholder()

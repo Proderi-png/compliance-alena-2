@@ -133,4 +133,9 @@ class User extends Authenticatable
     {
         $this->notify(new ResetPasswordNotification($token));
     }
+
+    public function companies()
+    {
+        return $this->belongsToMany(Company::class,'companies_model_user', 'user_id', 'company_id');
+    }
 }

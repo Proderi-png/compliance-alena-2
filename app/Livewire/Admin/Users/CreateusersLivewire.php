@@ -3,6 +3,7 @@
 namespace App\Livewire\Admin\Users;
 
 use App\Mail\Admin\NotificationNewUserMail;
+use App\Models\CompaniesModel;
 use Livewire\Component;
 
 use Filament\Forms;
@@ -35,6 +36,7 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
     public $workstation;
     public $city;
     public $mobile;
+    public $assigned_company;
 
     public $array = [];
 
@@ -159,6 +161,19 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
                         ]),
                 ]),
 
+            Card::make('Asignación de empresas (opcional)')
+                ->columns(1)
+                ->extraAttributes(['class' => 'bg-white'])
+                ->schema([
+                    Select::make('assigned_company')
+                    ->label('Empresas Asignadas')
+                    ->searchable()
+                    ->multiple()
+                    ->options(CompaniesModel::where('id', '!=', auth()->user()->company_id)
+                    ->pluck('name', 'id'))
+                ])
+                ->visible(fn(Get $get) => $get('Rol') == 'Oficial de Cumplimiento'),
+
         ];
     }
 
@@ -194,10 +209,10 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
     public function submit()
     {
         DB::beginTransaction();
-        $this->form->getState();
-        $this->save();
-        Mail::queue(new NotificationNewUserMail($this->email, $this->password));
-        DB::commit();
+            $this->form->getState();
+            $this->save();
+            Mail::queue(new NotificationNewUserMail($this->email, $this->password));
+            DB::commit();
         $message = "Usuario creado con éxito.";
 
         return redirect()->route('admin.users.index')->with('success', $message);
@@ -209,7 +224,6 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
             $this->password = Str::random(12);
         }
 
-
         $user = \App\Services\UsersService::createUsers([
             'name' => strtoupper(preg_replace("/[^a-zA-Z0-9\s]/", "", $this->name)),
             'lastname' => strtoupper(preg_replace("/[^a-zA-Z0-9\s]/", "", $this->lastname)),
@@ -219,13 +233,17 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
             'password' => $this->password,
             'status' => $this->status
         ])
-            ->createProfile([
-                    'workstation' => strtoupper($this->workstation),
-                    'department' => strtoupper($this->departament),
-                    'mobile' => $this->mobile
-                ])
-            ->assignRoleTo($this->Rol)
-            ->get();
+        ->createProfile([
+                'workstation' => strtoupper($this->workstation),
+                'department' => strtoupper($this->departament),
+                'mobile' => $this->mobile
+            ])
+        ->assignRoleTo($this->Rol)
+        ->get();
+
+        $companies = $this->assigned_company;
+        array_push($companies, Auth::user()->company->id);
+        $user->companies()->sync($companies);
     }
 
     public function placeholder()
