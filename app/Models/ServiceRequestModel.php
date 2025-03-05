@@ -5,13 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
-use App\Models\PolygraphRequestModel;
-use App\Models\VettingRequestModel;
-use App\Models\ProviderModel;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Testing\Fluent\Concerns\Has;
-use Spatie\Activitylog\Traits\LogsActivity;
-use Spatie\Activitylog\LogOptions;
 
 class ServiceRequestModel extends Model
 {

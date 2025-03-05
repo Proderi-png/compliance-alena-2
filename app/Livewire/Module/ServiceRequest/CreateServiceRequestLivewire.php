@@ -530,7 +530,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 ]
             ],
         ],
-        "Saniamiento" => [
+        "Saneamiento" => [
             "Natural" => [
                 "identification_document_file" => [
                     "required" => false,
@@ -973,11 +973,11 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             'Proveedor'     => 'Proveedor',
                             'Cliente'       => 'Cliente',
                             'Empleado'      => 'Empleado',
-                            'Accionista'   => 'Accionista',
+                            'Accionista'    => 'Accionista',
                             'Contratista'   => 'Contratista',
-                            'beneficiario' => 'beneficiario ',
+                            'beneficiario'  => 'beneficiario ',
                             'Cliente DDI'   => 'Cliente DDI',
-                            'Saniamiento'   => 'Saniamiento',
+                            'Saneamiento'   => 'Saneamiento',
                             'Otros'         => 'Otros'
                             ])
                         ->hidden(
