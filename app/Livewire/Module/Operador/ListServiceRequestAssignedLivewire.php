@@ -413,7 +413,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
 
                     } else {
                         $date = $this->dateSeparate($record->created_at);
-                        $folderPath = 'CLIENTES/' . $record->user->company->name."/".$date['Y']."/".$date['m']."/".$record->identification_number;
+                        $folderPath = 'CONSULTORES/'.$record->user->company->name."/".$date['Y']."/".$date['m']."/".$record->identification_number;
                         $link = ServiceRequests::uploadFile($data['archivo'], $folderPath);
                         $links = count($link) >= 2 ? json_encode(array_values($link), JSON_UNESCAPED_SLASHES) : array_values($link)[0];
 
@@ -478,7 +478,8 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         ]);
 
                     } else {
-                        $folderPath = 'CLIENTES/' . $record->user->company->name . "/" . date('Y') . "/" . date('m') . "/" . $record->name_of_the_evaluated;
+                        $date = $this->dateSeparate($record->created_at);
+                        $folderPath = 'CONSULTORES/'.$record->user->company->name."/".$date['Y']."/".$date['m']."/".$record->identification_number;
                         $link = ServiceRequests::uploadFile($data['archivo'], $folderPath);
                         $links = count($link) >= 2 ? json_encode(array_values($link), JSON_UNESCAPED_SLASHES) : array_values($link)[0];
                         $record->update([
