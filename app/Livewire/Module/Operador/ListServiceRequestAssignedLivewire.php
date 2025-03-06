@@ -254,7 +254,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         // ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file, $record): string {
                         //     return (string) str($record->code . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('informe-');
                         // })
-                        ->maxSize(10024)
+                        ->maxSize(20024)
                         ->acceptedFileTypes([
                             'application/pdf',
                             'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
