@@ -63,7 +63,7 @@ class AddCommentServiceRequestLivewire extends Component implements HasForms
                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                     return (string) str($this->code.'-'. rand(1,10). '.' . $file->getClientOriginalExtension())->prepend('informe-poligrafista-');
                 })
-                ->maxSize(5024)
+                ->maxSize(20000)
                 ->acceptedFileTypes([
                     'application/pdf',
                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
