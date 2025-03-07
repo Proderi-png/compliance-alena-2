@@ -13,6 +13,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms;
+use Filament\Support\Enums\Alignment;
 use Illuminate\Support\Str;
 use Illuminate\Support\Arr;
 use Filament\Forms\Components\Section as Card;
@@ -23,7 +24,6 @@ use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\Fieldset;
 use Filament\Forms\Components\Textarea;
 use Illuminate\Support\Facades\Storage;
-use Filament\Support\Enums\Alignment;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\FileUpload;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -1076,8 +1076,8 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 ])
                 ->columns(4)
                 ->createItemButtonLabel('Agregar Miembro')
-                ->reorderable(false)
-                ->addActionAlignment(Alignment::Start),
+                ->reorderable(false),
+                //->addActionAlignment(Alignment::Start),
 
             Card::make()
                 ->schema([
