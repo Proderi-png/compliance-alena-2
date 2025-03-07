@@ -1094,7 +1094,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('identification_document_file-');
                                 })
-                                ->maxSize(5024)
+                                ->maxSize(20000)
                                 ->acceptedFileTypes([
                                     'application/pdf',
                                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -1114,7 +1114,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('rut_file-');
                                 })
-                                ->maxSize(5024)
+                                ->maxSize(20000)
                                 ->acceptedFileTypes([
                                     'application/pdf',
                                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -1137,7 +1137,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 })
                                 ->reactive()
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'chamber_commerce_file')['required'])
-                                ->maxSize(5024)
+                                ->maxSize(20000)
                                 ->acceptedFileTypes([
                                     'application/pdf',
                                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -1159,7 +1159,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 })
                                 ->reactive()
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'financial_state_file')['required'])
-                                ->maxSize(5024)
+                                ->maxSize(20000)
                                 ->acceptedFileTypes([
                                     'application/pdf',
                                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -1179,7 +1179,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('shareholding_composition_file-');
                                 })
-                                ->maxSize(5024)
+                                ->maxSize(20000)
                                 ->acceptedFileTypes([
                                     'application/pdf',
                                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -1201,7 +1201,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('statement_income_file-');
                                 })
-                                ->maxSize(5024)
+                                ->maxSize(20000)
                                 ->acceptedFileTypes([
                                     'application/pdf',
                                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -1223,7 +1223,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('commercial_references_file-');
                                 })
-                                ->maxSize(5024)
+                                ->maxSize(20000)
                                 ->acceptedFileTypes([
                                     'application/pdf',
                                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -1245,7 +1245,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('bank_certification_file-');
                                 })
-                                ->maxSize(5024)
+                                ->maxSize(20000)
                                 ->acceptedFileTypes([
                                     'application/pdf',
                                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -1269,7 +1269,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('knowledge_format_file-');
                                 })
-                                ->maxSize(5024)
+                                ->maxSize(20000)
                                 ->acceptedFileTypes([
                                     'application/pdf',
                                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -1292,7 +1292,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('credit_application_file-');
                                 })
-                                ->maxSize(5024)
+                                ->maxSize(20000)
                                 ->acceptedFileTypes([
                                     'application/pdf',
                                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -1315,7 +1315,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('payment_slip_file-');
                                 })
-                                ->maxSize(5024)
+                                ->maxSize(20000)
                                 ->acceptedFileTypes([
                                     'application/pdf',
                                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -1336,7 +1336,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('other_file-');
                                 })
-                                ->maxSize(5024)
+                                ->maxSize(20000)
                                 ->acceptedFileTypes([
                                     'application/pdf',
                                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
