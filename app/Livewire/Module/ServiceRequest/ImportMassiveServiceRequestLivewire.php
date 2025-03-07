@@ -67,16 +67,7 @@ class ImportMassiveServiceRequestLivewire extends Component implements HasForms
                         ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                             return (string) str($this->code.'-'. rand(1,10). '.' . $file->getClientOriginalExtension())->prepend('informe-poligrafista-');
                         })
-                        ->maxSize(5024)
-                        ->acceptedFileTypes([
-                            'application/pdf',
-                            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                            'application/msword',
-                            'application/vnd.ms-excel',
-                            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                            'application/vnd.ms-powerpoint',
-                            'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                        ])
+                        ->maxSize(20000)
                         ->visible(function($record){
                             return $this->response === 'activo';
                         })

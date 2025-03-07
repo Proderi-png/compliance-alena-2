@@ -1095,15 +1095,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('identification_document_file-');
                                 })
                                 ->maxSize(20000)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'identification_document_file')['visible'])
                             ,
                             FileUpload::make('rut_file')
@@ -1115,15 +1106,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('rut_file-');
                                 })
                                 ->maxSize(20000)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'rut_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'rut_file')['visible'])
                             ,
@@ -1138,15 +1120,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->reactive()
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'chamber_commerce_file')['required'])
                                 ->maxSize(20000)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'chamber_commerce_file')['visible'])
                             ,
                             FileUpload::make('financial_state_file')
@@ -1160,15 +1133,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->reactive()
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'financial_state_file')['required'])
                                 ->maxSize(20000)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'financial_state_file')['visible'])
                             ,
                             FileUpload::make('shareholding_composition_file')
@@ -1180,15 +1144,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('shareholding_composition_file-');
                                 })
                                 ->maxSize(20000)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
                                 ->reactive()
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'shareholding_composition_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'shareholding_composition_file')['visible'])
@@ -1202,15 +1157,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('statement_income_file-');
                                 })
                                 ->maxSize(20000)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
                                 ->reactive()
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'statement_income_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'statement_income_file')['visible'])
@@ -1224,15 +1170,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('commercial_references_file-');
                                 })
                                 ->maxSize(20000)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
                                 ->reactive()
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'commercial_references_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'commercial_references_file')['visible'])
@@ -1246,15 +1183,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('bank_certification_file-');
                                 })
                                 ->maxSize(20000)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
                                 ->reactive()
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'bank_certification_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'bank_certification_file')['visible'])
@@ -1270,15 +1198,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('knowledge_format_file-');
                                 })
                                 ->maxSize(20000)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'knowledge_format_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'knowledge_format_file')['visible'])
                             ,
@@ -1293,15 +1212,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('credit_application_file-');
                                 })
                                 ->maxSize(20000)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'credit_application_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'credit_application_file')['visible'])
                             ,
@@ -1316,15 +1226,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('payment_slip_file-');
                                 })
                                 ->maxSize(20000)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'payment_slip_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'payment_slip_file')['visible'])
                             ,
@@ -1337,15 +1238,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('other_file-');
                                 })
                                 ->maxSize(20000)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'other_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'other_file')['visible'])
                             ,

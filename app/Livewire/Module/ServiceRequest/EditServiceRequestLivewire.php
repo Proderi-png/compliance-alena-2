@@ -286,16 +286,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str( uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('identification_document_file-');
                                 })
-                                ->maxSize(5024)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
+                                ->maxSize(20000)
                             ,
                             FileUpload::make('rut_file')
                                 ->label('RUT')
@@ -305,17 +296,8 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('rut_file-');
                                 })
-                                ->maxSize(5024)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
-                            ,
+                                ->maxSize(20000)
+                                                            ,
                             FileUpload::make('chamber_commerce_file')
                                 ->label('Archivo de cámara de comercio')
                                 ->disk('local')
@@ -325,16 +307,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('chamber_commerce_file-');
                                 })
                                 ->reactive()
-                                ->maxSize(5024)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
+                                ->maxSize(20000)
                             ,
 
                             FileUpload::make('financial_state_file')
@@ -346,16 +319,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('financial_state_file-');
                                 })
                                 ->reactive()
-                                ->maxSize(5024)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
+                                ->maxSize(20000)
                             ,
                             FileUpload::make('shareholding_composition_file')
                                 ->label('Archivo de composición accionaria')
@@ -365,16 +329,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('shareholding_composition_file-');
                                 })
-                                ->maxSize(5024)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
+                                ->maxSize(20000)
                                 ->reactive(),
                             FileUpload::make('statement_income_file')
                                 ->label('Archivo de declaración de renta')
@@ -384,16 +339,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('statement_income_file-');
                                 })
-                                ->maxSize(5024)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
+                                ->maxSize(20000)
                                 ->reactive(),
                             FileUpload::make('commercial_references_file')
                                 ->label('Archivo de referencias comerciales')
@@ -403,16 +349,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('commercial_references_file-');
                                 })
-                                ->maxSize(5024)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
+                                ->maxSize(20000)
                                 ->reactive(),
                             FileUpload::make('bank_certification_file')
                                 ->label('Archivo de certificación bancaria')
@@ -422,16 +359,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('bank_certification_file-');
                                 })
-                                ->maxSize(5024)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
+                                ->maxSize(20000)
                                 ->reactive(),
                             FileUpload::make('knowledge_format_file')
                                 ->label('Archivo de formato de conocimiento')
@@ -442,16 +370,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('knowledge_format_file-');
                                 })
-                                ->maxSize(5024)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
+                                ->maxSize(20000)
                             ,
 
                             FileUpload::make('other_file')
@@ -462,16 +381,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('other_file-');
                                 })
-                                ->maxSize(5024)
-                                ->acceptedFileTypes([
-                                    'application/pdf',
-                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                                    'application/msword',
-                                    'application/vnd.ms-excel',
-                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                                    'application/vnd.ms-powerpoint',
-                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-                                ])
+                                ->maxSize(20000)
                             ,
 
 
