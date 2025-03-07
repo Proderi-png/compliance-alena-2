@@ -250,11 +250,11 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         ->multiple()
                         ->required(fn(Get $get) => $get('status') === 'Realizado')
                         ->directory('ope-service-request')
-    
+
                         // ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file, $record): string {
                         //     return (string) str($record->code . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('informe-');
                         // })
-                        ->maxSize(25000)
+                        ->maxSize(10024)
                         ->acceptedFileTypes([
                             'application/pdf',
                             'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -267,7 +267,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         ->visible(function (Get $get) {
                             return $get('vinculo') === 'archivo' && $get('status') === 'Realizado';
                         }),
-                    
+
                     TextInput::make('queries')
                         ->label('No. consulta')
                         ->required()
@@ -347,7 +347,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         // ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file, $record): string {
                         //     return (string) str($record->code . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('informe-');
                         // })
-                        ->maxSize(25000)
+                        ->maxSize(10024)
                         ->acceptedFileTypes([
                             'application/pdf',
                             'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
