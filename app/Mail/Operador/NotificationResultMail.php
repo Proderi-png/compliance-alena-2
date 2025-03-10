@@ -35,24 +35,24 @@ class NotificationResultMail extends Mailable
 
         if($item->result == "Desfavorable")
         {
-            $this->color = "#FF0000;";
+            $this->color = "#FF0000";
             $this->comment = "presenta a la fecha investigaciones y/o condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, Corrupción y Soborno Transnacional.";
         }elseif($item->result == "Favorable")
         {
-            $this->color = "#008000;";
+            $this->color = "#008000";
             $this->comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
         }else{
-            $this->color = "#FFA500;";
+            $this->color = "#FFA500";
             $this->comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
         }
-        $this->observations = "Obsercaciones: ".$item->operador_to_customer_comment;
+        $this->observations = "Observaciones: ".$item->operador_to_customer_comment;
     }
 
     public function build()
     {
         return $this->subject('Resultado de solicitud de: '.$this->item->type_service.' - '.$this->item->name_of_the_evaluated)
                     ->to($this->item->user->email)
-                    ->view('emails.operador.notification-result', ['item' => $this->item, 'number_queries' => $this->number_queries, 'date' => $this->date, "comment" => $this->comment,'observations' => $this->observations,'color' => $this->color]);
+                    ->view('emails.operador.notification-result', compact('item', 'number_queries', 'date', 'comment', 'observations', 'color'));
     }
 
     /**
