@@ -35,14 +35,14 @@ class NotificationResultMail extends Mailable
 
         if($item->result == "Desfavorable")
         {
-            $this->color = "red;";
+            $this->color = "#FF0000;";
             $this->comment = "presenta a la fecha investigaciones y/o condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, Corrupción y Soborno Transnacional.";
         }elseif($item->result == "Favorable")
         {
-            $this->color = "green;";
+            $this->color = "#008000;";
             $this->comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
         }else{
-            $this->color = "orange;";
+            $this->color = "#FFA500;";
             $this->comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
         }
         $this->observations = "Obsercaciones: ".$item->operador_to_customer_comment;
