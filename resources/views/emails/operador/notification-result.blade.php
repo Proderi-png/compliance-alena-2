@@ -16,7 +16,7 @@
                     <br />
                 </p>
 
-                
+
                 <p style="text-align: justify;margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">De acuerdo con la debida diligencia realizada en la plataforma VIXOR, en la cuales se verifica la información general, su documentación y sus antecedentes relacionados en las listas relacionadas con aspectos judiciales, penales, listas vinculantes, listas restrictivas, contrataciones con el Estado, listas PEPS nacionales e internacionales, noticias reputacionales, situaciones frente a órganos de control del Estado Colombiano y sus actividades comerciales, se concluye que:</p><br />
                 <br />
                     <p style="margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">
@@ -35,10 +35,10 @@
                     </p>
                     <br>
                     <br>
-                    <p style="text-align: center;margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">por lo tanto, se emite el concepto <strong style="color:{{$color}}">{{$item->result}} <br><br></strong><span style="text-align: center;font-style: italic">{{$observations}}</span>.
+                    <p style="text-align: center;margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">por lo tanto, se emite el concepto <strong>{{$item->result}} <br><br></strong><span style="text-align: center;font-style: italic">{{$observations}}</span>.
                         <br>
                         <br>
-    
+
                         <a href="{{route('ope.service-request.read-documents', ['base64' => base64_encode('code='.$item->code)])}}" target="_blank">
                         Descargar informe
                         </a>
