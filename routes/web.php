@@ -137,7 +137,7 @@ Route::middleware(['auth','can:service.statistics'])->group(function () {
 */
 Route::middleware(['auth'])->group(function () {
     Route::middleware(['check.permissions:root,management'])->get('/operaciones/reports/general', [ReportsController::class, 'general'])->name('ope.reports.general');
-    Route::middleware(['check.permissions:operador.service,Oficial de Cumplimiento'])->get('/operaciones/reports/generar', [ReportsController::class, 'generar'])->name('ope.reports.generar');
+    Route::middleware(['check.permissions:operador.service,Oficial de Cumplimiento,admin,service.report'])->get('/operaciones/reports/generar', [ReportsController::class, 'generar'])->name('ope.reports.generar');
     Route::middleware(['can:contador'])->get('/operaciones/reports/accountant', [ReportsController::class, 'accountant'])->name('ope.reports.accountant');
     Route::middleware(['can:administrativo'])->get('/operaciones/reports/administrative', [ReportsController::class, 'administrative'])->name('ope.reports.administrative');
 });

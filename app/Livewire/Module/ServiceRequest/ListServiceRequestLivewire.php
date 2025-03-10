@@ -53,7 +53,13 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                 $q->where('companies.id', $activeCompanyId);
             })->pluck('id');
             $query->whereIn('user_id', $usersInCompany);
-        } else {
+        }elseif (Auth::user()->hasRole('Admin')) {
+            $usersInCompany = User::whereHas('company', function ($q) {
+                $q->where('companies.id', Auth::user()->company_id);
+            })->pluck('id');
+            $query->whereIn('user_id', $usersInCompany);
+
+        }else {
             if (in_array(Auth::user()->id, $user_operator)) {
                 $query->whereIn('user_operador_id', $user_operator);
             } else {
@@ -74,9 +80,9 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                 [
                     TextColumn::make('code')->label('Código')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('user.company.name')
-                    ->visible(fn () => auth()->user()->hasRole('Oficial de Cumplimiento'))
+                    ->visible(fn () => auth()->user()->hasRole('Oficial de Cumplimiento') || auth()->user()->hasRole('Admin'))
                     ->description(fn ($record): string => $record->user->name." ".$record->user->lastname)
-                    ->label('Cliente')->sortable()->searchable()->toggleable(),
+                    ->label('Usuario')->sortable()->searchable()->toggleable(),
                     TextColumn::make('type_service')->label('Tipo de servicio')->sortable()->searchable()->toggleable(),
                     TextColumn::make('type_document')->label('Tipo de documento')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('name_of_the_evaluated')->label('Nombre del evaluado')->sortable()->searchable()->toggleable(),

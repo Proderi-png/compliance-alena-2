@@ -76,6 +76,9 @@
             <thead>
               <tr class="bg-base-200">
                 <th class="rounded-tl-lg">Code</th>
+                @can('admin')
+                    <th>Usuario</th>
+                    @endcan
                 <th>Tipo de servicio</th>
                 <th>Evaluado</th>
                 <th>identificación</th>
@@ -89,6 +92,9 @@
                     @foreach ($db as $item)
                         <tr class="hover:bg-base-100">
                             <td>{{$item->code}}</td>
+                            @can('admin')
+                                <td>{{$item->client_name}}</td>
+                            @endcan
                             <td>{{$item->type_service}}</td>
                             <td>{{$item->name_of_the_evaluated}}</td>
                             <td>{{$item->identification_number}}</td>

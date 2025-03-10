@@ -54,7 +54,8 @@ class GenerarReports extends Component
         $this->optionsResult            = ServiceRequestModel::RESULT;
 
         if(Auth::user()->operador == 1)
-            $this->filters['user_id'] = Auth::user()->id;
+            $this->filters['user_id'] = (Auth::user()->roles[0]->name =="Admin") ? '' : Auth::user()->id;
+            $this->filters['company'] = (Auth::user()->roles[0]->name =="Admin") ? Auth::user()->company_id : '';
         if(Auth::user()->operador == 2)
             $this->filters['operador'] = Auth::user()->id;
             $this->companies                = CompaniesModel::select('id','name')->whereNotIn('id', [Auth::user()->company_id] )->get()->pluck('name','id')->toArray();

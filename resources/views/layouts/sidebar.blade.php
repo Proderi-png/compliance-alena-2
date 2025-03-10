@@ -93,7 +93,7 @@
             </x-nav-collapsible>
         @endcan
 
-        @canany(['root', 'operador.service', 'admin', 'management'])
+        @canany(['root', 'operador.service', 'management'])
             <x-nav-collapsible :title="'Estadisticas'" :active="request()->routeIs('ope.statistics.*')">
                 @canany(['root', 'management'])
                     <li>
@@ -111,13 +111,13 @@
                     </li>
                 @endcan
 
-                @can('admin')
+                {{-- @can('admin')
                     <li>
                         <x-nav-link :href="route('ope.statistics.admin')" :active="request()->routeIs('ope.statistics.admin')" class="flex gap-4">
                             <span class="flex-1">{{ __('Cliente') }}</span>
                         </x-nav-link>
                     </li>
-                @endcan
+                @endcan --}}
             </x-nav-collapsible>
         @endcanany
 
@@ -138,7 +138,7 @@
             </x-nav-collapsible>
         @endcan
 
-        @canany(['root', 'operador.service', 'contador', 'administrativo', 'admin', 'management'])
+        @canany(['root', 'operador.service', 'contador', 'administrativo', 'management'])
             <x-nav-collapsible :title="'Informes'" :active="request()->routeIs('ope.reports.*')">
                 <li>
 
@@ -151,7 +151,7 @@
             </x-nav-collapsible>
         @endcanany
 
-        @can('admin')
+        {{-- @can('admin')
             <x-nav-collapsible :title="'Configuración'" :active="request()->routeIs('administrator.*')">
                 @can('users.index')
                     <li>
@@ -161,7 +161,7 @@
                     </li>
                 @endcan
             </x-nav-collapsible>
-        @endcan
+        @endcan --}}
 
         @canany(['root', 'root.user.index', 'operador.provider.index', 'operador.client.index'])
             <x-nav-collapsible :title="'Configuración'" :active="request()->routeIs('admin.*')">

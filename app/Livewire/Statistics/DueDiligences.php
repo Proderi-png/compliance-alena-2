@@ -3,6 +3,7 @@
 namespace App\Livewire\Statistics;
 
 use App\Models\ServiceRequestModel;
+use App\Models\User;
 use Livewire\Component;
 use Asantibanez\LivewireCharts\Facades\LivewireCharts;
 use Asantibanez\LivewireCharts\Models\columnChartModel;
@@ -84,6 +85,15 @@ class DueDiligences extends Component
     })
     ->when($this->hasta ?? null, function ($query) {
         $query->whereDate('created_at', '<=', $this->hasta);
+    })
+    ->when(Auth::user()->hasRole('Admin'), function ($query) {
+        $usersInCompany = User::whereHas('company', function ($q) {
+            $q->where('companies.id', Auth::user()->company_id);
+        })->pluck('id');
+        $query->whereIn('user_id', $usersInCompany);
+    })
+    ->when(Auth::user()->hasRole('Standard'), function ($query) {
+        $query->where('user_id', Auth::id());
     })
     ->where('type_service', 'Debida Diligencia')
     ->get();
