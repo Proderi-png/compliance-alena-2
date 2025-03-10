@@ -24,7 +24,7 @@ class NotificationResultMail extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct($code, $item,$number_queries)
+    public function __construct($code, $item, $number_queries)
     {
         $this->code = $code;
         $this->item = $item;
@@ -33,33 +33,33 @@ class NotificationResultMail extends Mailable
         setlocale(LC_TIME, 'es_ES.UTF-8');
         $this->date = Carbon::now()->translatedFormat('d \d\e F \d\e Y');
 
-        if($item->result == "Desfavorable")
-        {
+        if ($item->result == "Desfavorable") {
             $this->color = "#FF0000";
             $this->comment = "presenta a la fecha investigaciones y/o condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, Corrupción y Soborno Transnacional.";
-        }elseif($item->result == "Favorable")
-        {
+        } elseif ($item->result == "Favorable") {
             $this->color = "#008000";
             $this->comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
-        }else{
+        } else {
             $this->color = "#FFA500";
             $this->comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
         }
-        $this->observations = "Observaciones: ".$item->operador_to_customer_comment;
+        $this->observations = $item->operador_to_customer_comment
+            ? "Observaciones: " . $item->operador_to_customer_comment
+            : '';
     }
 
     public function build()
     {
-        return $this->subject('Resultado de solicitud de: '.$this->item->type_service.' - '.$this->item->name_of_the_evaluated)
-                    ->to($this->item->user->email)
-                    ->view('emails.operador.notification-result', [
-                        'item' => $this->item,
-                        'number_queries' => $this->number_queries,
-                        'date' => $this->date,
-                        'comment' => $this->comment,
-                        'observations' => $this->observations,
-                        'color' => $this->color,
-                    ]);
+        return $this->subject('Resultado de solicitud de: ' . $this->item->type_service . ' - ' . $this->item->name_of_the_evaluated)
+            ->to($this->item->user->email)
+            ->view('emails.operador.notification-result', [
+                'item' => $this->item,
+                'number_queries' => $this->number_queries,
+                'date' => $this->date,
+                'comment' => $this->comment,
+                'observations' => $this->observations,
+                'color' => $this->color,
+            ]);
     }
 
     /**
