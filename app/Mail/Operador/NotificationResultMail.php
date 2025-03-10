@@ -32,7 +32,7 @@ class NotificationResultMail extends Mailable
 
         setlocale(LC_TIME, 'es_ES.UTF-8');
         $this->date = Carbon::now()->translatedFormat('d \d\e F \d\e Y');
-        
+
         if($item->result == "Desfavorable")
         {
             $this->color = "red;";
@@ -52,7 +52,7 @@ class NotificationResultMail extends Mailable
     {
         return $this->subject('Resultado de solicitud de: '.$this->item->type_service.' - '.$this->item->name_of_the_evaluated)
                     ->to($this->item->user->email)
-                    ->view('emails.operador.notification-result', ['item' => $this->item, 'number_queries' => $this->number_queries, 'date' => $this->date, "comment" => $this->comment,'observations' => $this->observations]);
+                    ->view('emails.operador.notification-result', ['item' => $this->item, 'number_queries' => $this->number_queries, 'date' => $this->date, "comment" => $this->comment,'observations' => $this->observations,'color' => $this->color]);
     }
 
     /**
