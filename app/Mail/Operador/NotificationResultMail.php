@@ -52,7 +52,14 @@ class NotificationResultMail extends Mailable
     {
         return $this->subject('Resultado de solicitud de: '.$this->item->type_service.' - '.$this->item->name_of_the_evaluated)
                     ->to($this->item->user->email)
-                    ->view('emails.operador.notification-result', compact('item', 'number_queries', 'date', 'comment', 'observations', 'color'));
+                    ->view('emails.operador.notification-result', [
+                        'item' => $this->item,
+                        'number_queries' => $this->number_queries,
+                        'date' => $this->date,
+                        'comment' => $this->comment,
+                        'observations' => $this->observations,
+                        'color' => $this->color,
+                    ]);
     }
 
     /**
