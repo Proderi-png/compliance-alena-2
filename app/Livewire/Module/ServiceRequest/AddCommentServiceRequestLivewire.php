@@ -66,13 +66,16 @@ class AddCommentServiceRequestLivewire extends Component implements HasForms
                 ->maxSize(20000)
                 ->acceptedFileTypes([
                     'application/pdf',
-                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                    'application/msword',
-                    'application/vnd.ms-excel',
-                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                    'application/vnd.ms-powerpoint',
-                    'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document', // .docx
+                    'application/msword', // .doc
+                    'application/vnd.ms-excel', // .xls
+                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', // .xlsx
+                    'application/vnd.ms-powerpoint', // .ppt
+                    'application/vnd.openxmlformats-officedocument.presentationml.presentation', // .pptx
+                    'application/zip', // .zip
+                    'application/x-rar-compressed' // .rar
                 ])
+
                 ->visible(function($record){
                     return $this->response === 'Terminado';
                 })
