@@ -36,17 +36,18 @@
                     </p>
                     <br>
                     <br>
-                    <p style="text-align: center;margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">por lo tanto, se emite el concepto <strong style="color: {{ $color ?? '#000000' }}">{{$item->result}} <br><br></strong><span style="text-align: center;font-style: italic">{{$observations ?? ' '}}</span>.
+                    <p style="text-align: center;margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">por lo tanto, se emite el concepto <strong style="color: {{ $color ?? '#000000' }}">{{$item->result}} <br><br></strong>
                         <br>
+                        <p style="text-align: center; margin-top: 20px;">
+                            <a href="{{ route('ope.service-request.read-documents', ['base64' => base64_encode('code='.$item->code)]) }}"
+                               target="_blank"
+                               style="display: inline-block; background-color: #007BFF; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 5px; font-weight: bold;">
+                                Descargar Informe
+                            </a>
+                        </p>
                         <br>
-
-                        <a href="{{route('ope.service-request.read-documents', ['base64' => base64_encode('code='.$item->code)])}}" target="_blank">
-                        Descargar informe
-                        </a>
-                        <br></br>
                     </p>
             </td>
         </tr>
     </table>
-
 </x-email-layout>

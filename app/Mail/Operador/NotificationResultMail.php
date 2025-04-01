@@ -6,6 +6,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 use Carbon\Carbon;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class NotificationResultMail extends Mailable
 {
@@ -50,6 +51,27 @@ class NotificationResultMail extends Mailable
 
     public function build()
     {
+        // Generar el PDF desde la vista Blade
+        $pdf = Pdf::loadView('emails.operador.notification-pdf', [
+            'item' => $this->item,
+            'number_queries' => $this->number_queries,
+            'date' => $this->date,
+            'comment' => $this->comment,
+            'observations' => $this->observations,
+            'color' => $this->color,
+        ]);
+
+        // Configurar Las Opciones del archivo PDF
+        $pdf->setPaper('A4', 'portrait');
+        $pdf->setOption('isHtml5ParserEnabled', true);
+        $pdf->setOption('isRemoteEnabled', true);
+        $pdf->setOption('isFontSubsettingEnabled', true);
+        $pdf->setOption('encoding', 'UTF-8');
+        $pdf->setOption('dpi', 96);
+        $pdf->setOption('defaultFont', 'Arial');
+
+
+        // Enviar el correo con el PDF adjunto
         return $this->subject('Resultado de solicitud de: ' . $this->item->type_service . ' - ' . $this->item->name_of_the_evaluated)
             ->to($this->item->user->email)
             ->view('emails.operador.notification-result', [
@@ -59,8 +81,12 @@ class NotificationResultMail extends Mailable
                 'comment' => $this->comment,
                 'observations' => $this->observations,
                 'color' => $this->color,
+            ])
+            ->attachData($pdf->output(), 'Resultado_Solicitud.pdf', [
+                'mime' => 'application/pdf',
             ]);
     }
+
 
     /**
      * Get the attachments for the message.
@@ -71,4 +97,6 @@ class NotificationResultMail extends Mailable
     {
         return [];
     }
+
+
 }

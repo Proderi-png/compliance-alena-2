@@ -514,7 +514,7 @@
 																<tr style="border-collapse:collapse">
 																	<td align="center" style="padding:0;margin:0;font-size:0">
 																		<a target="_blank" href="https://proderi.com" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#151d41;font-size:18px">
-																			<img src="https://proderi.com/wp-content/uploads/2022/03/LOGO3.svg" alt style="display:block;border:0;outline:0;text-decoration:none;-ms-interpolation-mode:bicubic" width="180" />
+																			<img src="{{asset('img/LOGO3.svg')}}" alt style="display:block;border:0;outline:0;text-decoration:none;-ms-interpolation-mode:bicubic" width="180" />
 																		</a>
 																	</td>
 																</tr>
