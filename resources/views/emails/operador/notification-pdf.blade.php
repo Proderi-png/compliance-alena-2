@@ -33,10 +33,9 @@
             de Destrucción Masiva, ni Corrupción y Soborno Transnacional.
         </td>
     </tr>
-    <br>
      <tr>
-         <td style="padding: 18px 80px;text-align: justify; line-height: 1.5">
-             <span>{{$observations ?? ' '}}</span>
+         <td colspan="2" style="padding: 18px 80px;text-align: justify; line-height: 1.5">
+            {{$observations ?? ' '}}
          </td>
      </tr>
     <tr>
