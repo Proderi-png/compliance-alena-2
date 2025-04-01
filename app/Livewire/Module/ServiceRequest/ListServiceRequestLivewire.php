@@ -189,7 +189,15 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                     ->color('primary')
                     // ->url(fn ($record): string => route('ope.service-request.edit', $record->id))
                     ->hidden(fn($record): bool => $record->status !== 'Pendiente')
-                    ->action(fn($record) => $record->update(['status' => 'Cancelada por el cliente']))
+                    ->action(fn($record) => $record->update(['status' => 'Cancelada por el cliente'])),
+                    Action::make('modal')
+                    ->label('ver información')
+                    ->icon('heroicon-o-eye')
+                    ->color('success')
+                    ->modalContent(fn ($record): View => view(
+                        'livewire.module.modal.info',
+                        ['record' => $record],
+                    ))->modalSubmitAction(false)->modalCancelAction(fn (StaticAction $action) => $action->label('Cerrar')),
             ]);
     }
 

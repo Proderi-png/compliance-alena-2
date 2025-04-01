@@ -129,7 +129,6 @@ class ListServiceRequestFinishedLivewire extends Component implements HasForms, 
                 ),
             ])
             ->actions([
-
                 ActionGroup::make([
                     Action::make('modal')
                     ->label('ver información')
