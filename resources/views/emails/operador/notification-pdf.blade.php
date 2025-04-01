@@ -35,8 +35,8 @@
     </tr>
     <br>
      <tr>
-         <td>
-             <span style="padding: 18px 80px;text-align: justify; line-height: 1.5">Observaciones: {{$observations ?? ' '}}</span>
+         <td style="padding: 18px 80px;text-align: justify; line-height: 1.5">
+             <span>{{$observations ?? ' '}}</span>
          </td>
      </tr>
     <tr>
