@@ -250,23 +250,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         ->multiple()
                         ->required(fn(Get $get) => $get('status') === 'Realizado')
                         ->directory('ope-service-request')
-
-                        // ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file, $record): string {
-                        //     return (string) str($record->code . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('informe-');
-                        // })
                         ->maxSize(25000)
-                        // ->acceptedFileTypes([
-                        //     'application/pdf',
-                        //     'application/vnd.openxmlformats-officedocument.wordprocessingml.document', // .docx
-                        //     'application/msword', // .doc
-                        //     'application/vnd.ms-excel', // .xls
-                        //     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', // .xlsx
-                        //     'application/vnd.ms-powerpoint', // .ppt
-                        //     'application/vnd.openxmlformats-officedocument.presentationml.presentation', // .pptx
-                        //     'application/zip', // .zip
-                        //     'application/x-rar-compressed' // .rar
-                        // ])
-
                         ->visible(function (Get $get) {
                             return $get('vinculo') === 'archivo' && $get('status') === 'Realizado';
                         }),
@@ -347,22 +331,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         ->multiple()
                         ->required(fn(Get $get) => $get('status') === 'Realizado')
                         ->directory('ope-service-request')
-                        // ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file, $record): string {
-                        //     return (string) str($record->code . '-' . rand(1, 10) . '.' . $file->getClientOriginalExtension())->prepend('informe-');
-                        // })
                         ->maxSize(25000)
-                        // ->acceptedFileTypes([
-                        //     'application/pdf',
-                        //     'application/vnd.openxmlformats-officedocument.wordprocessingml.document', // .docx
-                        //     'application/msword', // .doc
-                        //     'application/vnd.ms-excel', // .xls
-                        //     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', // .xlsx
-                        //     'application/vnd.ms-powerpoint', // .ppt
-                        //     'application/vnd.openxmlformats-officedocument.presentationml.presentation', // .pptx
-                        //     'application/zip', // .zip
-                        //     'application/x-rar-compressed' // .rar
-                        // ])
-
                         ->visible(function (Get $get) {
                             return $get('vinculo') === 'archivo' && $get('status') === 'Realizado';
                         }),

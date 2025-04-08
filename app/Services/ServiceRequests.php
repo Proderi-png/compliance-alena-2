@@ -47,6 +47,11 @@ class ServiceRequests
         return ServiceRequestModel::select('id','result_document')->where('code', $code)->first();
     }
 
+    public static function urlconceptBycode($code)
+    {
+        return ServiceRequestModel::select('id','concept_document')->where('code', $code)->first();
+    }
+
     public static function countStatus($status,$key = null, $value = null)
     {
         $query = ServiceRequestModel::where('status', $status);
@@ -94,7 +99,6 @@ class ServiceRequests
 
     public static function uploadFile($arrayfile, $folderPath, $serviceStorage = "default")
     {
-        Log::info('llamada al uploadfile');
         $storage = new StorageService(
             $arrayfile,
             $folderPath,

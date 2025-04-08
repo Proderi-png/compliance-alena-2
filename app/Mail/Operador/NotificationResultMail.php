@@ -6,7 +6,9 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 use Carbon\Carbon;
+use App\Services\ServiceRequests;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Storage;
 
 class NotificationResultMail extends Mailable
 {
@@ -48,46 +50,60 @@ class NotificationResultMail extends Mailable
             ? "Observaciones: " . $item->operador_to_customer_comment
             : '';
     }
-
     public function build()
-    {
-        // Generar el PDF desde la vista Blade
-        $pdf = Pdf::loadView('emails.operador.notification-pdf', [
+{
+    // Generar el PDF desde la vista Blade
+    $pdf = Pdf::loadView('emails.operador.notification-pdf', [
+        'item' => $this->item,
+        'number_queries' => $this->number_queries,
+        'date' => $this->date,
+        'comment' => $this->comment,
+        'observations' => $this->observations,
+        'color' => $this->color,
+    ]);
+
+    // Configurar las opciones del PDF
+    $pdf->setPaper('A4', 'portrait');
+    $pdf->setOption('isHtml5ParserEnabled', true);
+    $pdf->setOption('isRemoteEnabled', true);
+    $pdf->setOption('isFontSubsettingEnabled', true);
+    $pdf->setOption('encoding', 'UTF-8');
+    $pdf->setOption('dpi', 96);
+    $pdf->setOption('defaultFont', 'Arial');
+
+    // Construir el folderPath en S3
+    $date = $this->dateSeparate($this->item->created_at);
+    $folderPath = 'CONSULTORES/' . $this->item->user->company->name . "/" . $date['Y'] . "/" . $date['m'] . "/" . $this->item->identification_number;
+    $folderlocal = 'pdfs';
+    $fileName = 'Resultado_Solicitud_' . uniqid() . '.pdf';
+
+    Storage::disk('public')->put($folderlocal . '/' . $fileName, $pdf->output());
+    // Enviar el archivo directamente a S3 sin guardarlo en local
+    $link = ServiceRequests::uploadFile("public/".$folderlocal.'/'.$fileName, $folderPath);
+
+    // Formatear los links correctamente
+    $links = count($link) >= 2 ? json_encode(array_values($link), JSON_UNESCAPED_SLASHES) : array_values($link)[0];
+
+    // Guardar la URL en la base de datos
+    $this->item->update([
+        'concept_document' => $links,
+    ]);
+
+    // Enviar el correo con el PDF adjunto (sin necesidad de guardarlo en local)
+    return $this->subject('Resultado de solicitud de: ' . $this->item->type_service . ' - ' . $this->item->name_of_the_evaluated)
+        ->to($this->item->user->email)
+        ->view('emails.operador.notification-result', [
             'item' => $this->item,
             'number_queries' => $this->number_queries,
             'date' => $this->date,
             'comment' => $this->comment,
             'observations' => $this->observations,
             'color' => $this->color,
+        ])
+        ->attachData($pdf->output(), 'Resultado_Solicitud.pdf', [
+            'mime' => 'application/pdf',
         ]);
-
-        // Configurar Las Opciones del archivo PDF
-        $pdf->setPaper('A4', 'portrait');
-        $pdf->setOption('isHtml5ParserEnabled', true);
-        $pdf->setOption('isRemoteEnabled', true);
-        $pdf->setOption('isFontSubsettingEnabled', true);
-        $pdf->setOption('encoding', 'UTF-8');
-        $pdf->setOption('dpi', 96);
-        $pdf->setOption('defaultFont', 'Arial');
-
-
-        // Enviar el correo con el PDF adjunto
-        return $this->subject('Resultado de solicitud de: ' . $this->item->type_service . ' - ' . $this->item->name_of_the_evaluated)
-            ->to($this->item->user->email)
-            ->view('emails.operador.notification-result', [
-                'item' => $this->item,
-                'number_queries' => $this->number_queries,
-                'date' => $this->date,
-                'comment' => $this->comment,
-                'observations' => $this->observations,
-                'color' => $this->color,
-            ])
-            ->attachData($pdf->output(), 'Resultado_Solicitud.pdf', [
-                'mime' => 'application/pdf',
-            ]);
-    }
-
-
+}
     /**
      * Get the attachments for the message.
      *
@@ -96,6 +112,17 @@ class NotificationResultMail extends Mailable
     public function attachments(): array
     {
         return [];
+    }
+
+    private function dateSeparate($created_at)
+    {
+        $date = Carbon::parse($created_at);
+
+        return array(
+            "Y" => $date->format('Y'),
+            "m" => $date->format('m'),
+            "d" => $date->format('d'),
+        );
     }
 
 

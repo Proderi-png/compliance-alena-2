@@ -161,7 +161,7 @@ class ServiceRequestController extends Controller
             return abort(404, 'No se encontro Documento, por favor valide si la url este correcta');
         }
         $url_document = $url->result_document;
-        
+
         if(isset($data['informe']))
         {
             $url_array = json_decode($url->result_document, true);
@@ -184,7 +184,45 @@ class ServiceRequestController extends Controller
             return StorageService::download(["file" =>$url_document]);
         }
     }
+    public function readDocumentsConcepts($base64)
+    {
+        // Obtener la información del navegador
+        $ipAddress = request()->ip();
+        $device = Browser::deviceType();
+        $browser = Browser::browserName();
 
+        // Decodificar string en base64
+        $data = $this->getParamsBase64($base64);
+
+        $url = ServiceRequests::urlconceptBycode($data['code']);
+
+        if (!$url?->concept_document || !$url) {
+            return abort(404, 'No se encontro Documento, por favor valide si la url este correcta');
+        }
+        $url_document = $url->concept_document;
+
+        if(isset($data['informe']))
+        {
+            $url_array = json_decode($url->concept_document, true);
+            if(is_array($url_array))
+            {
+                $url_document = $url_array[$data['informe']];
+            }
+        }
+
+        ReadDocuments::create([
+            'service_request_id' => $url->id,
+            'ip_address' => $ipAddress,
+            'browser' => $browser,
+            'device' => $device,
+        ]);
+
+        if (filter_var($url->concept_document, FILTER_VALIDATE_URL) !== false) {
+            return Redirect::to($url->concept_document);
+        } else {
+            return StorageService::download(["file" =>$url_document]);
+        }
+    }
     public function sendComments($base64)
     {
 

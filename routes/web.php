@@ -101,6 +101,7 @@ Route::middleware(['auth', 'can:administrativo'])->group(function () {
 |--------------------------------------------------------------------------
  */
 Route::get('/operaciones/service-request/documents/{base64}', [ServiceRequestController::class, 'readDocuments'])->name('ope.service-request.read-documents');
+Route::get('/operaciones/service-request/documents/concepts/{base64}', [ServiceRequestController::class, 'readDocumentsConcepts'])->name('ope.service-request.read-documents-concepts');
 Route::get('/operations/service-request/send-comments/{base64}', [ServiceRequestController::class, 'sendComments'])->name('ope.service-request.send-comments');
 
 

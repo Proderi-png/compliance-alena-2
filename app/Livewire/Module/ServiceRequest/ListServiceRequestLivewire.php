@@ -115,7 +115,7 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                         ->color('success')
                         ->modalContent(fn ($record): View => view(
                             'livewire.module.modal.resultdocuments',
-                            ['record' => $record],
+                            ['record' => $record, 'concept_document' => $record->concept_document],
                         ))->modalSubmitAction(false)->modalCancelAction(fn (StaticAction $action) => $action->label('Cerrar')),
                     ),
                     TextColumn::make('operador_to_customer_comment')->label('Observaciones')->toggleable(isToggledHiddenByDefault: true),
