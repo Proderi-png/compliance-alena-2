@@ -8,10 +8,9 @@
                 @endphp
                 <div class="bg-gray-100 p-6 rounded-lg shadow-md mx-4">
                     <h3 class="text-center text-gray-600">Consulta Vixor</h3>
-                    @if (is_array($informes))
+                    @if(is_array($informes))
                         <div class="grid gap-4 mt-4">
                             @foreach ($informes as $informe)
-                                @php $count++; @endphp
                                 <a href="{{ route('ope.service-request.read-documents', ['base64' => base64_encode('code=' . $record->code . '&informe=' . $count)]) }}"
                                     class="flex flex-col items-center p-3 bg-white rounded-md border border-gray-300 hover:bg-gray-200 transition duration-300 cursor-pointer">
                                     <div class="flex items-center mb-2">
@@ -24,8 +23,9 @@
                                             <polyline points="10 9 9 10 11 10"></polyline>
                                         </svg>
                                     </div>
-                                    <span class="text-sm font-semibold text-red-500">Informe {{ $count }}</span>
+                                    <span class="text-sm font-semibold text-red-500">Descargar</span>
                                 </a>
+                                @php $count++; @endphp
                             @endforeach
                         </div>
                     @else
@@ -75,6 +75,4 @@
             </a>
         </div>
     @endif
-
-
 </div>
