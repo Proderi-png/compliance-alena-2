@@ -616,6 +616,92 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 ]
             ],
         ],
+        "prepago de obligacion" => [
+            "Natural" => [
+                "identification_document_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "other_file" => [
+                    "required" => true,
+                    "visible" => true
+                ]
+            ],
+            "Juridica" => [
+                "identification_document_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "other_file" => [
+                    "required" => true,
+                    "visible" => true
+                ]
+            ],
+        ],
         "Accionista" => [
             "Natural" => [
                 "identification_document_file" => [
@@ -977,7 +1063,8 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             'Contratista' => 'Contratista',
                             'beneficiario' => 'beneficiario ',
                             'Cliente DDI' => 'Cliente DDI',
-                            'Saneamiento' => 'Saneamiento',
+                            'Saneamiento' => 'Saneamiento / Compra de Cartera',
+                            'prepago de obligacion' => 'Prepago de Obligacion',
                             'Otros' => 'Otros'
                         ])
                         ->hidden(
