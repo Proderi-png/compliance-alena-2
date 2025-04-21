@@ -46,9 +46,10 @@ class NotificationResultMail extends Mailable
             $this->color = "#FFA500";
             $this->comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
         }
-        $this->observations = $item->operador_to_customer_comment
-            ? "Observaciones: " . $item->operador_to_customer_comment
-            : '';
+        $comentario = trim($item->operador_to_customer_comment ?? '');
+
+        $this->observations = $comentario !== '' ? "Observaciones: {$comentario}" : null;
+
     }
     public function build()
     {
@@ -97,7 +98,7 @@ class NotificationResultMail extends Mailable
                 'number_queries' => $this->number_queries,
                 'date' => $this->date,
                 'comment' => $this->comment,
-                'observaciones' => $this->observations,
+                'observations' => $this->observations,
                 'color' => $this->color,
             ])
             ->attachData($pdf->output(), 'Resultado_Solicitud.pdf', [
