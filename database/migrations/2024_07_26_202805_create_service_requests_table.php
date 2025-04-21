@@ -51,7 +51,7 @@ return new class extends Migration
                 'Favorable con observación',
                 ])->nullable()->default('Sin Definir');
                 // $table->string('result')->nullable()->comment('Resultado');
-            $table->string('result_document')->nullable()->comment('Url del documento');
+            $table->longText('result_document')->nullable()->comment('Url del documento');
             $table->string('supplier_result_document')->nullable()->comment('Url del documento del proveedor');
             $table->enum('supplier_status',[
                 'No se presento',
