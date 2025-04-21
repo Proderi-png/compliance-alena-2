@@ -1,13 +1,16 @@
-<table width="100%" cellspacing="0" cellpadding="8" style="font-family: Arial, sans-serif; border: 1px solid #000; border-collapse: collapse;">
+<table width="100%" cellspacing="0" cellpadding="8"
+    style="font-family: Arial, sans-serif; border: 1px solid #000; border-collapse: collapse;">
     <tr>
-        <td colspan="2" style="text-align: center; font-weight: bold; font-size: 18px; padding: 10px 0 15px 0; border-bottom: none;">CONCEPTO DEBIDA DILIGENCIA</td>
+        <td colspan="2"
+            style="text-align: center; font-weight: bold; font-size: 18px; padding: 10px 0 15px 0; border-bottom: none;">
+            CONCEPTO DEBIDA DILIGENCIA</td>
     </tr>
     <tr>
         <td colspan="2" style="text-align: left; padding: 25px 100px;">Barranquilla, {{$date}}</td>
     </tr>
     <tr>
         <td colspan="2" style="padding: 25px 80px;">
-           Asunto:  <strong>Concepto Debida Diligencia</strong>
+            Asunto: <strong>Concepto Debida Diligencia</strong>
         </td>
     </tr>
     <tr>
@@ -22,7 +25,8 @@
     </tr>
     <tr>
         <td colspan="2" style="padding: 18px 80px; line-height: 1.5;">
-            <strong>{{strtoupper($item->name_of_the_evaluated)}}</strong> Identificado con <strong>{{strtoupper($item->type_document)}}</strong>. <strong>{{$item->identification_number}}</strong>
+            <strong>{{strtoupper($item->name_of_the_evaluated)}}</strong> Identificado con
+            <strong>{{strtoupper($item->type_document)}}</strong>. <strong>{{$item->identification_number}}</strong>
         </td>
     </tr>
     <tr>
@@ -33,11 +37,13 @@
             de Destrucción Masiva, ni Corrupción y Soborno Transnacional.
         </td>
     </tr>
-     <tr>
-         <td colspan="2" style="padding: 18px 80px;text-align: justify; line-height: 1.5">
-            {{$observations ?? ' '}}
-         </td>
-     </tr>
+    <tr>
+        <td colspan="2" style="padding: 18px 80px;text-align: justify; line-height: 1.5">
+            @if(!empty($observations ?? ''))
+                {{ $observations }}
+            @endif
+        </td>
+    </tr>
     <tr>
         <td colspan="2" style="padding: 18px 80px;"><strong>No. Consulta:</strong> #C{{$number_queries}}.</td>
     </tr>

@@ -42,12 +42,11 @@
                     style="text-align: justify;margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">
                     Verificado por solicitud realizada el día <strong>{{$date}} </strong>,
                     {{$comment}}
-                    @if(!empty(trim($observations ?? '')))
+                    @if(!empty($observations ?? ''))
                         <br>
                         {{ $observations }}
                         <br>
                     @endif
-
                 </p>
                 <p
                     style="margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">

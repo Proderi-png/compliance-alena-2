@@ -46,9 +46,7 @@ class NotificationResultMail extends Mailable
             $this->color = "#FFA500";
             $this->comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
         }
-        $comentario = trim($item->operador_to_customer_comment ?? '');
-
-        $this->observations = $comentario !== '' ? "Observaciones: {$comentario}" : null;
+        $this->observations = $item->operador_to_customer_comment ? "Observaciones: " . $item->operador_to_customer_comment : '';
 
     }
     public function build()
