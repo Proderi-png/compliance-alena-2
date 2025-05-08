@@ -34,20 +34,20 @@ class NotificationNewMail extends Mailable
     {
         $build = $this->subject("Nueva solicitud de: {$this->item->type_service} - {$this->item->name_of_the_evaluated}")
                     ->to($this->destinatario);
-        
+
         if ($this->copia) {
             $build->cc($this->copia);
         }
-        
+
         return $build->view('emails.operador.notification-new', ['item' => $this->item]);
     }
 
     private function setEmails()
     {
-        $roles = Role::whereIn('name', ['Operador', 'Root'])->get()->sortByDesc(fn($role) => $role->name === 'Operador');
-        
+        $roles = Role::whereIn('name', ['Operador'])->get()->sortByDesc(fn($role) => $role->name === 'Operador');
+
         $correos = $roles->flatMap(fn($role) => $role->users->pluck('email'))->unique()->values()->toArray();
-        
+
         $this->destinatario = array_shift($correos);
         $this->copia = count($correos) ? (count($correos) === 1 ? $correos[0] : $correos) : null;
     }
