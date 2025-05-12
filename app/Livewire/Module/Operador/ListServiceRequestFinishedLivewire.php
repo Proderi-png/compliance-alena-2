@@ -12,6 +12,8 @@ use Filament\Tables\Concerns\InteractsWithTable;
 
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Builder;
 use App\Models\ServiceRequestModel as ServiceRequest;
@@ -23,6 +25,16 @@ use Illuminate\Contracts\View\View;
 
 use Filament\Tables\Actions\ActionGroup;
 use Filament\Actions\StaticAction;
+
+use Illuminate\Support\Facades\Mail;
+use App\Mail\Operador\NotificationResultMail;
+use Filament\Forms\Get;
+
+use Filament\Forms\Components\FileUpload;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+
+use App\Services\ServiceRequests;
+use Carbon\Carbon;
 
 class ListServiceRequestFinishedLivewire extends Component implements HasForms, HasTable
 {
@@ -138,6 +150,55 @@ class ListServiceRequestFinishedLivewire extends Component implements HasForms, 
                         'livewire.module.modal.info',
                         ['record' => $record],
                     ))->modalSubmitAction(false)->modalCancelAction(fn (StaticAction $action) => $action->label('Cerrar')),
+
+                    Action::make('Subir Informe')
+                    ->icon('heroicon-o-document-arrow-up')
+                    ->color('info')
+                    ->form(function ($record) {
+                        return [
+                            FileUpload::make('archivo')
+                            ->label('Informes')
+                            ->disk('local')
+                            ->visibility('public')
+                            ->multiple()
+                            ->required()
+                            ->directory('ope-service-request')
+                            ->maxFiles(10)
+                            ->maxSize(50000),
+                            
+                            TextInput::make('queries')
+                            ->label('No. consulta')
+                            ->required()
+                            ->numeric()
+                            ->reactive(),
+    
+                            textarea::make('comments')
+                                ->label('observaciones'),
+                        ];
+                    })
+                    ->action(function (array $data, $record) {
+                        $date = $this->dateSeparate($record->created_at);
+                        $folderPath = 'CONSULTORES/'.$record->user->company->name."/".$date['Y']."/".$date['m']."/".$record->identification_number;
+                        $link = ServiceRequests::uploadFile($data['archivo'], $folderPath);
+                        if(count($link) >=2)
+                        {
+                            $links = json_encode(array_values($link), JSON_UNESCAPED_SLASHES);
+                        }else
+                        {
+                            $links = array_values($link)[0];
+                        }
+                        $service = $record->update([
+                            'result_document'               =>  $links,
+                            'operador_to_customer_comment'  => $data['comments'],
+                        ]);
+                        $this->dispatch('alert', [
+                            'title' => 'Gracias!',
+                            'text'  => 'Informe enviado exitosamente.',
+                            'icon'  => 'success'
+                        ]);
+                
+                        Mail::queue(new NotificationResultMail($record->code,$record,$data['queries']));
+                    })
                 ])
             ]);
     }
@@ -154,6 +215,17 @@ class ListServiceRequestFinishedLivewire extends Component implements HasForms, 
         'tableSortDirection'    => ['default' => 'asc'],
         'tableSearchQuery'      => ['except' => ''],
     ];
+
+    private function dateSeparate($created_at)
+    {
+        $date = Carbon::parse($created_at);
+
+        return array(
+            "Y" => $date->format('Y'),
+            "m" => $date->format('m'),
+            "d" => $date->format('d'),
+        );
+    }
 
 
     /**
