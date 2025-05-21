@@ -23,7 +23,7 @@ class NotificationNewUserMail extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct($email, $password,$name, $lastname)
+    public function __construct($email, $password,$name,$lastname)
     {
         $this->email = $email;
         $this->password = $password;

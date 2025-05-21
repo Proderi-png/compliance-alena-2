@@ -166,11 +166,11 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
                 ->extraAttributes(['class' => 'bg-white'])
                 ->schema([
                     Select::make('assigned_company')
-                    ->label('Empresas Asignadas')
-                    ->searchable()
-                    ->multiple()
-                    ->options(CompaniesModel::where('id', '!=', auth()->user()->company_id)
-                    ->pluck('name', 'id'))
+                        ->label('Empresas Asignadas')
+                        ->searchable()
+                        ->multiple()
+                        ->options(CompaniesModel::where('id', '!=', auth()->user()->company_id)
+                            ->pluck('name', 'id'))
                 ])
                 ->visible(fn(Get $get) => $get('Rol') == 'Oficial de Cumplimiento'),
 
@@ -209,11 +209,7 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
     public function submit()
     {
         DB::beginTransaction();
-            $data = $this->form->getState();
-        $this->email = $data['email'];
-        $this->password = $data['password'] ?? Str::random(12);
-        $this->name = $data['name'];
-        $this->lastname = $data['lastname'];
+            $this->form->getState();
             $this->save();
             Mail::queue(new NotificationNewUserMail($this->email, $this->password, $this->name, $this->lastname));
             DB::commit();
@@ -237,13 +233,13 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
             'password' => $this->password,
             'status' => $this->status
         ])
-        ->createProfile([
+            ->createProfile([
                 'workstation' => strtoupper($this->workstation),
                 'department' => strtoupper($this->departament),
                 'mobile' => $this->mobile
             ])
-        ->assignRoleTo($this->Rol)
-        ->get();
+            ->assignRoleTo($this->Rol)
+            ->get();
 
         $companies = $this->assigned_company;
         array_push($companies, Auth::user()->company->id);
