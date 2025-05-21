@@ -211,7 +211,7 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
         DB::beginTransaction();
             $this->form->getState();
             $this->save();
-            Mail::queue(new NotificationNewUserMail($this->email, $this->password));
+            Mail::queue(new NotificationNewUserMail($this->email, $this->password, $this->name, $this->lastname));
             DB::commit();
         $message = "Usuario creado con éxito.";
 

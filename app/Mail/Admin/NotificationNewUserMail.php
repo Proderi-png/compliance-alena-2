@@ -17,14 +17,20 @@ class NotificationNewUserMail extends Mailable
 
     public $email;
     public $password;
+    public $name;
+    public $lastname;
+
     /**
      * Create a new message instance.
      */
-    public function __construct($email, $password)
+    public function __construct($email, $password,$name, $lastname)
     {
         $this->email = $email;
         $this->password = $password;
+        $this->name = $name;
+        $this->lastname = $lastname;
     }
+
 
     public function build()
     {
@@ -32,7 +38,9 @@ class NotificationNewUserMail extends Mailable
                     ->to($this->email)
                     ->view('emails.admin.notification-new-user',[
                         'email' => $this->email,
-                        'password' => $this->password
+                        'password' => $this->password,
+                        'name' => $this->name,
+                        'lastname' => $this->lastname,
                     ]);
     }
 
