@@ -180,7 +180,7 @@ class ClientsUsersCreateLivewire extends Component implements Forms\Contracts\Ha
         // $this->form->getState();
         $this->form->getState();
         $this->save();
-        Mail::queue(new NotificationNewUserMail($this->email,$this->password));
+        Mail::queue(new NotificationNewUserMail($this->email,$this->password, $this->name, $this->lastname,));
         DB::commit();
         $message = "Usuario creado con éxito.";
 

@@ -209,7 +209,11 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
     public function submit()
     {
         DB::beginTransaction();
-            $this->form->getState();
+            $data = $this->form->getState();
+        $this->email = $data['email'];
+        $this->password = $data['password'] ?? Str::random(12);
+        $this->name = $data['name'];
+        $this->lastname = $data['lastname'];
             $this->save();
             Mail::queue(new NotificationNewUserMail($this->email, $this->password, $this->name, $this->lastname));
             DB::commit();
