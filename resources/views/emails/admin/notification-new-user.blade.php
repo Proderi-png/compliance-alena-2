@@ -28,7 +28,7 @@
             <h2 style="margin:0 0 20px 0;font-size:20px;color:#003366;font-weight:bold;text-align:center;">Bienvenido a Nuestro Sistema</h2>
 
             <p style="margin:0 0 16px 0;font-size:16px;line-height:1.6;color:#333333;">
-              Estimado(a) <strong>{{ $name $lastname}}</strong>,
+              Estimado(a),
             </p>
 
             <p style="margin:0 0 16px 0;font-size:16px;line-height:1.6;color:#333333;">
