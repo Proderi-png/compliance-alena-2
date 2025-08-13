@@ -21,6 +21,14 @@
             </p>
         </div>
     </div>
+        @if (!empty(trim($record->customer_comment)) && $record->status === 'Pendiente')
+        <br>
+        <div style="border: 1px solid #ccc; border-radius: 8px; padding: 10px;">
+            <p>
+                <b>Observaciones:</b> <br>{{ $record->customer_comment }}<br>
+            </p>
+        </div>
+    @endif
     @if (!empty(trim($record->operador_to_customer_comment)) && $record->status === 'Rechazada')
         <div style="border: 1px solid #ccc; border-radius: 8px; padding: 10px;">
             <p>
