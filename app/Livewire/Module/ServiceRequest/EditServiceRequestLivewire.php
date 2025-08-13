@@ -1322,13 +1322,19 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                     Select::make('counterparty')
                         ->label('Contra Parte')
                         ->options([
-                            'Proveedor' => 'Proveedor',
+                             'Proveedor' => 'Proveedor',
                             'Cliente' => 'Cliente',
                             'Empleado' => 'Empleado',
-                            'Accionista ' => 'Accionista',
-                            'Otros' => 'Otros',
-                            'Aliado Comertial' => 'Aliado Comercial',
+                            'Accionista' => 'Accionista',
+                            'Contratista' => 'Contratista',
+                            'beneficiario' => 'beneficiario ',
+                            'Cliente DDI' => 'Cliente DDI',
+                            'Saneamiento' => 'Saneamiento / Compra de Cartera',
+                            'prepago de obligacion' => 'Prepago de Obligacion',
+                            'Proveedor no Recurrente' => 'Proveedor no Recurrente',
+                            'Aliado Comercial' => 'Aliado Comercial',
                             'Asesor Externo' => 'Asesor Externo',
+                            'Otros' => 'Otros'
                         ])
                         ->hidden(
                             fn(Get $get) =>
