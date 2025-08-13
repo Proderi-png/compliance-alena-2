@@ -1323,6 +1323,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             'Cliente DDI' => 'Cliente DDI',
                             'Saneamiento' => 'Saneamiento / Compra de Cartera',
                             'prepago de obligacion' => 'Prepago de Obligacion',
+                            'Proveedor no Recurrente' => 'Proveedor no Recurrente',
                             'Aliado Comercial' => 'Aliado Comercial',
                             'Asesor Externo' => 'Asesor Externo',
                             'Otros' => 'Otros'
