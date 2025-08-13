@@ -66,7 +66,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
     public $counterparty = "";
     public $type_document = '';
     public $person_type = '';
-    public $members =[];
+    public $members = [];
 
     public $newServiceRequest;
     public $urlAPI = '';
@@ -177,7 +177,8 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                         }),
                     Select::make('counterparty')
                         ->label('Contra Parte')
-                        ->options(['Proveedor' => 'Proveedor', 'Cliente' => 'Cliente', 'Empleado' => 'Empleado', 'Accionista ' => 'Accionista', 'Otros' => 'Otros'])
+                        ->options(['Proveedor' => 'Proveedor', 'Cliente' => 'Cliente', 'Empleado' => 'Empleado', 'Accionista ' => 'Accionista', 'Otros' => 'Otros','Aliado Comertial' => 'Aliado Comercial',
+                            'Asesor Externo' => 'Asesor Externo',])
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
@@ -241,19 +242,19 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
 
                 ]),
 
-                Repeater::make('members')
+            Repeater::make('members')
                 ->label('Miembros Adicionales')
                 ->reactive()
                 ->hidden(fn(Get $get) =>
-                    $get('person_type') != 'Juridica')
+                $get('person_type') != 'Juridica')
                 ->schema([
 
-                        Select::make('type_document')
+                    Select::make('type_document')
                         ->label('Tipo de Documento')
                         ->options(['Cedula de Ciudadania' => 'Cedula de Ciudadania', 'NIT' => 'NIT', 'Permiso de Permanencia' => 'Permiso de Permanencia', 'Personas expuestas políticamente' => 'Personas expuestas políticamente']),
                     TextInput::make('identification_number')
                         ->label('Numero de Identificacion'),
-                        TextInput::make('name')
+                    TextInput::make('name')
                         ->label('Nombre Completo'),
                     Select::make('role')
                         ->label('Rol')
@@ -284,10 +285,9 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                                    return (string) str( uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('identification_document_file-');
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('identification_document_file-');
                                 })
-                                ->maxSize(20000)
-                            ,
+                                ->maxSize(20000),
                             FileUpload::make('rut_file')
                                 ->label('RUT')
                                 ->disk('local')
@@ -296,8 +296,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('rut_file-');
                                 })
-                                ->maxSize(20000)
-                                                            ,
+                                ->maxSize(20000),
                             FileUpload::make('chamber_commerce_file')
                                 ->label('Archivo de cámara de comercio')
                                 ->disk('local')
@@ -307,8 +306,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('chamber_commerce_file-');
                                 })
                                 ->reactive()
-                                ->maxSize(20000)
-                            ,
+                                ->maxSize(20000),
 
                             FileUpload::make('financial_state_file')
                                 ->label('Archivo de estado financiero')
@@ -319,8 +317,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('financial_state_file-');
                                 })
                                 ->reactive()
-                                ->maxSize(20000)
-                            ,
+                                ->maxSize(20000),
                             FileUpload::make('shareholding_composition_file')
                                 ->label('Archivo de composición accionaria')
                                 ->disk('local')
@@ -370,8 +367,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('knowledge_format_file-');
                                 })
-                                ->maxSize(20000)
-                            ,
+                                ->maxSize(20000),
 
                             FileUpload::make('other_file')
                                 ->label('Otros Archivos')
@@ -381,8 +377,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
                                     return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('other_file-');
                                 })
-                                ->maxSize(20000)
-                            ,
+                                ->maxSize(20000),
 
 
                         ]),
@@ -404,7 +399,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                 ])->hidden(
                     fn(Get $get) =>
                     $get('type_service') == [] &&
-                    $get('type_combo') == ''
+                        $get('type_combo') == ''
                 ),
 
         ];
@@ -461,7 +456,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
     {
         $this->form->getState();
         $this->save();
-         $message = "Solicitud de servicio actualizada con éxito.";
+        $message = "Solicitud de servicio actualizada con éxito.";
         return redirect()->route('ope.service-request.index')->with('success', $message);
     }
 
@@ -482,13 +477,12 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
         if ($this->counterparty != 'otros') {
 
             $contraparte = $this->counterparty;
-
         } else {
             $contraparte = $this->Other;
         }
 
         $this->serviceRequest->update([
-           'type_service' => $type_service,
+            'type_service' => $type_service,
             'code' => $this->uniqid,
             'counterparty' => $contraparte,
             'name_of_the_evaluated' => $this->name_of_the_evaluated,
@@ -503,7 +497,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
             'customer_comment' => $this->customer_comment,
             'status' => 'Pendiente',
             'user_id' => Auth::user()->id,
-            'members' =>$this->members,
+            'members' => $this->members,
             'formats' => $fotmatos
         ]);
     }
