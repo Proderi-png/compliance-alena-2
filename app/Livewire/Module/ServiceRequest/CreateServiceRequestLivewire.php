@@ -1046,6 +1046,92 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 ]
             ],
         ],
+        "Proveedor no Recurrente" => [
+            "Natural" => [
+                "identification_document_file" => [
+                    "required" => true,
+                    "visible" => true
+                ],
+                "rut_file" => [
+                    "required" => true,
+                    "visible" => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible" => true
+                ]
+            ],
+            "Juridica" => [
+                "identification_document_file" => [
+                    "required" => true,
+                    "visible" => true
+                ],
+                "rut_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => false,
+                    "visible" => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible" => true
+                ]
+            ],
+        ],
         "Otros" => [
             "Natural" => [
                 "identification_document_file" => [
