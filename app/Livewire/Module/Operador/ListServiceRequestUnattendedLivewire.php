@@ -43,10 +43,10 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
     protected function getTableQuery(): Builder
     {
         return ServiceRequest::query()
-        ->where(function (Builder $query) {
-            $query->where('status', 'Pendiente')
-                ->whereNull('user_operador_id');
-        });
+            ->where(function (Builder $query) {
+                $query->whereIn('status', ['Pendiente', 'Rechazada'])
+                    ->whereNull('user_operador_id');
+            });
     }
 
     public function table(Table $table): Table
@@ -60,8 +60,8 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
                 [
                     TextColumn::make('code')->label('Código')->sortable()->searchable()->toggleable(),
                     TextColumn::make('user.company.name')
-                    ->description(fn ($record): string => $record->user->name." ".$record->user->lastname)
-                    ->label('Cliente')->sortable()->searchable()->toggleable(),
+                        ->description(fn($record): string => $record->user->name . " " . $record->user->lastname)
+                        ->label('Cliente')->sortable()->searchable()->toggleable(),
                     TextColumn::make('type_service')->label('Tipo de servicio')->sortable()->searchable()->toggleable(),
                     TextColumn::make('type_document')->label('Tipo de documento')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('name_of_the_evaluated')->label('Nombre del evaluado')->sortable()->searchable()->toggleable(),
@@ -74,85 +74,104 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
                     TextColumn::make('address')->label('Dirección')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('city')->label('Ciudad')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('status')->label('Estado')->badge()->sortable()->searchable()->toggleable()
-                                            ->color(fn (string $state): string => match ($state) {
-                                                'Pendiente'                         => 'info',
-                                                'En proceso'                        => 'warning',
-                                                'Realizada'                         => 'success',
-                                                'Realizado'                         => 'success',
-                                                'Cancelada'                         => 'danger',
-                                                'Cancelada por el cliente'          => 'danger',
-                                            }),
+                        ->color(fn(string $state): string => match ($state) {
+                            'Pendiente'                         => 'info',
+                            'En proceso'                        => 'warning',
+                            'Realizada'                         => 'success',
+                            'Realizado'                         => 'success',
+                            'Cancelada'                         => 'danger',
+                            'Rechazada'                         => 'danger',
+                            'Cancelada por el cliente'          => 'danger',
+                        }),
                     TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')
                 ]
             )
             ->filters([
                 Filter::make('created_at')
-                ->form([
-                    Forms\Components\DatePicker::make('created_from')->label('Solicitado desde'),
-                    Forms\Components\DatePicker::make('created_until')->label('Solicitado hasta')->default(now()),
-                ])
-                ->query(function (Builder $query, array $data): Builder {
-                    return $query
-                        ->when(
-                            $data['created_from'],
-                            fn (Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
-                        )
-                        ->when(
-                            $data['created_until'],
-                            fn (Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
-                        );
-                }),
+                    ->form([
+                        Forms\Components\DatePicker::make('created_from')->label('Solicitado desde'),
+                        Forms\Components\DatePicker::make('created_until')->label('Solicitado hasta')->default(now()),
+                    ])
+                    ->query(function (Builder $query, array $data): Builder {
+                        return $query
+                            ->when(
+                                $data['created_from'],
+                                fn(Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
+                            )
+                            ->when(
+                                $data['created_until'],
+                                fn(Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
+                            );
+                    }),
                 SelectFilter::make('user_id')
-                ->label('Cliente')
-                ->multiple()
-                ->options(
-                    ServiceRequest::where('status', 'Pendiente')
-                    ->with('user')
-                    ->get()
-                    ->pluck('user.company.name','user_id')
-                ),
+                    ->label('Cliente')
+                    ->multiple()
+                    ->options(
+                        ServiceRequest::where('status', 'Pendiente')
+                            ->with('user')
+                            ->get()
+                            ->pluck('user.company.name', 'user_id')
+                    ),
             ])
             ->actions([
 
                 Action::make('assing')
-                ->label('Asignarme solicitud')
-                ->icon('heroicon-o-check')
-                ->requiresConfirmation()
-                ->action(function ($record) {
-                    $record->update(['status' => 'En proceso', 'user_operador_id' => Auth::user()->id]);
-                    Mail::queue(new NotificationStatusProcessMail($record->code,$record));
-                }),
+                    ->label('Asignarme solicitud')
+                    ->icon('heroicon-o-check')
+                    ->requiresConfirmation()
+                    ->action(function ($record) {
+                        $record->update(['status' => 'En proceso', 'user_operador_id' => Auth::user()->id]);
+                        Mail::queue(new NotificationStatusProcessMail($record->code, $record));
+                    }),
 
                 ActionGroup::make([
                     Action::make('modal')
-                    ->label('ver información')
-                    ->icon('heroicon-o-eye')
-                    ->color('success')
-                    ->modalContent(fn ($record): View => view(
-                        'livewire.module.modal.info',
-                        ['record' => $record],
-                    ))->modalSubmitAction(false)->modalCancelAction(fn (StaticAction $action) => $action->label('Cerrar')),
+                        ->label('ver información')
+                        ->icon('heroicon-o-eye')
+                        ->color('success')
+                        ->modalContent(fn($record): View => view(
+                            'livewire.module.modal.info',
+                            ['record' => $record],
+                        ))->modalSubmitAction(false)->modalCancelAction(fn(StaticAction $action) => $action->label('Cerrar')),
 
                     Action::make('cancel')
-                    ->label('cancelar')
-                    ->icon('heroicon-o-x-circle')
-                    ->color('danger')
-                    ->form([
-                        RichEditor::make('comments')
-                        ->toolbarButtons([])
-                        ->required()
-                        ->label('Motivo de cancelación')
-                    ])
-                    ->action(function(array $data, $record){
-                        $record->update(
-                            ['status' => 'Cancelada',
-                            'operador_to_customer_comment' => $data['comments'],
-                            'user_operador_id' => Auth::user()->id
-                        ]);
-                        Mail::queue(new NotificationStatusProcessMail($record->code,$record));
-                    })
-
-
+                        ->label('cancelar')
+                        ->icon('heroicon-o-x-circle')
+                        ->color('danger')
+                        ->form([
+                            RichEditor::make('comments')
+                                ->toolbarButtons([])
+                                ->required()
+                                ->label('Motivo de cancelación')
+                        ])
+                        ->action(function (array $data, $record) {
+                            $record->update(
+                                [
+                                    'status' => 'Cancelada',
+                                    'operador_to_customer_comment' => $data['comments'],
+                                    'user_operador_id' => Auth::user()->id
+                                ]
+                            );
+                            Mail::queue(new NotificationStatusProcessMail($record->code, $record));
+                        }),
+                    Action::make('Rechazar')
+                        ->label('Rechazar solicitud')
+                        ->icon('heroicon-o-x-circle')
+                        ->color('danger')
+                        ->form([
+                            RichEditor::make('comments')
+                                ->toolbarButtons([])
+                                ->required()
+                                ->label('Motivo del Rechazo')
+                        ])
+                        ->action(function (array $data, $record) {
+                            $record->update(
+                                [
+                                    'status' => 'Rechazada',
+                                    'operador_to_customer_comment' => strip_tags($data['comments']),
+                                ]
+                            );
+                        })
                 ])
 
 

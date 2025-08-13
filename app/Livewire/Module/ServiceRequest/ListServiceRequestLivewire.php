@@ -43,23 +43,22 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
     protected function getTableQuery(): Builder
     {
         $user_operator = ["9dbd1a4f-92bc-4307-b0c4-b66f5cea5790", "9dbd197c-1d3c-4486-bff5-f1ef217fa630", "9dbd1c11-1074-460f-8f8d-8d8513685259"];
-        $query = ServiceRequest::query()->whereIn('status', ['Pendiente', 'En proceso', 'Realizada', 'Realizado', 'Cancelada', 'Cancelado', 'Cancelada por el cliente', 'Intensificada']);
+        $query = ServiceRequest::query()->whereIn('status', ['Pendiente', 'En proceso', 'Realizada', 'Realizado', 'Cancelada', 'Cancelado', 'Cancelada por el cliente', 'Intensificada', 'Rechazada']);
 
 
         $activeCompanyId = session('active_company_id');
 
-        if ($activeCompanyId AND Auth::user()->hasRole('Oficial de Cumplimiento')) {
+        if ($activeCompanyId and Auth::user()->hasRole('Oficial de Cumplimiento')) {
             $usersInCompany = User::whereHas('company', function ($q) use ($activeCompanyId) {
                 $q->where('companies.id', $activeCompanyId);
             })->pluck('id');
             $query->whereIn('user_id', $usersInCompany);
-        }elseif (Auth::user()->hasRole('Admin')) {
+        } elseif (Auth::user()->hasRole('Admin')) {
             $usersInCompany = User::whereHas('company', function ($q) {
                 $q->where('companies.id', Auth::user()->company_id);
             })->pluck('id');
             $query->whereIn('user_id', $usersInCompany);
-
-        }else {
+        } else {
             if (in_array(Auth::user()->id, $user_operator)) {
                 $query->whereIn('user_operador_id', $user_operator);
             } else {
@@ -80,9 +79,9 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                 [
                     TextColumn::make('code')->label('Código')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('user.company.name')
-                    ->visible(fn () => auth()->user()->hasRole('Oficial de Cumplimiento') || auth()->user()->hasRole('Admin'))
-                    ->description(fn ($record): string => $record->user->name." ".$record->user->lastname)
-                    ->label('Usuario')->sortable()->searchable()->toggleable(),
+                        ->visible(fn() => auth()->user()->hasRole('Oficial de Cumplimiento') || auth()->user()->hasRole('Admin'))
+                        ->description(fn($record): string => $record->user->name . " " . $record->user->lastname)
+                        ->label('Usuario')->sortable()->searchable()->toggleable(),
                     TextColumn::make('type_service')->label('Tipo de servicio')->sortable()->searchable()->toggleable(),
                     TextColumn::make('type_document')->label('Tipo de documento')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('name_of_the_evaluated')->label('Nombre del evaluado')->sortable()->searchable()->toggleable(),
@@ -103,49 +102,51 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                             'Cancelada' => 'danger',
                             'Cancelado' => 'danger',
                             'Cancelada por el cliente' => 'danger',
+                            'Rechazada' => 'danger',
                             'Intensificada' => 'warning'
                         }),
                     TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable()->default('-'),
                     TextColumn::make('result_document')->label('Documento de resultado')->toggleable()->default('-')
-                    ->formatStateUsing(fn ($record) => $record->result_document ? 'Ver Informe': '-')
-                    ->action(
-                        Action::make('modalresultdocument')
-                        ->label('Informes de la solicitud')
-                        ->icon('heroicon-o-eye')
-                        ->color('success')
-                        ->modalContent(fn ($record): View => view(
-                            'livewire.module.modal.resultdocuments',
-                            ['record' => $record, 'concept_document' => $record->concept_document],
-                        ))->modalSubmitAction(false)->modalCancelAction(fn (StaticAction $action) => $action->label('Cerrar')),
-                    ),
+                        ->formatStateUsing(fn($record) => $record->result_document ? 'Ver Informe' : '-')
+                        ->action(
+                            Action::make('modalresultdocument')
+                                ->label('Informes de la solicitud')
+                                ->icon('heroicon-o-eye')
+                                ->color('success')
+
+                                ->modalContent(fn($record): View => view(
+                                    'livewire.module.modal.resultdocuments',
+                                    ['record' => $record, 'concept_document' => $record->concept_document],
+                                ))->modalSubmitAction(false)->modalCancelAction(fn(StaticAction $action) => $action->label('Cerrar')),
+                        ),
                     TextColumn::make('operador_to_customer_comment')->label('Observaciones')->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud'),
                     TextColumn::make('updated_at')
-    ->label('Vencimiento')
-    ->badge() // Habilitar el diseño tipo badge
-    ->formatStateUsing(function ($record) {
-        if (!$record->created_at) {
-            return 'Sin información'; // Estado por defecto si `created_at` es nulo
-        }
+                        ->label('Vencimiento')
+                        ->badge() // Habilitar el diseño tipo badge
+                        ->formatStateUsing(function ($record) {
+                            if (!$record->created_at) {
+                                return 'Sin información'; // Estado por defecto si `created_at` es nulo
+                            }
 
-        $fechaCreacion = Carbon::parse($record->created_at);
-        $fechaActual = Carbon::now();
-        $diferenciaMeses = $fechaCreacion->diffInMonths($fechaActual);
+                            $fechaCreacion = Carbon::parse($record->created_at);
+                            $fechaActual = Carbon::now();
+                            $diferenciaMeses = $fechaCreacion->diffInMonths($fechaActual);
 
-        if ($diferenciaMeses >= 12) {
-            return 'Vencido';
-        } elseif ($diferenciaMeses >= 9) {
-            return 'Próximo a vencer';
-        }
+                            if ($diferenciaMeses >= 12) {
+                                return 'Vencido';
+                            } elseif ($diferenciaMeses >= 9) {
+                                return 'Próximo a vencer';
+                            }
 
-        return 'Vigente';
-    })
-    ->colors([
-        'danger' => fn($state) => $state === 'Vencido',
-        'warning' => fn($state) => $state === 'Próximo a vencer',
-        'success' => fn($state) => $state === 'Vigente',
-        'secondary' => fn($state) => $state === 'Sin información',
-    ])
+                            return 'Vigente';
+                        })
+                        ->colors([
+                            'danger' => fn($state) => $state === 'Vencido',
+                            'warning' => fn($state) => $state === 'Próximo a vencer',
+                            'success' => fn($state) => $state === 'Vigente',
+                            'secondary' => fn($state) => $state === 'Sin información',
+                        ])
                 ]
             )
             ->filters([
@@ -181,23 +182,22 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                     ->icon('heroicon-o-pencil')
                     ->color('primary')
                     ->url(fn($record): string => route('ope.service-request.edit', $record->id))
-                    ->hidden(fn($record): bool => $record->status !== 'Pendiente'),
+                    ->hidden(fn($record): bool => !in_array($record->status, ['Pendiente', 'Rechazada'])),
                 Action::make('cancel')
                     ->label('cancelar')
                     ->requiresConfirmation()
                     ->icon('heroicon-o-x-circle')
                     ->color('primary')
-                    // ->url(fn ($record): string => route('ope.service-request.edit', $record->id))
                     ->hidden(fn($record): bool => $record->status !== 'Pendiente')
                     ->action(fn($record) => $record->update(['status' => 'Cancelada por el cliente'])),
-                    Action::make('modal')
+                Action::make('modal')
                     ->label('ver información')
                     ->icon('heroicon-o-eye')
                     ->color('success')
-                    ->modalContent(fn ($record): View => view(
+                    ->modalContent(fn($record): View => view(
                         'livewire.module.modal.info',
                         ['record' => $record],
-                    ))->modalSubmitAction(false)->modalCancelAction(fn (StaticAction $action) => $action->label('Cerrar')),
+                    ))->modalSubmitAction(false)->modalCancelAction(fn(StaticAction $action) => $action->label('Cerrar')),
             ]);
     }
 

@@ -1340,8 +1340,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 ->columns(4)
                 ->createItemButtonLabel('Agregar Miembro')
                 ->reorderable(false),
-            //->addActionAlignment(Alignment::Start),
-
             Card::make()
                 ->schema([
                     Fieldset::make('Documentos')
@@ -1517,8 +1515,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'other_file')['visible'])
                             ,
                         ]),
-
-
                     Fieldset::make('Comentarios')
                         ->columns(1)
                         ->extraAttributes(['class' => 'bg-white'])
@@ -1537,7 +1533,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                     $get('type_service') == [] &&
                     $get('type_combo') == ''
                 ),
-
         ];
     }
 

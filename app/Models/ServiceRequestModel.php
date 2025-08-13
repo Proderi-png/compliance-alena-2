@@ -18,7 +18,7 @@ class ServiceRequestModel extends Model
 
     const TYPE_SERVICE  = ['Debida Diligencia'];
     const RESULT        = ['Favorable','Desfavorable','Sin Definir', 'Para revisión'];
-    const STATUS        = ['Pendiente','En proceso','Realizado','Intensificada'];
+    const STATUS        = ['Pendiente','En proceso','Realizado','Intensificada','Cancelada','Rechazada'];
     const STATUS_ACCOUNTING = ['Facturado', 'Por facturar'];
     const PAYMENT_SUPPLIER = ['Pendiente por pagar', 'Contabilizado', 'Pagado'];
 

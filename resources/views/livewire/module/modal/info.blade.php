@@ -21,10 +21,10 @@
             </p>
         </div>
     </div>
-    @if (!empty(trim($record->customer_comment)))
+    @if (!empty(trim($record->operador_to_customer_comment)) && $record->status === 'Rechazada')
         <div style="border: 1px solid #ccc; border-radius: 8px; padding: 10px;">
             <p>
-                <b>Observaciones:</b> <br>{{ $record->customer_comment }}<br>
+                <b>Motivo del Rechazo:</b> <br>{{ $record->operador_to_customer_comment }}<br>
             </p>
         </div>
     @endif
@@ -49,6 +49,20 @@
         <ul class="mt-4">
             @php
                 $n_format = 1;
+                $labels = [
+                    'identification_document_file' => 'Documento de identidad',
+                    'rut_file' => 'RUT',
+                    'chamber_commerce_file' => 'Archivo de cámara de comercio',
+                    'financial_state_file' => 'Archivo de estado financiero',
+                    'shareholding_composition_file' => 'Certificado de composición accionaria',
+                    'statement_income_file' => 'Archivo de declaración de renta (último año)',
+                    'commercial_references_file' => 'Archivo de referencias comerciales',
+                    'bank_certification_file' => 'Archivo de certificación bancaria',
+                    'knowledge_format_file' => 'Archivo de formato de conocimiento',
+                    'credit_application_file' => 'Solicitud de Crédito',
+                    'payment_slip_file' => 'Volante de pago',
+                    'other_file' => 'Otro archivo',
+                ];
             @endphp
             @if ($record->formats)
                 @php $n_format = 1; @endphp
@@ -57,15 +71,15 @@
                         @foreach ($files as $file)
                             <li>
                                 <a class="flex items-center mb-2"
-                                    href="{{ route('ope.documents.formats', ['base64' => base64_encode($file)]) }}" target="_blank"
-                                    rel="noopener noreferrer">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-red-500" viewBox="0 0 20 20"
-                                        fill="currentColor">
+                                    href="{{ route('ope.documents.formats', ['base64' => base64_encode($file)]) }}"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-red-500"
+                                        viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd"
                                             d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 5.75V18a.75.75 0 00.75.75h8.5a.75.75 0 00.75-.75V9.75l-3.514 3.514a.75.75 0 01-1.06 0l-3.514-3.514z"
                                             clip-rule="evenodd" />
                                     </svg>
-                                    {{ ucfirst(str_replace('_', ' ', $key)) }} - {{ $n_format++ }}
+                                    {{ $labels[$key] ?? ucfirst(str_replace('_', ' ', $key)) }}
                                 </a>
                             </li>
                         @endforeach
@@ -75,10 +89,10 @@
                 @foreach ($record->user->company->formats as $format)
                     <li>
                         <a class="flex items-center mb-2"
-                            href="{{ route('ope.documents.formats', ['base64' => base64_encode($format)]) }}" target="_blank"
-                            rel="noopener noreferrer">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-red-500" viewBox="0 0 20 20"
-                                fill="currentColor">
+                            href="{{ route('ope.documents.formats', ['base64' => base64_encode($format)]) }}"
+                            target="_blank" rel="noopener noreferrer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-red-500"
+                                viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd"
                                     d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 5.75V18a.75.75 0 00.75.75h8.5a.75.75 0 00.75-.75V9.75l-3.514 3.514a.75.75 0 01-1.06 0l-3.514-3.514z"
                                     clip-rule="evenodd" />
