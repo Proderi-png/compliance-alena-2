@@ -32,13 +32,13 @@ class ServiceRequestController extends Controller
         $totalRequests = ServiceRequests::count();
         $requestsdbi = ServiceRequests::countStatus('Intensificada');
         $awaitingRequests = ServiceRequests::countStatus('Pendiente');
-        $requestsInProcess = ServiceRequests::countwhereNotIn( ['Pendiente','Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
+        $requestsInProcess = ServiceRequests::countwhereNotIn(['Pendiente', 'Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
         $requestsMade = ServiceRequests::countStatus('Realizado');
         $requestsRech = ServiceRequests::countStatus('Rechazada');
-        $canceledRequests = ServiceRequests::countStatusIn( ['Cancelada', 'Cancelada por el cliente']);
+        $canceledRequests = ServiceRequests::countStatusIn(['Cancelada', 'Cancelada por el cliente']);
         $columnChartSeriesModel = 0;
 
-        return view('module.servicerequest.index',compact('requestsdbi','totalRequests', 'awaitingRequests','requestsRech', 'requestsInProcess', 'requestsMade', 'canceledRequests', 'columnChartSeriesModel'));
+        return view('module.servicerequest.index', compact('requestsdbi', 'totalRequests', 'awaitingRequests', 'requestsRech', 'requestsInProcess', 'requestsMade', 'canceledRequests', 'columnChartSeriesModel'));
     }
 
     public function create()
@@ -48,11 +48,10 @@ class ServiceRequestController extends Controller
 
     public function edit($id)
     {
-        if(!ServiceRequests::isPending($id))
-        {
-            return redirect()->route('ope.service-request.index')->with('success',"No se puede modificar esta solicitud.");
+        if (!ServiceRequests::isPending($id)) {
+            return redirect()->route('ope.service-request.index')->with('success', "No se puede modificar esta solicitud.");
         }
-        return view('module.servicerequest.edit',compact('id'));
+        return view('module.servicerequest.edit', compact('id'));
     }
 
     public function import()
@@ -66,24 +65,28 @@ class ServiceRequestController extends Controller
      */
     public function operador_unattended()
     {
-        return view('module.operador.unattended');
+        $requestsRech = ServiceRequests::countStatus('Rechazada');
+        $awaitingRequests = ServiceRequests::countStatus('Pendiente');
+        $canceledRequests = ServiceRequests::countStatusIn(['Cancelada', 'Cancelada por el cliente']);
+        dd($requestsRech, $awaitingRequests, $canceledRequests);
+        return view('module.operador.unattended', compact('requestsRech', 'awaitingRequests','canceledRequests'));
     }
 
     public function operador_assigned()
     {
-        $requestsInProcess = ServiceRequests::countwhereNotIn( ['Pendiente', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento','Intensificada'],'user_operador_id', Auth::user()->id);
-        $requestsdbi = ServiceRequests::countStatusIn(['Intensificada'],'user_operador_id',Auth::user()->id);
-        $canceledRequests = ServiceRequests::countStatusIn( ['Cancelada', 'Cancelada por el cliente'], 'user_operador_id', Auth::user()->id);
-        return view('module.operador.assigned',compact( 'requestsInProcess', 'canceledRequests','requestsdbi'));
+        $requestsInProcess = ServiceRequests::countwhereNotIn(['Pendiente', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento', 'Intensificada'], 'user_operador_id', Auth::user()->id);
+        $requestsdbi = ServiceRequests::countStatusIn(['Intensificada'], 'user_operador_id', Auth::user()->id);
+        $canceledRequests = ServiceRequests::countStatusIn(['Cancelada', 'Cancelada por el cliente'], 'user_operador_id', Auth::user()->id);
+        return view('module.operador.assigned', compact('requestsInProcess', 'canceledRequests', 'requestsdbi'));
     }
 
 
 
     public function operador_finished()
     {
-        $requestsMade = ServiceRequests::countStatusIn(['Realizado'],'user_operador_id',Auth::user()->id);
-        $canceledRequests = ServiceRequests::countStatusIn( ['Cancelada', 'Cancelada por el cliente'], 'user_operador_id', Auth::user()->id);
-        return view('module.operador.finished',compact('requestsMade','canceledRequests'));
+        $requestsMade = ServiceRequests::countStatusIn(['Realizado'], 'user_operador_id', Auth::user()->id);
+        $canceledRequests = ServiceRequests::countStatusIn(['Cancelada', 'Cancelada por el cliente'], 'user_operador_id', Auth::user()->id);
+        return view('module.operador.finished', compact('requestsMade', 'canceledRequests'));
     }
 
 
@@ -139,11 +142,10 @@ class ServiceRequestController extends Controller
     {
         try {
             $file = base64_decode($base64);
-            return StorageService::download(["file" =>$file]);
+            return StorageService::download(["file" => $file]);
         } catch (\Throwable $th) {
             return abort(403, 'Los parametros están mal codificados o no se encontro archivo.');
         }
-
     }
 
     public function readDocuments($base64)
@@ -163,11 +165,9 @@ class ServiceRequestController extends Controller
         }
         $url_document = $url->result_document;
 
-        if(isset($data['informe']))
-        {
+        if (isset($data['informe'])) {
             $url_array = json_decode($url->result_document, true);
-            if(is_array($url_array))
-            {
+            if (is_array($url_array)) {
                 $url_document = $url_array[$data['informe']];
             }
         }
@@ -182,7 +182,7 @@ class ServiceRequestController extends Controller
         if (filter_var($url->result_document, FILTER_VALIDATE_URL) !== false) {
             return Redirect::to($url->result_document);
         } else {
-            return StorageService::download(["file" =>$url_document]);
+            return StorageService::download(["file" => $url_document]);
         }
     }
     public function readDocumentsConcepts($base64)
@@ -202,11 +202,9 @@ class ServiceRequestController extends Controller
         }
         $url_document = $url->concept_document;
 
-        if(isset($data['informe']))
-        {
+        if (isset($data['informe'])) {
             $url_array = json_decode($url->concept_document, true);
-            if(is_array($url_array))
-            {
+            if (is_array($url_array)) {
                 $url_document = $url_array[$data['informe']];
             }
         }
@@ -221,7 +219,7 @@ class ServiceRequestController extends Controller
         if (filter_var($url->concept_document, FILTER_VALIDATE_URL) !== false) {
             return Redirect::to($url->concept_document);
         } else {
-            return StorageService::download(["file" =>$url_document]);
+            return StorageService::download(["file" => $url_document]);
         }
     }
     public function sendComments($base64)
@@ -230,13 +228,11 @@ class ServiceRequestController extends Controller
         // // Decodificar string en base64
         $data = $this->getParamsBase64($base64);
         $serviceRequest = ServiceRequests::findResultByCode($data['code']);
-        if(!$serviceRequest)
-        {
+        if (!$serviceRequest) {
             abort(403, 'Vinculo inexistente o expirado');
         }
 
-        if($data['servicio'] == "poligrafia")
-        {
+        if ($data['servicio'] == "poligrafia") {
             $nombreProvider = $serviceRequest->provider_polygraphy->name;
         } else {
             $nombreProvider = $serviceRequest->provider_visit->name;
@@ -244,11 +240,11 @@ class ServiceRequestController extends Controller
 
         if ($data['respuesta'] == "Terminado") {
             $responseFormat = "Servicio terminado";
-            $title = "Hola ".$nombreProvider.", gracias por completar tu servicio de ".$serviceRequest->type_service.", para finalizar envíanos el informe y tienes algun comentarios u observaciones que consideres.";
+            $title = "Hola " . $nombreProvider . ", gracias por completar tu servicio de " . $serviceRequest->type_service . ", para finalizar envíanos el informe y tienes algun comentarios u observaciones que consideres.";
             $colorResponse = "primary";
         } else {
             $responseFormat = "Servicio cancelado";
-            $title = "Hola ".$nombreProvider.", ¿cuál es el motivo por el cual cancelas el servicio de ".$serviceRequest->type_service."?";
+            $title = "Hola " . $nombreProvider . ", ¿cuál es el motivo por el cual cancelas el servicio de " . $serviceRequest->type_service . "?";
             $colorResponse = "warning";
         }
 
