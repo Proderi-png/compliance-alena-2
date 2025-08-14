@@ -34,10 +34,11 @@ class ServiceRequestController extends Controller
         $awaitingRequests = ServiceRequests::countStatus('Pendiente');
         $requestsInProcess = ServiceRequests::countwhereNotIn( ['Pendiente','Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
         $requestsMade = ServiceRequests::countStatus('Realizado');
+        $requestsRech = ServiceRequests::countStatus('Rechazada');
         $canceledRequests = ServiceRequests::countStatusIn( ['Cancelada', 'Cancelada por el cliente']);
         $columnChartSeriesModel = 0;
 
-        return view('module.servicerequest.index',compact('requestsdbi','totalRequests', 'awaitingRequests', 'requestsInProcess', 'requestsMade', 'canceledRequests', 'columnChartSeriesModel'));
+        return view('module.servicerequest.index',compact('requestsdbi','totalRequests', 'awaitingRequests','requestsRech', 'requestsInProcess', 'requestsMade', 'canceledRequests', 'columnChartSeriesModel'));
     }
 
     public function create()

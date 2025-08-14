@@ -17,7 +17,9 @@
                     </div>
                 </div>
             </div>
-            <x-button-href class="btn bg-green-500 hover:bg-green-700 focus:bg-green-700 active:bg-green-900 text-white font-bold gap-2" :href="route('ope.service-request.create')">
+            <x-button-href
+                class="btn bg-green-500 hover:bg-green-700 focus:bg-green-700 active:bg-green-900 text-white font-bold gap-2"
+                :href="route('ope.service-request.create')">
                 <x-heroicon-o-plus-circle class="h-6 w-6 text-white" />
                 Nueva solicitud de servicio
             </x-button-href>
@@ -60,6 +62,15 @@
                     </div>
                     <div class="stat-title">Solicitudes terminadas</div>
                     <div class="stat-value text-3xl">{{ $requestsMade }}</div>
+
+                </div>
+
+                <div class="stat">
+                    <div class="stat-figure text-secondary">
+                        <x-heroicon-o-x-circle class="h-8 w-8 text-red-500" />
+                    </div>
+                    <div class="stat-title">Solicitudes Rechazadas</div>
+                    <div class="stat-value text-3xl">{{ $requestsRech }}</div>
 
                 </div>
 
