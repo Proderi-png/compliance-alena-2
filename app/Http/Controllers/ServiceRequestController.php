@@ -32,7 +32,7 @@ class ServiceRequestController extends Controller
         $totalRequests = ServiceRequests::count();
         $requestsdbi = ServiceRequests::countStatus('Intensificada');
         $awaitingRequests = ServiceRequests::countStatus('Pendiente');
-        $requestsInProcess = ServiceRequests::countwhereNotIn(['Pendiente', 'Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
+        $requestsInProcess = ServiceRequests::countwhereNotIn(['Pendiente', 'Rechazada', 'Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
         $requestsMade = ServiceRequests::countStatus('Realizado');
         $requestsRech = ServiceRequests::countStatus('Rechazada');
         $canceledRequests = ServiceRequests::countStatusIn(['Cancelada', 'Cancelada por el cliente']);
@@ -65,8 +65,10 @@ class ServiceRequestController extends Controller
      */
     public function operador_unattended()
     {
+        $requestsRech = ServiceRequestModel::where('status','Rechazada')->count();
+        $awaitingRequests = ServiceRequestModel::where('status','Pendiente')->count();
 
-        return view('module.operador.unattended');
+        return view('module.operador.unattended', compact('requestsRech', 'awaitingRequests'));
     }
 
     public function operador_assigned()

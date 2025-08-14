@@ -156,6 +156,9 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
                         }),
                     Action::make('Rechazar')
                         ->label('Rechazar solicitud')
+                        ->hidden(
+                            fn($record) => $record->status !== 'Pendiente'
+                        )
                         ->icon('heroicon-o-x-circle')
                         ->color('danger')
                         ->form([
