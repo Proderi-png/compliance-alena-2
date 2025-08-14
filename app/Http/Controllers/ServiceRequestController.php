@@ -65,11 +65,8 @@ class ServiceRequestController extends Controller
      */
     public function operador_unattended()
     {
-        $requestsRech = ServiceRequests::countStatus('Rechazada');
-        $awaitingRequests = ServiceRequests::countStatus('Pendiente');
-        $canceledRequests = ServiceRequests::countStatusIn(['Cancelada', 'Cancelada por el cliente']);
-        dd($requestsRech, $awaitingRequests, $canceledRequests);
-        return view('module.operador.unattended', compact('requestsRech', 'awaitingRequests','canceledRequests'));
+
+        return view('module.operador.unattended');
     }
 
     public function operador_assigned()
