@@ -50,26 +50,7 @@ class NotificationStatusProcessMail extends Mailable
                     ->view('emails.operador.notification-status-process', ['item' => $this->item, 'agendamiento' => $this->agendamiento]);
     }
 
-    /**
-     * Get the message envelope.
-     */
-    // public function envelope(): Envelope
-    // {
-    //     return new Envelope(
-    //         subject: 'Notification Status Process Mail',
-    //     );
-    // }
-
-    /**
-     * Get the message content definition.
-     */
-    // public function content(): Content
-    // {
-    //     return new Content(
-    //         view: 'view.name',
-    //     );
-    // }
-
+    
     /**
      * Get the attachments for the message.
      *

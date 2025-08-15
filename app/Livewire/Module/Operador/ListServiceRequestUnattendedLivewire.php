@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Module\Operador;
 
+use App\Mail\Operador\NotificationRejected;
 use Livewire\Component;
 use Filament\Forms;
 use Filament\Tables;
@@ -168,12 +169,14 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
                                 ->label('Motivo del Rechazo')
                         ])
                         ->action(function (array $data, $record) {
+
                             $record->update(
                                 [
                                     'status' => 'Rechazada',
                                     'operador_to_customer_comment' => strip_tags($data['comments']),
                                 ]
                             );
+                            Mail::queue(new NotificationRejected($record->code, $record));
                         })
                 ])
 

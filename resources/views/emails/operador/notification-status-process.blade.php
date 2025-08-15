@@ -1,5 +1,4 @@
 <x-email-layout>
-
     <table cellpadding="0" cellspacing="0" width="100%" bgcolor="#ffffff" style="mso-table-lspace:0;mso-table-rspace:0;border-collapse:separate;border-spacing:0;border-left:1px solid #e1effc;border-right:1px solid #e1effc;border-top:1px solid #e1effc;border-bottom:1px solid #e1effc;background-color:#fff;border-radius:12px;box-shadow:0 20px 20px #ccc" role="presentation">
         <tr style="border-collapse:collapse">
             <td align="center" class="es-m-txt-l" style="padding:0;margin:0;padding-top:30px;padding-left:30px;padding-right:30px">
