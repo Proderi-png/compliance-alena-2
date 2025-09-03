@@ -210,7 +210,8 @@ class NewMettingForm extends Component
         ];
         // Solicitud http a Power Automate
         $response = Http::post(
-            'https://prod-11.brazilsouth.logic.azure.com:443/workflows/1628b706559e452a9059d779eda47123/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=IxVwZg_YX6C97e4p2kc7NVKtP4Ozzmi96y22QGoXZo0',
+            // 'https://prod-11.brazilsouth.logic.azure.com:443/workflows/1628b706559e452a9059d779eda47123/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=IxVwZg_YX6C97e4p2kc7NVKtP4Ozzmi96y22QGoXZo0',
+            'https://defaulta705b4b9a7ce407a8a7e6458eb5dd4.16.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/1628b706559e452a9059d779eda47123/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=IXa8FaXosAUEMHRGiS3He_V5bermydwwUrylDUx5Dic',
             $this->dataForRequest
         );
 

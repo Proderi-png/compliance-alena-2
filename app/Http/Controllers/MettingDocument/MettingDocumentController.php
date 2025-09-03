@@ -187,7 +187,8 @@ class MettingDocumentController extends Controller
 
         // Enviar solicitud http a Power Automate
         $response = Http::post(
-            'https://prod-13.brazilsouth.logic.azure.com:443/workflows/6f6129a41545419482fdfa9b90459f11/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=btZ5_95BvrjFp4VEvEsR3thCOPADqymqaOeCxPJGIjo',
+            // 'https://prod-13.brazilsouth.logic.azure.com:443/workflows/6f6129a41545419482fdfa9b90459f11/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=btZ5_95BvrjFp4VEvEsR3thCOPADqymqaOeCxPJGIjo',
+            'https://defaulta705b4b9a7ce407a8a7e6458eb5dd4.16.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/6f6129a41545419482fdfa9b90459f11/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=ybeefF0kls9ueiItDj3Xf7gPfWMLJbOfWSxSECMNaPI',
             $dataForRequest
         );
     }
