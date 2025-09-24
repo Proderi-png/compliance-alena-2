@@ -1269,17 +1269,16 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         }),
 
                     TextInput::make('identification_number')
-                        ->label('Número de identificación')
-                        ->required()
-                        ->numeric()
-                        ->hidden(
-                            fn(Get $get) =>
-                            $this->validatesHidden([
-                                'Debida Diligencia',
-                            ], $get)
-                        )
-                        ->reactive(),
-
+                    ->label('Número de identificación')
+                    ->required()
+                    ->rule('regex:/^[0-9]+$/') // Solo dígitos
+                    ->reactive()
+                    ->helperText('Ingrese solo números, sin puntos ni guiones.')
+                    ->hidden(
+                    fn(Get $get) =>
+                         $this->validatesHidden([
+                             'Debida Diligencia',
+                                 ], $get)),
                     TextInput::make('name_of_the_evaluated')
                         ->label('Nombre Completo')
                         ->rules(['required', 'regex:/^[a-zA-Z0-9\s\p{L}]+$/u', 'max:100'])
