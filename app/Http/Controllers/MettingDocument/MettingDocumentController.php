@@ -41,6 +41,17 @@ class MettingDocumentController extends Controller
     {
         return view('metting-document.create');
     }
+
+    public function show($code)
+    {
+        $mettingDocument = MettingDocument::where('code', $code)->first();
+
+        if (!$mettingDocument) {
+            abort(404, 'Acta de reunión no encontrada.');
+        }
+
+        return view('metting-document.show', compact('mettingDocument'));
+    }
     /**
      * Procesar una firma digital
      *
@@ -55,7 +66,7 @@ class MettingDocumentController extends Controller
         $dd->parse();
 
         if ($dd->isBot()) {
-             abort(403, 'Los bots están prohibidos en esta página!');
+            abort(403, 'Los bots están prohibidos en esta página!');
         }
 
         // Obtener información del navegador y dispositivo
@@ -76,7 +87,7 @@ class MettingDocumentController extends Controller
 
         // Si alguna variable tiene como valor null, hacer un response con el error
         if ($this->mettingDocumentCode == null || $this->email == null || $this->approved == null) {
-             abort(403, 'Datos incompletos, hacen falta parametros.');
+            abort(403, 'Datos incompletos, hacen falta parametros.');
         }
 
         // Consultas a la BD, para encontrar el acta y el id del asistente.
@@ -86,7 +97,7 @@ class MettingDocumentController extends Controller
 
             $assistantId = Assistant::where('email', $this->email, ['id'])->first(['id']);
         } catch (\Throwable $th) {
-             abort(403, 'Error al consultar la base de datos, intentelo de nuevo.');
+            abort(403, 'Error al consultar la base de datos, intentelo de nuevo.');
         }
 
         // Validar si el usuario ya respondió
@@ -111,7 +122,7 @@ class MettingDocumentController extends Controller
                 $this->response = 'Acta de reunión aprobada';
                 $this->colorResponse = 'success';
             } catch (\Throwable $th) {
-                 abort(403, 'Error al insertar registros, intentelo de nuevo.');
+                abort(403, 'Error al insertar registros, intentelo de nuevo.');
             }
         } else if ($this->approved == 'false') {
             try {
@@ -127,10 +138,10 @@ class MettingDocumentController extends Controller
                 $this->response = 'Acta de reunión rechazada';
                 $this->colorResponse = 'danger';
             } catch (\Throwable $th) {
-                 abort(403, 'Error al insertar registros, intentelo de nuevo.');
+                abort(403, 'Error al insertar registros, intentelo de nuevo.');
             }
         } else {
-             abort(403, 'Hubo un error al aceptar o rechazar la solicitud.');
+            abort(403, 'Hubo un error al aceptar o rechazar la solicitud.');
         }
 
         // Enviar mensaje a la session
@@ -217,7 +228,7 @@ class MettingDocumentController extends Controller
                 }
             }
         } catch (\Throwable $th) {
-             abort(403, 'Los parametros están mal codificados.');
+            abort(403, 'Los parametros están mal codificados.');
         }
 
         return $arrayData;
