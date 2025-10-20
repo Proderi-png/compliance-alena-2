@@ -24,6 +24,7 @@
                                 {{ $mettingDocument->created_at?->format('d/m/Y') ?? '-' }}</p>
                             <p class="mb-0"><strong>Estado:</strong>
                                 {{ $mettingDocument->status->name ?? 'Sin estado' }}</p>
+                            <a href="{{ route('metting-documents.test', $mettingDocument->code) }}" class="btn btn-sm btn-primary mt-3">Actualizar Estado del Acta</a>
                         </div>
                     </div>
                 </div>

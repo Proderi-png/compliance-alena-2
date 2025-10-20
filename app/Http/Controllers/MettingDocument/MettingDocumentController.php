@@ -145,6 +145,25 @@ class MettingDocumentController extends Controller
             abort(403, 'Hubo un error al aceptar o rechazar la solicitud.');
         }
 
+        // Verificar el estado del acta según las firmas
+        $totalAssistants = $mettingDocument->assistants()->count();
+        $signedCount = $mettingDocument->assistants()
+            ->wherePivotNotNull('approved')
+            ->count();
+
+        if ($signedCount === 0) {
+            // Ningún asistente ha firmado
+            $mettingDocument->status_id = 1;
+        } elseif ($signedCount < $totalAssistants) {
+            // Faltan asistentes por firmar
+            $mettingDocument->status_id = 2;
+        } elseif ($signedCount === $totalAssistants) {
+            // Todos los asistentes han firmado
+            $mettingDocument->status_id = 3;
+        }
+
+        $mettingDocument->save();
+
         // Enviar mensaje a la session
         session()->flash('alert', 'Esta página hace uso de la información de su navegador para llevar a cabo la firma digital.');
 
@@ -243,7 +262,7 @@ class MettingDocumentController extends Controller
             $this->httpRequestPA();
             return response()->json(['message' => 'Solicitud enviada correctamente', 'data' => $this->data], 200);
         } catch (\Throwable $th) {
-             abort(403, 'Error al consultar la base de datos, intentelo de nuevo, error: ' . $th->getMessage());
+            abort(403, 'Error al consultar la base de datos, intentelo de nuevo, error: ' . $th->getMessage());
         }
     }
 
@@ -280,5 +299,30 @@ class MettingDocumentController extends Controller
             'https://defaulta705b4b9a7ce407a8a7e6458eb5dd4.16.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/1628b706559e452a9059d779eda47123/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=IXa8FaXosAUEMHRGiS3He_V5bermydwwUrylDUx5Dic',
             $data
         );
+    }
+
+    public function testfirmas($code)
+    {
+        // Verificar el estado del acta según las firmas
+        $mettingDocument = MettingDocument::where('code', $code)->first();
+        $totalAssistants = $mettingDocument->assistants()->count();
+        $signedCount = $mettingDocument->assistants()
+            ->wherePivotNotNull('approved')
+            ->count();
+
+        if ($signedCount === 0) {
+            // Ningún asistente ha firmado
+            $mettingDocument->status_id = 1;
+        } elseif ($signedCount < $totalAssistants) {
+            // Faltan asistentes por firmar
+            $mettingDocument->status_id = 2;
+        } elseif ($signedCount === $totalAssistants) {
+            // Todos los asistentes han firmado
+            $mettingDocument->status_id = 3;
+        }
+
+
+        $mettingDocument->save();
+        return redirect()->back()->with('success', 'Estado del acta actualizado correctamente.');
     }
 }
