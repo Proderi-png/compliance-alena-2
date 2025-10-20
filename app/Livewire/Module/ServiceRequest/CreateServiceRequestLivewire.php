@@ -1248,12 +1248,12 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 ->columns(2)
                 ->extraAttributes(['class' => 'bg-white'])
                 ->schema([
-
                     Select::make('type_document')
                         ->label('Tipo de documento')
                         ->options([
                             'Cedula de Ciudadania' => 'Cedula de Ciudadania',
                             'NIT' => 'NIT',
+                            'NIT Extranjero' => 'NIT Extranjero',
                             'Permiso de Permanencia' => 'Permiso de Permanencia',
                             'Personas expuestas políticamente' => 'Personas expuestas políticamente'
                         ])
@@ -1269,17 +1269,33 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         }),
 
                     TextInput::make('identification_number')
-                        ->label('Número de identificación')
-                        ->required()
-                        ->numeric()
-                        ->hidden(
-                            fn(Get $get) =>
-                            $this->validatesHidden([
-                                'Debida Diligencia',
-                            ], $get)
-                        )
-                        ->reactive(),
+                    ->label('Número de identificación')
+                    ->required()
+                    ->rule(fn(Get $get) => function ($attribute, $value, $fail) use ($get) {
+        if (!preg_match('/^[0-9]+$/', $value)) {
+            $fail('Solo se permiten números, sin puntos ni guiones.');
+            return;
+        }
 
+        if ($get('type_document') === 'NIT' && strlen($value) !== 9) {
+            $fail('El NIT debe tener exactamente 9 dígitos.');
+        }
+
+        if ($get('type_document') === 'Cedula de Ciudadania' && (strlen($value) < 5 || strlen($value) > 12)) {
+            $fail('La cédula debe tener entre 5 y 12 dígitos.');
+        }
+
+        if (!in_array($get('type_document'), ['NIT', 'Cedula de Ciudadania']) && strlen($value) > 50) {
+            $fail('El documento no puede superar los 50 caracteres.');
+        }
+    })
+                    ->reactive()
+                    ->helperText('Ingrese solo números, sin puntos ni guiones.')
+                    ->hidden(
+                    fn(Get $get) =>
+                         $this->validatesHidden([
+                             'Debida Diligencia',
+                                 ], $get)),
                     TextInput::make('name_of_the_evaluated')
                         ->label('Nombre Completo')
                         ->rules(['required', 'regex:/^[a-zA-Z0-9\s\p{L}]+$/u', 'max:100'])
