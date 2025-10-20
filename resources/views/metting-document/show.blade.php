@@ -17,7 +17,6 @@
                     <div class="card-body">
                         <h2 class="card-title text-primary">Identificación del Acta</h2>
                         <div class="space-y-2">
-                            <p><span class="font-semibold">ID:</span> {{ $mettingDocument->id }}</p>
                             <p><span class="font-semibold">Nombre:</span> {{ $mettingDocument->name }}</p>
                             <p><span class="font-semibold">Código:</span> {{ $mettingDocument->code }}</p>
                             <p><span class="font-semibold">Cliente:</span> {{ $mettingDocument->company->name }}</p>
@@ -28,7 +27,7 @@
                         </div>
                         <div class="card-actions justify-end mt-4">
                             <a href="{{ route('metting-documents.test', $mettingDocument->code) }}"
-                               class="btn btn-primary btn-sm">
+                                class="btn btn-primary btn-sm">
                                 Actualizar Estado del Acta
                             </a>
                         </div>
@@ -63,9 +62,8 @@
                         </div>
 
                         <div class="mt-4">
-                            <progress class="progress progress-success w-full"
-                                      value="{{ $percent }}"
-                                      max="100"></progress>
+                            <progress class="progress progress-success w-full" value="{{ $percent }}"
+                                max="100"></progress>
                             <div class="flex gap-2 mt-3">
                                 <div class="badge badge-success gap-2">
                                     Firmados: {{ $signedCount }}
@@ -111,7 +109,8 @@
                                                 <span class="badge badge-ghost">Pendiente</span>
                                             @endif
                                         </td>
-                                        <td>{{ $assistant->pivot->approval_date ?? ($assistant->pivot->created_at ?? '-') }}</td>
+                                        <td>{{ $assistant->pivot->approval_date ?? ($assistant->pivot->created_at ?? '-') }}
+                                        </td>
                                         <td class="break-all">{{ $assistant->pivot->ip_address ?? '-' }}</td>
                                         <td>{{ $assistant->pivot->browser ?? '-' }}</td>
                                         <td>{{ $assistant->pivot->device ?? '-' }}</td>

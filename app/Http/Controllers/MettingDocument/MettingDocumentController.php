@@ -53,6 +53,12 @@ class MettingDocumentController extends Controller
 
         return view('metting-document.show', compact('mettingDocument'));
     }
+
+    public function edit(MettingDocument $mettingDocument)
+    {
+        // El nombre $mettingDocument es el mismo que espera la vista Livewire
+        return view('metting-document.edit', compact('mettingDocument'));
+    }
     /**
      * Procesar una firma digital
      *

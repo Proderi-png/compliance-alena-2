@@ -198,4 +198,5 @@ Route::get('/metting-documents/resend/{code}', [MettingDocumentController::class
 
 Route::get('/metting-documents/{code}', [MettingDocumentController::class, 'show'])->name('metting-documents.show');
 Route::get('/metting-documents/test/{code}', [MettingDocumentController::class, 'testfirmas'])->name('metting-documents.test');
+Route::get('/metting-documents/{code}/edit', [MettingDocumentController::class, 'edit'])->name('metting-documents.edit');
 

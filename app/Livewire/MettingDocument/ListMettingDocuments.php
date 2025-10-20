@@ -14,14 +14,18 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
 use Filament\Tables\Columns\BadgeColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Actions\LinkAction;
+use Filament\Tables\Actions\ActionGroup;
+use Filament\Tables\Actions\Action;
 use Filament\Tables\Concerns\InteractsWithTable;
 use Filament\Tables\Contracts\HasTable;
 use Filament\Forms\Concerns\InteractsWithForms; // Importa esta clase
 use Filament\Forms\Contracts\HasForms;
+
 use Filament\Tables\Table;
+use League\CommonMark\Extension\CommonMark\Node\Inline\Link;
 
-
-class ListMettingDocuments extends Component implements HasTable,HasForms
+class ListMettingDocuments extends Component implements HasTable, HasForms
 {
     use InteractsWithTable;
     use InteractsWithForms;
@@ -56,17 +60,31 @@ class ListMettingDocuments extends Component implements HasTable,HasForms
     protected function getTableActions(): array
     {
         return [
-        //  Tables\Actions\LinkAction::make('Abrir en sharepoint')
-        //      ->label('Abrir en SharePoint')
-        //      ->color('success')
-        //      ->url(fn (MettingDocument $record): string => route('metting-documents.open', ['code' => $record->code]))
-        //      ->tooltip('Asegurése de tener abierta su cuenta de Microsoft'),
+            ActionGroup::make([
+                 Action::make('Ver Estado de firmas')
+                ->label('Firmas')
+                ->icon('heroicon-o-document-text')
+                ->tooltip('Ver estado de firmas del acta de reunión')
+                ->color('info')
+                ->url(fn(MettingDocument $record): string => route('metting-documents.show', ['code' => $record->code])),
+            Action::make('Editar')
+                ->label('Editar')
+                ->icon('heroicon-o-pencil-square')
+                ->color('primary')
+                ->url(fn(MettingDocument $record): string => route('metting-documents.edit', ['code' => $record->code]))
+                ->tooltip('Editar acta de reunión'),
+            Action::make('delete')
+                ->requiresConfirmation()
+                ->tooltip('Borrar acta de reunión')
+                ->icon('heroicon-o-trash')
+                ->label('Borrar')
+                ->color('danger')
+                ->action(fn( MettingDocument $record) => $record->delete())
+            ])
+            ->button()
+            ->label('Acciones')
+            ->color('success'),
 
-                Tables\Actions\LinkAction::make('Ver Estado de firmas')
-                    ->label('Ver Estado de firmas')
-                    ->color('info')
-                    ->url(fn (MettingDocument $record): string => route('metting-documents.show', ['code' => $record->code]))
-                    ->tooltip('Ver detalles del acta de reunión'),
         ];
     }
 
