@@ -643,6 +643,96 @@ El proyecto incluye scripts de prueba en la raíz:
 php test-pdf-generation.php
 ```
 
+### Eliminación automática de PDFs enviados
+
+El sistema ahora elimina automáticamente los archivos PDF de las actas después de que
+se envían correctamente a los asistentes (esto evita acumular archivos temporales en
+`storage/app/pdfs`). El comportamiento se implementó en el job `app/Jobs/SendSignedMettingDocumentPDF.php`.
+
+- Dónde sucede: `SendSignedMettingDocumentPDF::handle()` envía el correo y, si no ocurre
+  ninguna excepción, intenta eliminar el fichero (soporta rutas dentro de `storage/app` y
+  rutas absolutas).
+- Seguridad: la eliminación está envuelta en un `try/catch` para no interrumpir el flujo
+  si la eliminación falla. Los errores se registran en logs.
+
+Si quieres conservar los PDFs en disco, puedes modificar el job y comentar la sección de
+eliminación o cambiar la lógica para mover los PDFs a un bucket S3 en lugar de borrarlos.
+
+### Controlar la eliminación automática con .env
+
+Se añadió una variable de entorno para controlar el comportamiento de eliminación automática:
+
+- `DELETE_PDFS_AFTER_SEND` (boolean)
+
+Comportamiento:
+- `true` (valor por defecto): el job `SendSignedMettingDocumentPDF` eliminará el archivo PDF local
+  una vez que el correo se haya enviado correctamente.
+- `false`: el job NO eliminará el PDF y el archivo permanecerá en el disco. Esto es útil para
+  entornos de desarrollo o si prefieres archivar manualmente los PDFs.
+
+Configura la variable en tu archivo `.env` o en `.env.example` (ya incluida en este repositorio):
+
+```
+DELETE_PDFS_AFTER_SEND=true
+```
+
+Si quieres implementar un flujo de archivado (por ejemplo: subir a S3 antes de borrar localmente),
+puedes extender el job para subir el archivo vía `Storage::disk('s3')->putFileAs(...)` y luego
+eliminar el original local.
+
+### Archivado automático a S3 antes de borrado
+
+Se añadió soporte para archivar automáticamente los PDFs a un almacenamiento en la nube
+antes de borrar la copia local. Esto evita la pérdida de archivos si necesitas conservarlos
+para auditoría.
+
+Variables relacionadas (.env):
+
+- `ARCHIVE_PDFS_TO_S3` (boolean): si `true`, el job `SendSignedMettingDocumentPDF` intentará
+  subir el PDF al disco configurado en `ARCHIVE_PDFS_TO_S3_DISK` antes de eliminarlo.
+- `ARCHIVE_PDFS_TO_S3_DISK` (string): nombre del disk de Laravel a usar (por defecto `s3`).
+
+Comportamiento:
+
+- Si `ARCHIVE_PDFS_TO_S3=true` y la subida a S3 es exitosa, el job borrará la copia local
+  sólo si `DELETE_PDFS_AFTER_SEND=true`.
+- Si la subida falla, el job NO borrará la copia local (para evitar pérdida de datos) y
+  registrará un error en los logs.
+
+Ejemplo en `.env`:
+
+```
+ARCHIVE_PDFS_TO_S3=true
+ARCHIVE_PDFS_TO_S3_DISK=s3
+DELETE_PDFS_AFTER_SEND=true
+```
+
+Nota: Para que S3 funcione asegúrate de configurar correctamente las variables `AWS_*`
+en tu `.env` y que `FILESYSTEM_DISK` o `ARCHIVE_PDFS_TO_S3_DISK` apunten al disk configurado.
+
+#### Verificar el archivado a S3
+
+El proyecto incluye scripts de verificación para comprobar que el archivado funciona:
+
+```bash
+# 1. Configurar el bucket en MinIO (solo la primera vez)
+php setup-minio-bucket.php
+
+# 2. Verificar que el archivado funciona correctamente
+php test-s3-archive-verification.php
+
+# 3. Limpiar archivos de prueba de S3 (opcional)
+php cleanup-s3-test-files.php
+```
+
+El script de verificación:
+- Crea un PDF de prueba
+- Ejecuta el job de envío y archivado
+- Confirma que el archivo se subió a S3
+- Verifica que el archivo local fue eliminado
+- Muestra un resumen detallado del proceso
+
+
 ---
 
 ## 📈 Optimización y Rendimiento
