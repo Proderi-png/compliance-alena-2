@@ -2,58 +2,61 @@
     <x-message-success class="mb-4" />
 
     <x-content.section>
-
-        {{-- Card header --}}
-        <x-content.card-header :title="__('Metting document') . ' #' . $mettingDocument->id">
+        {{-- Encabezado --}}
+        <x-content.card-header :title="'Acta de reunión #' . $mettingDocument->id">
             <x-button-href class="btn btn-sm btn-secondary" :href="route('metting-documents.index')">
-                {{ __('Back to list') }}
+                Volver al listado
             </x-button-href>
         </x-content.card-header>
 
         <x-content.card-body>
             <div class="mb-4">
-                <h5 class="font-weight-bold">{{ __('Document Details') }}</h5>
-                <p><strong>{{ __('Name:') }}</strong> {{ $mettingDocument->name }}</p>
-                <p><strong>{{ __('Code:') }}</strong> {{ $mettingDocument->code }}</p>
-                <p><strong>{{ __('Client:') }}</strong> {{ $mettingDocument->company->name }}</p>
+                <h5 class="fw-bold mb-3">Detalles del documento</h5>
 
-                {{-- Estado del acta --}}
-                <p><strong>{{ __('Status:') }}</strong>
-                    {{ $mettingDocument->status->name ?? __('Sin estado') }}</p>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p><strong>Nombre:</strong> {{ $mettingDocument->name }}</p>
+                        <p><strong>Código:</strong> {{ $mettingDocument->code }}</p>
+                        <p><strong>Cliente:</strong> {{ $mettingDocument->company->name }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Estado:</strong>
+                            <span class="badge bg-info text-dark">
+                                {{ $mettingDocument->status->name ?? 'Sin estado' }}
+                            </span>
+                        </p>
 
-                {{-- Resumen de asistentes: firmados / pendientes --}}
-                @php
-                    $totalAssistants = $mettingDocument->assistants->count();
-                    $signedCount = $mettingDocument->assistants
-                        ->filter(function ($a) {
-                            return isset($a->pivot->approved) &&
-                                $a->pivot->approved !== null &&
-                                $a->pivot->approved == 1;
-                        })
-                        ->count();
-                    $pendingCount = $totalAssistants - $signedCount;
-                @endphp
+                        @php
+                            $totalAssistants = $mettingDocument->assistants->count();
+                            $signedCount = $mettingDocument->assistants
+                                ->filter(fn($a) => isset($a->pivot->approved) && $a->pivot->approved == 1)
+                                ->count();
+                            $pendingCount = $totalAssistants - $signedCount;
+                        @endphp
 
-                <p><strong>{{ __('Assistants:') }}</strong> {{ $totalAssistants }} —
-                    <span class="text-success">{{ __('Signed:') }} {{ $signedCount }}</span>,
-                    <span class="text-muted">{{ __('Pending:') }} {{ $pendingCount }}</span>
-                </p>
+                        <p><strong>Asistentes:</strong> {{ $totalAssistants }}</p>
+                        <p>
+                            <span class="badge bg-success">Firmados: {{ $signedCount }}</span>
+                            <span class="badge bg-secondary ms-2">Pendientes: {{ $pendingCount }}</span>
+                        </p>
+                    </div>
+                </div>
 
-                {{-- Lista detallada de asistentes con estado de firma --}}
-                <div class="mt-3">
-                    <h6 class="font-weight-bold">{{ __('Signatures') }}</h6>
+                {{-- Tabla de firmas --}}
+                <div class="mt-4">
+                    <h6 class="fw-bold mb-2">Estado de firmas</h6>
                     <div class="table-responsive">
-                        <table class="table table-sm table-striped">
-                            <thead>
+                        <table class="table table-bordered table-sm align-middle">
+                            <thead class="table-light">
                                 <tr>
-                                    <th>{{ __('Name') }}</th>
-                                    <th>{{ __('Email') }}</th>
-                                    <th>{{ __('Signed') }}</th>
-                                    <th>{{ __('Date') }}</th>
-                                    <th>{{ __('IP') }}</th>
-                                    <th>{{ __('Browser') }}</th>
-                                    <th>{{ __('Device') }}</th>
-                                    <th>{{ __('Comment') }}</th>
+                                    <th>Nombre</th>
+                                    <th>Correo</th>
+                                    <th>Firma</th>
+                                    <th>Fecha</th>
+                                    <th>IP</th>
+                                    <th>Navegador</th>
+                                    <th>Dispositivo</th>
+                                    <th>Comentario</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -62,12 +65,12 @@
                                         <td>{{ $assistant->fullname }}</td>
                                         <td>{{ $assistant->email }}</td>
                                         <td>
-                                            @if (isset($assistant->pivot->approved) && $assistant->pivot->approved == 1)
-                                                <span class="badge badge-success">{{ __('Yes') }}</span>
-                                            @elseif (isset($assistant->pivot->approved) && $assistant->pivot->approved == 0)
-                                                <span class="badge badge-danger">{{ __('No') }}</span>
+                                            @if ($assistant->pivot->approved === 1)
+                                                <span class="badge bg-success">Sí</span>
+                                            @elseif($assistant->pivot->approved === 0)
+                                                <span class="badge bg-danger">No</span>
                                             @else
-                                                <span class="badge badge-secondary">{{ __('Pending') }}</span>
+                                                <span class="badge bg-secondary">Pendiente</span>
                                             @endif
                                         </td>
                                         <td>{{ $assistant->pivot->approval_date ?? ($assistant->pivot->created_at ?? '-') }}
@@ -78,13 +81,18 @@
                                         <td>{{ $assistant->pivot->comment ?? '-' }}</td>
                                     </tr>
                                 @endforeach
+
+                                @if ($mettingDocument->assistants->isEmpty())
+                                    <tr>
+                                        <td colspan="8" class="text-center text-muted">No hay asistentes registrados
+                                        </td>
+                                    </tr>
+                                @endif
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
         </x-content.card-body>
-
     </x-content.section>
-
 </x-app-layout>
