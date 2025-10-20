@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use App\Models\MettingDocument\Assistant;
 use App\Models\MettingDocument\MettingDocument;
+use App\Jobs\SendMettingDocumentSignatureEmail;
 
 class EditMettingForm extends Component
 {
@@ -118,10 +119,11 @@ class EditMettingForm extends Component
             'performed_activities' => $this->performed_activities,
             'conclusions_and_commitments' => $this->conclusions_and_commitments,
             'company_id' => $this->customer,
+            'status_id' => 1, // Resetear a "Sin firmar" cuando se edita
         ]);
 
         /**
-         * Sincronizar asistentes
+         * Sincronizar asistentes y limpiar firmas previas
          */
         $assistantsIds = [];
         foreach ($this->inputs as $assistant) {
@@ -129,23 +131,53 @@ class EditMettingForm extends Component
             $existAssistant = Assistant::where('email', $assistant['email'])->first();
 
             if ($existAssistant !== null) {
-                $assistantsIds[$existAssistant->id] = ['type' => $assistant['type']];
+                // Limpiar datos de firma previa (resetear a null)
+                $assistantsIds[$existAssistant->id] = [
+                    'type' => $assistant['type'],
+                    'approved' => null,
+                    'ip_address' => null,
+                    'browser' => null,
+                    'device' => null,
+                    'comment' => null,
+                    'approval_date' => null,
+                ];
             } else {
                 $createAssistant = Assistant::create([
                     'fullname' => $assistant['fullname'],
                     'position' => $assistant['position'],
                     'email' => $assistant['email'],
                 ]);
-                $assistantsIds[$createAssistant->id] = ['type' => $assistant['type']];
+                $assistantsIds[$createAssistant->id] = [
+                    'type' => $assistant['type'],
+                    'approved' => null,
+                    'ip_address' => null,
+                    'browser' => null,
+                    'device' => null,
+                    'comment' => null,
+                    'approval_date' => null,
+                ];
             }
         }
 
-        // Sincronizar la relación (reemplaza los asistentes actuales)
+        // Sincronizar la relación (reemplaza los asistentes actuales y limpia las firmas)
         $this->record->assistants()->sync($assistantsIds);
+
+        // ============================================================
+        // NUEVO SISTEMA: Reenviar correos de firma automáticamente
+        // ============================================================
+        // Recargar el modelo para obtener los asistentes actualizados
+        $this->record->refresh();
+
+        // Enviar correo a cada asistente
+        foreach ($this->record->assistants as $assistant) {
+            if ($assistant->email) {
+                SendMettingDocumentSignatureEmail::dispatch($this->record, $assistant);
+            }
+        }
 
         // Redirigir al índice con mensaje de sesión
         return redirect()->route('metting-documents.index')
-            ->with('success', 'El acta ha sido actualizada correctamente.');
+            ->with('success', 'Acta actualizada correctamente. Las firmas anteriores han sido borradas y se están reenviando los correos a los participantes.');
     }
 
     public function mount(MettingDocument $mettingDocument)

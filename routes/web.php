@@ -189,12 +189,24 @@ Route::middleware(['auth'])
 Route::middleware(['auth'])->group(function () {
     Route::get('/metting-documents', [MettingDocumentController::class, 'index'])->name('metting-documents.index');
     Route::get('/metting-documents/create', [MettingDocumentController::class,'create'])->name('metting-documents.create');
+    // Enviar correos de firma a los asistentes (manual)
+    Route::get('/metting-documents/{code}/send-emails', [MettingDocumentController::class, 'sendSignatureEmails'])->name('metting-documents.send-emails');
+    // Reenviar recordatorio SOLO a asistentes pendientes de firma
+    Route::get('/metting-documents/{code}/resend-pending', [MettingDocumentController::class, 'resendPendingSignatures'])->name('metting-documents.resend-pending');
 });
-Route::get('/metting-documents/signature/{dataBase64}', [MettingDocumentController::class, 'processSignature'])->name('metting-documents.signature');
+// Procesar firma desde el enlace del correo (nuevo sistema sin Power Automate)
+Route::get('/metting-documents/signature/process/{token}', [MettingDocumentController::class, 'processSignatureFromEmail'])->name('metting-documents.signature.process');
+
+// ============================================================
+// RUTAS ANTIGUAS DE POWER AUTOMATE (COMENTADAS)
+// ============================================================
+// Procesar firma antigua (sistema con Power Automate)
+// Route::get('/metting-documents/signature/{dataBase64}', [MettingDocumentController::class, 'processSignature'])->name('metting-documents.signature');
+// Route::get('/metting-documents/resend/{code}', [MettingDocumentController::class, 'resendPA'])->name('metting-documents.resend');
+
 Route::get('/open-metting-documents/{code}', function ($code) {
     return redirect()->away("https://teslaconsultingg.sharepoint.com/sites/consultores1/Lists/Actas_De_Reuniones/AllItems.aspx?FilterField1=IDDB&FilterValue1=$code&FilterType1=Text&viewid=942b1988%2D1a44%2D4aa9%2D8374%2D354225ad9ede");
 })->name('metting-documents.open');
-Route::get('/metting-documents/resend/{code}', [MettingDocumentController::class, 'resendPA'])->name('metting-documents.resend');
 
 Route::get('/metting-documents/{code}', [MettingDocumentController::class, 'show'])->name('metting-documents.show');
 Route::get('/metting-documents/test/{code}', [MettingDocumentController::class, 'testfirmas'])->name('metting-documents.test');

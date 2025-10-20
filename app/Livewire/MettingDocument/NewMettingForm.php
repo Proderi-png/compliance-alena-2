@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use App\Models\MettingDocument\Assistant;
 use App\Models\MettingDocument\MettingDocument;
+use App\Jobs\SendMettingDocumentSignatureEmail;
 
 class NewMettingForm extends Component
 {
@@ -191,39 +192,52 @@ class NewMettingForm extends Component
 
         // Guardar registros en la base de datos
         $this->save();
-        // Crear la estructura de datos para la solicitud a Power Automate
-        $this->dataForRequest = [
-            'id_db' => $this->uniqid,
-            'metting' => $this->name,
-            "customer" => Str::upper($this->customerName['name']),
-            "identification" => [
-                "date" => $this->date,
-                "date_start" => $this->date_start,
-                "date_end" => $this->date_end,
-                "modality" => $this->modality
-            ],
-            'attendance' => $this->inputs,
-            "objective" => $this->objective,
-            "work_schedule" => $this->work_schedule,
-            "performed_activities" => $this->performed_activities,
-            "conclusions_and_commitments" => $this->conclusions_and_commitments,
-        ];
-        // Solicitud http a Power Automate
-        $response = Http::post(
-            // 'https://prod-11.brazilsouth.logic.azure.com:443/workflows/1628b706559e452a9059d779eda47123/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=IxVwZg_YX6C97e4p2kc7NVKtP4Ozzmi96y22QGoXZo0',
-            'https://defaulta705b4b9a7ce407a8a7e6458eb5dd4.16.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/1628b706559e452a9059d779eda47123/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=IXa8FaXosAUEMHRGiS3He_V5bermydwwUrylDUx5Dic',
-            $this->dataForRequest
-        );
 
-        // dd('Llamado a la API en PowerAutomate exisotoso :)', $response);
-        // response()->json($this->dataForRequest);
+        // ============================================================
+        // SISTEMA ANTIGUO CON POWER AUTOMATE (COMENTADO)
+        // ============================================================
+        // // Crear la estructura de datos para la solicitud a Power Automate
+        // $this->dataForRequest = [
+        //     'id_db' => $this->uniqid,
+        //     'metting' => $this->name,
+        //     "customer" => Str::upper($this->customerName['name']),
+        //     "identification" => [
+        //         "date" => $this->date,
+        //         "date_start" => $this->date_start,
+        //         "date_end" => $this->date_end,
+        //         "modality" => $this->modality
+        //     ],
+        //     'attendance' => $this->inputs,
+        //     "objective" => $this->objective,
+        //     "work_schedule" => $this->work_schedule,
+        //     "performed_activities" => $this->performed_activities,
+        //     "conclusions_and_commitments" => $this->conclusions_and_commitments,
+        // ];
+        // // Solicitud http a Power Automate
+        // $response = Http::post(
+        //     'https://defaulta705b4b9a7ce407a8a7e6458eb5dd4.16.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/1628b706559e452a9059d779eda47123/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=IXa8FaXosAUEMHRGiS3He_V5bermydwwUrylDUx5Dic',
+        //     $this->dataForRequest
+        // );
+
+        // ============================================================
+        // NUEVO SISTEMA: Enviar correos de firma automáticamente
+        // ============================================================
+        $mettingDocument = MettingDocument::where('code', $this->uniqid)->first();
+        if ($mettingDocument) {
+            // Enviar correo a cada asistente
+            foreach ($mettingDocument->assistants as $assistant) {
+                if ($assistant->email) {
+                    SendMettingDocumentSignatureEmail::dispatch($mettingDocument, $assistant);
+                }
+            }
+        }
 
         // Resetear propiedades
         $this->resetProperties();
 
         // Redirigir al índice con mensaje de sesión
         return redirect()->route('metting-documents.index')
-            ->with('success', 'Acta de entrega creada, en unos momentos se realizará el envío de correos a los participantes.');
+            ->with('success', 'Acta creada correctamente. Los correos de firma se están enviando a los participantes.');
     }
 
     public function mount()

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\MettingDocument;
 use App\Models\MettingDocument\Assistant;
 use App\Models\MettingDocument\MettingDocument;
 use App\Http\Controllers\Controller;
+use App\Jobs\SendMettingDocumentSignatureEmail;
 use DeviceDetector\DeviceDetector;
 use DeviceDetector\Parser\Client\Browser;
 use Illuminate\Support\Facades\Http;
@@ -178,8 +179,11 @@ class MettingDocumentController extends Controller
         // Enviar mensaje a la session
         session()->flash('alert', 'Esta página hace uso de la información de su navegador para llevar a cabo la firma digital.');
 
-        // Hacer la petición a Power Automate
-        $this->httpRequest();
+        // ============================================================
+        // SISTEMA ANTIGUO CON POWER AUTOMATE (COMENTADO)
+        // ============================================================
+        // // Hacer la petición a Power Automate
+        // $this->httpRequest();
 
         // TODO: revisar el estado del acta de reunion
         // $this->updateStatus();
@@ -213,33 +217,84 @@ class MettingDocumentController extends Controller
         // dd($mettingDocument->assistants_count);
     }
 
-    public function httpRequest()
-    {
-        // Enviar peticion http
-        $dataForRequest = [
-            'id_db' => $this->mettingDocumentCode,
-            'email' => $this->email,
-            'approved' => $this->approved,
-            'ip_address' => $this->ipAddress,
-            'browser' => $this->browser,
-            'device' => $this->device,
-            'comment' => '',
-            'date' => $this->approval_date,
-        ];
+    // ============================================================
+    // MÉTODOS DE POWER AUTOMATE (COMENTADOS - YA NO SE USAN)
+    // ============================================================
 
-        // Enviar solicitud http a Power Automate
-        $response = Http::post(
-            // 'https://prod-13.brazilsouth.logic.azure.com:443/workflows/6f6129a41545419482fdfa9b90459f11/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=btZ5_95BvrjFp4VEvEsR3thCOPADqymqaOeCxPJGIjo',
-            'https://defaulta705b4b9a7ce407a8a7e6458eb5dd4.16.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/6f6129a41545419482fdfa9b90459f11/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=ybeefF0kls9ueiItDj3Xf7gPfWMLJbOfWSxSECMNaPI',
-            $dataForRequest
-        );
-    }
+    // public function httpRequest()
+    // {
+    //     // Enviar peticion http
+    //     $dataForRequest = [
+    //         'id_db' => $this->mettingDocumentCode,
+    //         'email' => $this->email,
+    //         'approved' => $this->approved,
+    //         'ip_address' => $this->ipAddress,
+    //         'browser' => $this->browser,
+    //         'device' => $this->device,
+    //         'comment' => '',
+    //         'date' => $this->approval_date,
+    //     ];
 
+    //     // Enviar solicitud http a Power Automate
+    //     $response = Http::post(
+    //         'https://defaulta705b4b9a7ce407a8a7e6458eb5dd4.16.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/6f6129a41545419482fdfa9b90459f11/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=ybeefF0kls9ueiItDj3Xf7gPfWMLJbOfWSxSECMNaPI',
+    //         $dataForRequest
+    //     );
+    // }
+
+    // public function resendPA($code)
+    // {
+    //     try {
+    //         $mettingDocument = MettingDocument::where('code', $code)->first();
+    //         $this->mettingDocument = $mettingDocument;
+    //         $this->httpRequestPA();
+    //         return response()->json(['message' => 'Solicitud enviada correctamente', 'data' => $this->data], 200);
+    //     } catch (\Throwable $th) {
+    //         abort(403, 'Error al consultar la base de datos, intentelo de nuevo, error: ' . $th->getMessage());
+    //     }
+    // }
+
+    // public function httpRequestPA()
+    // {
+    //     $data = [
+    //         'id_db' => $this->mettingDocument->code,
+    //         'metting' => $this->mettingDocument->name,
+    //         'customer' => $this->mettingDocument->company->name,
+    //         'identificacion' => [
+    //             'date' => $this->mettingDocument->date,
+    //             'date_start' => $this->mettingDocument->date_start,
+    //             'date_end' => $this->mettingDocument->date_end,
+    //             'modality' => $this->mettingDocument->modality
+    //         ],
+    //         'attendance' => $this->mettingDocument->assistants->map(function ($assistant) {
+    //             return [
+    //                 'id' => $assistant->id,
+    //                 'fullname' => $assistant->fullname,
+    //                 'position' => $assistant->position,
+    //                 'email' => $assistant->email,
+    //                 'type' => $assistant->pivot->type,
+    //             ];
+    //         }),
+    //         'objective' => $this->mettingDocument->objective,
+    //         'work_schedule' => $this->mettingDocument->work_schedule,
+    //         'performed_activities' => $this->mettingDocument->performed_activities,
+    //         'conclusions_and_commitments' => $this->mettingDocument->conclusions_and_commitments,
+    //     ];
+    //     $this->data = $data;
+
+    //     // Solicitud http a Power Automate
+    //     $response = Http::post(
+    //         'https://defaulta705b4b9a7ce407a8a7e6458eb5dd4.16.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/1628b706559e452a9059d779eda47123/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=IXa8FaXosAUEMHRGiS3He_V5bermydwwUrylDUx5Dic',
+    //         $data
+    //     );
+    // }
 
     /**
      * Decodifica un string en base64, luego obtiene cada variable separada por el signo "&" y retorna un array con los datos.
      * @param string $dataBase64
      * @return array
+     *
+     * NOTA: Este método se mantiene activo para compatibilidad con el sistema antiguo de firmas (processSignature)
      */
     public function getParamsBase64($dataBase64)
     {
@@ -265,53 +320,6 @@ class MettingDocumentController extends Controller
         return $arrayData;
     }
 
-    public function resendPA($code)
-    {
-        try {
-            $mettingDocument = MettingDocument::where('code', $code)->first();
-            $this->mettingDocument = $mettingDocument;
-            $this->httpRequestPA();
-            return response()->json(['message' => 'Solicitud enviada correctamente', 'data' => $this->data], 200);
-        } catch (\Throwable $th) {
-            abort(403, 'Error al consultar la base de datos, intentelo de nuevo, error: ' . $th->getMessage());
-        }
-    }
-
-    public function httpRequestPA()
-    {
-        $data = [
-            'id_db' => $this->mettingDocument->code,
-            'metting' => $this->mettingDocument->name,
-            'customer' => $this->mettingDocument->company->name,
-            'identificacion' => [
-                'date' => $this->mettingDocument->date,
-                'date_start' => $this->mettingDocument->date_start,
-                'date_end' => $this->mettingDocument->date_end,
-                'modality' => $this->mettingDocument->modality
-            ],
-            'attendance' => $this->mettingDocument->assistants->map(function ($assistant) {
-                return [
-                    'id' => $assistant->id,
-                    'fullname' => $assistant->fullname,
-                    'position' => $assistant->position,
-                    'email' => $assistant->email,
-                    'type' => $assistant->pivot->type,
-                ];
-            }),
-            'objective' => $this->mettingDocument->objective,
-            'work_schedule' => $this->mettingDocument->work_schedule,
-            'performed_activities' => $this->mettingDocument->performed_activities,
-            'conclusions_and_commitments' => $this->mettingDocument->conclusions_and_commitments,
-        ];
-        $this->data = $data;
-
-        // Solicitud http a Power Automate
-        $response = Http::post(
-            'https://defaulta705b4b9a7ce407a8a7e6458eb5dd4.16.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/1628b706559e452a9059d779eda47123/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=IXa8FaXosAUEMHRGiS3He_V5bermydwwUrylDUx5Dic',
-            $data
-        );
-    }
-
     public function testfirmas($code)
     {
         // Verificar el estado del acta según las firmas
@@ -335,5 +343,216 @@ class MettingDocumentController extends Controller
 
         $mettingDocument->save();
         return redirect()->back()->with('success', 'Estado del acta actualizado correctamente.');
+    }
+
+    /**
+     * Enviar correos de firma a todos los asistentes de un acta
+     *
+     * @param  string $code
+     * @return \Illuminate\Http\Response
+     */
+    public function sendSignatureEmails($code)
+    {
+        try {
+            $mettingDocument = MettingDocument::where('code', $code)->first();
+
+            if (!$mettingDocument) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Acta de reunión no encontrada.'
+                ], 404);
+            }
+
+            // Obtener todos los asistentes
+            $assistants = $mettingDocument->assistants;
+
+            if ($assistants->isEmpty()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No hay asistentes registrados para este acta.'
+                ], 400);
+            }
+
+            $emailsSent = 0;
+
+            // Enviar correo a cada asistente
+            foreach ($assistants as $assistant) {
+                // Solo enviar si tiene email
+                if ($assistant->email) {
+                    SendMettingDocumentSignatureEmail::dispatch($mettingDocument, $assistant);
+                    $emailsSent++;
+                }
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => "Se han enviado {$emailsSent} correos de firma electrónica.",
+                'emails_sent' => $emailsSent,
+                'total_assistants' => $assistants->count()
+            ], 200);
+
+        } catch (\Throwable $th) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Error al enviar correos: ' . $th->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Reenviar correos de recordatorio SOLO a asistentes que NO han firmado
+     */
+    public function resendPendingSignatures($code)
+    {
+        try {
+            $mettingDocument = MettingDocument::where('code', $code)->first();
+
+            if (!$mettingDocument) {
+                return redirect()->back()->with('error', 'Acta de reunión no encontrada.');
+            }
+
+            // Filtrar solo asistentes que NO han firmado (approved is null o approved = 0)
+            $pendingAssistants = $mettingDocument->assistants->filter(function ($assistant) {
+                return is_null($assistant->pivot->approved) || $assistant->pivot->approved == 0;
+            });
+
+            if ($pendingAssistants->isEmpty()) {
+                return redirect()->back()->with('info', 'No hay asistentes pendientes de firma. Todos ya han firmado.');
+            }
+
+            $emailsSent = 0;
+
+            // Reenviar correo SOLO a asistentes pendientes
+            foreach ($pendingAssistants as $assistant) {
+                if ($assistant->email) {
+                    SendMettingDocumentSignatureEmail::dispatch($mettingDocument, $assistant);
+                    $emailsSent++;
+                }
+            }
+
+            return redirect()->back()->with('success', "Se han reenviado {$emailsSent} correos de recordatorio a los asistentes pendientes de firma.");
+
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('error', 'Error al reenviar correos: ' . $th->getMessage());
+        }
+    }
+
+    /**
+     * Procesar la firma desde el enlace del correo (nuevo sistema)
+     *
+     * @param  string $token
+     * @return \Illuminate\Http\Response
+     */
+    public function processSignatureFromEmail($token)
+    {
+        try {
+            // Decodificar el token
+            $decodedToken = base64_decode($token);
+            [$encryptedData, $action] = explode('|', $decodedToken);
+
+            // Desencriptar los datos
+            $data = decrypt($encryptedData);
+
+            // Validar que el token no sea muy antiguo (por ejemplo, 30 días)
+            $tokenAge = now()->timestamp - $data['timestamp'];
+            if ($tokenAge > (30 * 24 * 60 * 60)) { // 30 días
+                abort(403, 'Este enlace ha expirado. Por favor, solicite un nuevo correo de firma.');
+            }
+
+            // Obtener el acta y el asistente
+            $mettingDocument = MettingDocument::findOrFail($data['metting_document_id']);
+            $assistant = Assistant::findOrFail($data['assistant_id']);
+
+            // Detectar si el usuario es un bot
+            $userAgent = request()->header('User-Agent');
+            $dd = new DeviceDetector($userAgent);
+            $dd->parse();
+
+            if ($dd->isBot()) {
+                abort(403, 'Los bots están prohibidos en esta página!');
+            }
+
+            // Obtener información del navegador y dispositivo
+            $ipAddress = request()->ip();
+            $device = $dd->getDeviceName() ?? 'Unknown device';
+            $browser = $dd->getClient('name') ?? 'Unknown browser';
+            $approvalDate = now();
+
+            // Validar la acción
+            $approved = null;
+            $response = '';
+            $colorResponse = '';
+
+            if ($action === 'approve') {
+                $approved = 1;
+                $response = 'Acta de reunión aprobada';
+                $colorResponse = 'success';
+            } elseif ($action === 'reject') {
+                $approved = 0;
+                $response = 'Acta de reunión rechazada';
+                $colorResponse = 'danger';
+            } else {
+                abort(403, 'Acción no válida.');
+            }
+
+            // Actualizar la tabla pivot
+            $mettingDocument->assistants()->updateExistingPivot($assistant->id, [
+                'approved' => $approved,
+                'ip_address' => $ipAddress,
+                'browser' => $browser,
+                'device' => $device,
+                'approval_date' => $approvalDate
+            ]);
+
+            // Actualizar el estado del acta
+            $this->updateMettingDocumentStatus($mettingDocument);
+
+            // Enviar mensaje a la sesión
+            session()->flash('alert', 'Esta página hace uso de la información de su navegador para llevar a cabo la firma digital.');
+
+            // Renderizar la vista
+            return view('metting-document.signature')->with([
+                'response' => $response,
+                'colorResponse' => $colorResponse,
+                'mettingDocument' => $mettingDocument,
+                'assistantId' => $assistant->id,
+                'email' => $assistant->email,
+                'id_db' => $mettingDocument->code,
+                'approved' => $approved ? 'true' : 'false',
+                'ip_address' => $ipAddress,
+                'browser' => $browser,
+                'device' => $device
+            ]);
+
+        } catch (\Exception $e) {
+            abort(403, 'Token inválido o expirado: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Actualizar el estado del acta según las firmas
+     *
+     * @param  MettingDocument $mettingDocument
+     * @return void
+     */
+    private function updateMettingDocumentStatus(MettingDocument $mettingDocument)
+    {
+        $totalAssistants = $mettingDocument->assistants()->count();
+        $signedCount = $mettingDocument->assistants()
+            ->wherePivotNotNull('approved')
+            ->count();
+
+        if ($signedCount === 0) {
+            // Ningún asistente ha firmado
+            $mettingDocument->status_id = 1;
+        } elseif ($signedCount < $totalAssistants) {
+            // Faltan asistentes por firmar
+            $mettingDocument->status_id = 2;
+        } elseif ($signedCount === $totalAssistants) {
+            // Todos los asistentes han firmado
+            $mettingDocument->status_id = 3;
+        }
+
+        $mettingDocument->save();
     }
 }

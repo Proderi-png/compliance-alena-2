@@ -1,12 +1,36 @@
 <x-app-layout>
     <x-message-success class="mb-4" />
+    <x-message-error class="mb-4" />
 
     <x-content.section>
         {{-- Encabezado --}}
         <x-content.card-header :title="'Acta de reunión #' . $mettingDocument->id">
-            <x-button-href class="btn btn-primary btn-sm" :href="route('metting-documents.index')">
-                ← Volver al listado
-            </x-button-href>
+            <div class="flex gap-2">
+                {{-- Mostrar botones solo si NO está completada (status_id != 3) --}}
+                @if($mettingDocument->status_id != 3)
+                    {{-- Botón para reenviar SOLO a pendientes de firma --}}
+                    <form action="{{ route('metting-documents.resend-pending', $mettingDocument->code) }}" method="GET" class="inline">
+                        <button type="submit" class="btn btn-accent btn-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Recordar Pendientes
+                        </button>
+                    </form>
+                @else
+                    <div class="badge badge-success gap-4 p-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Acta Completada
+                    </div>
+                @endif
+                <x-button-href class="btn btn-primary btn-sm" :href="route('metting-documents.index')">
+                    ← Volver al listado
+                </x-button-href>
+            </div>
         </x-content.card-header>
 
         <x-content.card-body>
@@ -26,10 +50,12 @@
                                 {{ $mettingDocument->status->name ?? 'Sin estado' }}</p>
                         </div>
                         <div class="card-actions justify-end mt-4">
+                             @if($mettingDocument->status_id != 3)
                             <a href="{{ route('metting-documents.test', $mettingDocument->code) }}"
                                 class="btn btn-primary btn-sm">
                                 Actualizar Estado del Acta
                             </a>
+                                @endif
                         </div>
                     </div>
                 </div>
@@ -130,4 +156,56 @@
             </div>
         </x-content.card-body>
     </x-content.section>
+
+    @push('scripts')
+        <script>
+            async function sendSignatureEmails(event) {
+                // Prevenir comportamiento por defecto
+                event.preventDefault();
+
+                // Confirmación antes de enviar
+                const confirmed = confirm('¿Está seguro de que desea enviar los correos de firma a todos los asistentes?');
+
+                if (!confirmed) return;
+
+                // Mostrar loading
+                const button = event.target.closest('button');
+                const originalContent = button.innerHTML;
+                button.disabled = true;
+                button.innerHTML = '<span class="loading loading-spinner"></span> Enviando...';
+
+                try {
+                    const response = await fetch(
+                        '{{ route('metting-documents.send-emails', $mettingDocument->code) }}', {
+                            method: 'GET',
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-Requested-With': 'XMLHttpRequest'
+                            }
+                        });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        // Mostrar mensaje de éxito
+                        alert(`✓ ${data.message}\n\nCorreos enviados: ${data.emails_sent}\nTotal de asistentes: ${data.total_assistants}`);
+
+                        // Recargar la página para actualizar el estado
+                        setTimeout(() => {
+                            window.location.reload();
+                        }, 1000);
+                    } else {
+                        throw new Error(data.message || 'Error al enviar los correos');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('✗ Error al enviar los correos: ' + error.message);
+                } finally {
+                    // Restaurar botón
+                    button.disabled = false;
+                    button.innerHTML = originalContent;
+                }
+            }
+        </script>
+    @endpush
 </x-app-layout>
