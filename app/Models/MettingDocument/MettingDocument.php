@@ -21,6 +21,19 @@ class MettingDocument extends Model
     protected $guarded = [];
 
     /**
+     * Boot del modelo para eventos
+     */
+    protected static function boot()
+    {
+        parent::boot();
+
+        // Cuando se elimine un acta, eliminar las relaciones con asistentes
+        static::deleting(function ($mettingDocument) {
+            $mettingDocument->assistants()->detach();
+        });
+    }
+
+    /**
      * Obtener el cliente de una acta de reunion
      * Relacion uno a muchos (inversa)
      */

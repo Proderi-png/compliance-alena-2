@@ -30,6 +30,27 @@ class ListMettingDocuments extends Component implements HasTable, HasForms
     use InteractsWithTable;
     use InteractsWithForms;
 
+    /**
+     * Eliminar acta de reunión
+     */
+    public function deleteMettingDocument($code)
+    {
+        $mettingDocument = MettingDocument::where('code', $code)->first();
+        
+        if ($mettingDocument) {
+            $actaName = $mettingDocument->name;
+            
+            // El evento deleting() del modelo se encargará de eliminar las relaciones
+            $mettingDocument->delete();
+            
+            session()->flash('success', "Acta '{$actaName}' eliminada correctamente junto con todas sus relaciones.");
+        } else {
+            session()->flash('error', 'Acta de reunión no encontrada.');
+        }
+        
+        return redirect()->route('metting-documents.index');
+    }
+
     protected function getTableQuery(): Builder
     {
         return MettingDocument::query()->where('user_id', Auth::user()->id)->latest();
@@ -79,7 +100,7 @@ class ListMettingDocuments extends Component implements HasTable, HasForms
                 ->icon('heroicon-o-trash')
                 ->label('Borrar')
                 ->color('danger')
-                ->action(fn( MettingDocument $record) => $record->delete())
+                ->action(fn(MettingDocument $record) => $this->deleteMettingDocument($record->code))
             ])
             ->button()
             ->label('Acciones')
@@ -95,7 +116,13 @@ class ListMettingDocuments extends Component implements HasTable, HasForms
                 ->label('Borrar seleccionados')
                 ->color('danger')
                 ->action(function (Collection $records): void {
-                    $records->each->delete();
+                    $count = 0;
+                    foreach ($records as $record) {
+                        // El evento deleting() del modelo eliminará las relaciones
+                        $record->delete();
+                        $count++;
+                    }
+                    session()->flash('success', "{$count} actas eliminadas correctamente junto con sus relaciones.");
                 })
                 ->requiresConfirmation(),
         ];

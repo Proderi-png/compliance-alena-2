@@ -195,6 +195,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/metting-documents/{code}/resend-pending', [MettingDocumentController::class, 'resendPendingSignatures'])->name('metting-documents.resend-pending');
     // Enviar PDF del acta firmada a todos los participantes
     Route::get('/metting-documents/{code}/send-pdf', [MettingDocumentController::class, 'sendSignedActaPDF'])->name('metting-documents.send-pdf');
+    // Eliminar acta de reunión
+    Route::delete('/metting-documents/{code}', [MettingDocumentController::class, 'destroy'])->name('metting-documents.destroy');
 });
 // Procesar firma desde el enlace del correo (nuevo sistema sin Power Automate)
 Route::get('/metting-documents/signature/process/{token}', [MettingDocumentController::class, 'processSignatureFromEmail'])->name('metting-documents.signature.process');

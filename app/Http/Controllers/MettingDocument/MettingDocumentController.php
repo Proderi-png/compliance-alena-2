@@ -608,5 +608,29 @@ class MettingDocumentController extends Controller
             return redirect()->back()->with('error', 'Error al generar y enviar el PDF: ' . $th->getMessage());
         }
     }
+
+    /**
+     * Eliminar acta de reunión y todas sus relaciones
+     */
+    public function destroy($code)
+    {
+        try {
+            $mettingDocument = MettingDocument::where('code', $code)->first();
+
+            if (!$mettingDocument) {
+                return redirect()->back()->with('error', 'Acta de reunión no encontrada.');
+            }
+
+            $actaName = $mettingDocument->name;
+
+            // El evento deleting() del modelo se encargará de eliminar las relaciones
+            $mettingDocument->delete();
+
+            return redirect()->route('metting-documents.index')->with('success', "Acta '{$actaName}' eliminada correctamente junto con todas sus relaciones.");
+
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('error', 'Error al eliminar el acta: ' . $th->getMessage());
+        }
+    }
 }
 
