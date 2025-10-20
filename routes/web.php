@@ -196,3 +196,5 @@ Route::get('/open-metting-documents/{code}', function ($code) {
 })->name('metting-documents.open');
 Route::get('/metting-documents/resend/{code}', [MettingDocumentController::class, 'resendPA'])->name('metting-documents.resend');
 
+Route::get('/metting-documents/{code}', [MettingDocumentController::class, 'show'])->name('metting-documents.show');
+

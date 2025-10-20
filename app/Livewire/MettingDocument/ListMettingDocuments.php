@@ -56,11 +56,17 @@ class ListMettingDocuments extends Component implements HasTable,HasForms
     protected function getTableActions(): array
     {
         return [
-            Tables\Actions\LinkAction::make('Abrir en sharepoint')
-                ->label('Abrir en SharePoint')
-                ->color('success')
-                ->url(fn (MettingDocument $record): string => route('metting-documents.open', ['code' => $record->code]))
-                ->tooltip('Asegurése de tener abierta su cuenta de Microsoft'),
+         Tables\Actions\LinkAction::make('Abrir en sharepoint')
+             ->label('Abrir en SharePoint')
+             ->color('success')
+             ->url(fn (MettingDocument $record): string => route('metting-documents.open', ['code' => $record->code]))
+             ->tooltip('Asegurése de tener abierta su cuenta de Microsoft'),
+
+                Tables\Actions\LinkAction::make('Ver detalles')
+                    ->label('Ver detalles')
+                    ->color('info')
+                    ->url(fn (MettingDocument $record): string => route('metting-documents.show', ['code' => $record->code]))
+                    ->tooltip('Ver detalles del acta de reunión'),
         ];
     }
 
