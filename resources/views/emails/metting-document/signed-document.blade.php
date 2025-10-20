@@ -6,6 +6,11 @@
     <title>Acta de Reunión Firmada</title>
 </head>
 <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+    {{-- Logo Header --}}
+    <div style="text-align: center; padding: 20px 0; margin-bottom: 20px;">
+        <img src="{{ asset('img/Logo Alena - 1.svg') }}" alt="Logo Compliance Alena" style="max-width: 200px; height: auto;">
+    </div>
+
     <div style="background-color: #f8f9fa; border-radius: 10px; padding: 30px; margin-bottom: 20px;">
         <h1 style="color: #2563eb; margin-top: 0;">Acta de Reunión Completada</h1>
 

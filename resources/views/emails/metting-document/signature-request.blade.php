@@ -44,7 +44,7 @@
                                                         <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
                                                             <tr>
                                                                 <td align="center" style="padding:0;Margin:0;padding-bottom:20px;font-size:0px">
-                                                                    <img src="https://uhcowp.stripocdn.email/content/guids/CABINET_f031a9d7e8c4a20ffdb21bb051b4e742/images/microsoftteamsimage_2.png" alt="Logo PRODERI" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;font-size:12px" width="200" title="Logo PRODERI" height="75">
+                                                                    <img src="{{ asset('img/Logo Alena - 1.svg') }}" alt="Logo Compliance Alena" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;font-size:12px" width="200" title="Logo Compliance Alena">
                                                                 </td>
                                                             </tr>
                                                         </table>
