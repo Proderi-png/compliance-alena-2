@@ -54,9 +54,14 @@ class MettingDocumentController extends Controller
         return view('metting-document.show', compact('mettingDocument'));
     }
 
-    public function edit(MettingDocument $mettingDocument)
+    public function edit($code)
     {
-        // El nombre $mettingDocument es el mismo que espera la vista Livewire
+        $mettingDocument = MettingDocument::where('code', $code)->first();
+
+        if (!$mettingDocument) {
+            abort(404, 'Acta de reunión no encontrada.');
+        }
+
         return view('metting-document.edit', compact('mettingDocument'));
     }
     /**

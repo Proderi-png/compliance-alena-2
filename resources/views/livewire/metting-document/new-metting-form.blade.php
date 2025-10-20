@@ -4,7 +4,7 @@
     <x-content.section>
 
         {{-- Card header --}}
-        <x-content.card-header title="{{ __('Create metting document') }}" />
+        <x-content.card-header title="{{ __('Crear Nueva Acta de Reunion') }}" />
 
         <form method="POST" wire:submit.prevent="submit" class="space-y-6">
             @csrf
@@ -254,12 +254,12 @@
 
             <div class="flex flex-wrap gap-4 items-center justify-start">
                 <x-forms.button class="btn-primary" id="btn-create" wire:target="submit">
-                    <span wire:loading.remove wire:target="submit">{{ __('Create') }}</span>
+                    <span wire:loading.remove wire:target="submit">{{ __('Crear Nueva Acta') }}</span>
                     <span wire:loading wire:target="submit">Cargando</span>
                 </x-forms.button>
-                <x-button :href="route('metting-documents.index')">
+                 <a href="{{ route('metting-documents.index') }}" class="btn btn-info">
                     <span>{{ __('Cancelar') }}</span>
-                </x-button>
+                </a>
             </div>
         </form>
 

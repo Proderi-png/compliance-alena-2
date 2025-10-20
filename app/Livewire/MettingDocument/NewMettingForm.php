@@ -218,19 +218,12 @@ class NewMettingForm extends Component
         // dd('Llamado a la API en PowerAutomate exisotoso :)', $response);
         // response()->json($this->dataForRequest);
 
-        /**
-         * Con emit() llamamos o lanzamos un evento llamado alert
-         */
-        $this->dispatch('alert', [
-            'title' => 'Bien!',
-            'text' => 'Acta de entrega creada, en unos momentos se realizará el envio de correos a los participantes.',
-            'icon' => 'success'
-        ]);
-
         // Resetear propiedades
         $this->resetProperties();
 
-        redirect()->route('metting-documents.index');
+        // Redirigir al índice con mensaje de sesión
+        return redirect()->route('metting-documents.index')
+            ->with('success', 'Acta de entrega creada, en unos momentos se realizará el envío de correos a los participantes.');
     }
 
     public function mount()

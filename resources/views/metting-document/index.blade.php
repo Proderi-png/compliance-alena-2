@@ -4,7 +4,7 @@
     <x-content.section>
 
         {{-- Card header --}}
-        <x-content.card-header title="{{ __('Metting documents') }}">
+        <x-content.card-header title="{{ __('Actas de Reuniones') }}">
             <x-button-href class="btn btn-sm btn-primary" :href="route('metting-documents.create')">
                 Nueva acta de reunión
             </x-button-href>

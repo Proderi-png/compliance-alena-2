@@ -47,6 +47,9 @@
         @stack('modals')
         @stack('script')
 
+        <!-- Toast Notifications Component -->
+        <x-toast-notification />
+
         @filamentScripts
         @livewireScripts
 

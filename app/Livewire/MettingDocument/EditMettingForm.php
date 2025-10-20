@@ -1,0 +1,217 @@
+<?php
+
+namespace App\Livewire\MettingDocument;
+
+use App\Models\CompaniesModel;
+use App\Models\Company;
+use Livewire\Component;
+use Illuminate\Support\Str;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
+use App\Models\MettingDocument\Assistant;
+use App\Models\MettingDocument\MettingDocument;
+
+class EditMettingForm extends Component
+{
+    /**
+     * Propiedades
+     */
+    public $name = null, $customer = null, $date = null, $date_start = null, $date_end = null, $modality = "virtual", $objective = null;
+    public $work_schedule = null, $performed_activities = null, $conclusions_and_commitments = null;
+    public ?Collection $inputs;
+    public $dataForRequest = null;
+    public $uniqid = null;
+    public $customerName = null;
+    public $search = "";
+    public $openSearch = false;
+    public $searchAssistants = [];
+
+    // Registro a editar
+    public ?MettingDocument $record = null;
+
+    protected $rules = [
+        'name' => 'required',
+        'customer' => 'required',
+        'date' => 'required|before_or_equal:today',
+        'date_start' => "required",
+        'date_end' => 'required',
+        'modality' => 'required',
+        'inputs.*.fullname' => 'required|distinct',
+        'inputs.*.position' => 'required',
+        'inputs.*.email' => 'required|distinct',
+        'inputs.*.type' => 'required',
+        'objective' => 'required',
+        'work_schedule' => 'required',
+        'performed_activities' => 'required',
+        'conclusions_and_commitments' => 'required',
+    ];
+
+    /**
+     * Personalizar los mensajes de validación
+     */
+    protected $messages = [
+        'date.before_or_equal' => 'Debe ser una fecha anterior o igual a hoy.',
+        'inputs.*.fullname.distinct' => 'El campo nombre completo contiene un valor duplicado.',
+        'inputs.*.email.distinct' => 'El campo email contiene un valor duplicado.',
+        'inputs.*.fullname.required' => 'Este campo es requerido.',
+        'inputs.*.position.required' => 'Este campo es requerido.',
+        'inputs.*.email.required' => 'Este campo es requerido.',
+        'inputs.*.type.required' => 'Este campo es requerido.',
+    ];
+
+    /**
+     * Agregar un nuevo input a la coleccion de inputs
+     */
+    public function addInput($id = '', $fullname = '', $position = '', $email = '')
+    {
+        $this->inputs->push(['id' => $id, 'fullname' => $fullname, 'position' => $position, 'email' => $email, 'type' => 'Participante']);
+    }
+
+    public function addInputFromSearch($id = '', $fullname = '', $position = '', $email = '')
+    {
+        if (!$this->inputs->contains('email', $email)) {
+            $this->inputs->push(['id' => $id, 'fullname' => $fullname, 'position' => $position, 'email' => $email, 'type' => 'Participante']);
+            $this->dispatch('showMessage', [
+                'element' => 'assistant-message-added',
+                'msg' => 'Asistente añadido <i class="fa-solid fa-check"></i>'
+            ]);
+        } else {
+            $this->dispatch('showMessage', [
+                'element' => 'assistant-message-added',
+                'msg' => 'No se permiten asistentes duplicados <i class="fa-solid fa-xmark"></i>'
+            ]);
+        }
+    }
+
+    /**
+     * Remover un input de la coleccion de inputs
+     */
+    public function removeInput($key)
+    {
+        $this->inputs->pull($key);
+    }
+
+    public function submit()
+    {
+        // Validar las reglas
+        try {
+            $this->validate();
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            $countErrors = count($e->validator->failed());
+            $this->dispatch('toast', [
+                'title' => "Hay ($countErrors) errores en el acta.",
+                'icon' => 'error'
+            ]);
+            $this->validate();
+        }
+
+        // Actualizar registro en la base de datos
+        $this->record->update([
+            'name' => $this->name,
+            'date' => $this->date,
+            'date_start' => $this->date_start,
+            'date_end' => $this->date_end,
+            'modality' => $this->modality,
+            'objective' => $this->objective,
+            'work_schedule' => $this->work_schedule,
+            'performed_activities' => $this->performed_activities,
+            'conclusions_and_commitments' => $this->conclusions_and_commitments,
+            'company_id' => $this->customer,
+        ]);
+
+        /**
+         * Sincronizar asistentes
+         */
+        $assistantsIds = [];
+        foreach ($this->inputs as $assistant) {
+            // Verificar si el asistente ya existe
+            $existAssistant = Assistant::where('email', $assistant['email'])->first();
+
+            if ($existAssistant !== null) {
+                $assistantsIds[$existAssistant->id] = ['type' => $assistant['type']];
+            } else {
+                $createAssistant = Assistant::create([
+                    'fullname' => $assistant['fullname'],
+                    'position' => $assistant['position'],
+                    'email' => $assistant['email'],
+                ]);
+                $assistantsIds[$createAssistant->id] = ['type' => $assistant['type']];
+            }
+        }
+
+        // Sincronizar la relación (reemplaza los asistentes actuales)
+        $this->record->assistants()->sync($assistantsIds);
+
+        // Redirigir al índice con mensaje de sesión
+        return redirect()->route('metting-documents.index')
+            ->with('success', 'El acta ha sido actualizada correctamente.');
+    }
+
+    public function mount(MettingDocument $mettingDocument)
+    {
+        // Asignar el registro a editar
+        $this->record = $mettingDocument;
+
+        // Cargar datos del acta
+        $this->name = $mettingDocument->name;
+        $this->customer = $mettingDocument->company_id;
+        $this->date = $mettingDocument->date;
+        $this->date_start = $mettingDocument->date_start;
+        $this->date_end = $mettingDocument->date_end;
+        $this->modality = $mettingDocument->modality;
+        $this->objective = $mettingDocument->objective;
+        $this->work_schedule = $mettingDocument->work_schedule;
+        $this->performed_activities = $mettingDocument->performed_activities;
+        $this->conclusions_and_commitments = $mettingDocument->conclusions_and_commitments;
+
+        // Cargar asistentes
+        $this->inputs = collect();
+        if ($mettingDocument->assistants && $mettingDocument->assistants->count()) {
+            foreach ($mettingDocument->assistants as $assistant) {
+                $this->inputs->push([
+                    'id' => $assistant->id,
+                    'fullname' => $assistant->fullname,
+                    'position' => $assistant->position,
+                    'email' => $assistant->email,
+                    'type' => $assistant->pivot->type ?? 'Participante',
+                ]);
+            }
+        }
+    }
+
+    // Validar si el usuario autenticado existe en la tabla asistentes
+    private function getIdUserAuth()
+    {
+        $assistant = Assistant::where('email', Auth::user()->email)->first();
+
+        // Si el asistente ya existe
+        if ($assistant !== null) {
+            return $assistant->id;
+        }
+        // Si no retorna vacio
+        return '';
+    }
+
+    function updatedSearch($value, $key)
+    {
+        if ($this->search !== '') {
+            $assistants = Assistant::where('fullname', 'LIKE', '%' . $value . '%')
+                ->orWhere('email', 'LIKE', '%' . $value . '%')
+                ->take(10)
+                ->get();
+            $this->searchAssistants = $assistants;
+            $this->openSearch = true;
+        } else {
+            $this->openSearch = false;
+            $this->searchAssistants = [];
+        }
+    }
+
+    public function render()
+    {
+        // Obtener la coleccion de customers
+        $customers = companiesmodel::all(['id', 'name']);
+        return view('livewire.metting-document.edit-metting-form', compact('customers'));
+    }
+}

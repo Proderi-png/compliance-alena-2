@@ -1,38 +1,38 @@
 import Swal from "sweetalert2";
 // import ApexCharts from "apexcharts";
 
+// Mantener SweetAlert2 solo para modales de confirmación grandes
 const Toast = Swal.mixin({
     toast: true,
     position: "top-end",
     showConfirmButton: false,
-    timer: 3000,
+    timer: 5000,
     timerProgressBar: true,
     didOpen: (toast) => {
         toast.addEventListener("mouseenter", Swal.stopTimer);
         toast.addEventListener("mouseleave", Swal.resumeTimer);
     },
 });
+
 document.addEventListener('livewire:init', () => {
     // Declarar evento alert para ser lanzado desde livewire
+    // Usando sistema nativo (dispara evento window)
     Livewire.on("alert", function (data) {
-        Swal.fire({
-            title: data[0].title,
-            text: data[0].text,
-            icon: data[0].icon,
-            confirmButtonText: "Okey",
-            customClass: {
-                confirmButton: "btn btn btn-primary",
-                cancelButton: "btn btn-neutral",
-            },
-            buttonsStyling: false,
-        });
+        window.dispatchEvent(new CustomEvent('notify', {
+            detail: {
+                message: data[0].text || data[0].title,
+                type: data[0].icon
+            }
+        }));
     });
 
     Livewire.on("toast", function (data) {
-        Toast.fire({
-            title: data[0].title,
-            icon: data[0].icon,
-        });
+        window.dispatchEvent(new CustomEvent('notify', {
+            detail: {
+                message: data[0].title,
+                type: data[0].icon
+            }
+        }));
     });
 
     Livewire.on("showMessage", function (data) {
@@ -41,7 +41,7 @@ document.addEventListener('livewire:init', () => {
         element.classList.remove("hidden");
         setTimeout(() => {
             element.classList.add("hidden");
-        }, 2000);
+        }, 4000);
     });
 
     Livewire.hook("component.initialized", () => {
