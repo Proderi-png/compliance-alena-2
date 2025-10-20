@@ -62,8 +62,8 @@ class ListMettingDocuments extends Component implements HasTable,HasForms
         //      ->url(fn (MettingDocument $record): string => route('metting-documents.open', ['code' => $record->code]))
         //      ->tooltip('Asegurése de tener abierta su cuenta de Microsoft'),
 
-                Tables\Actions\LinkAction::make('Ver detalles')
-                    ->label('Ver detalles')
+                Tables\Actions\LinkAction::make('Ver Estado de firmas')
+                    ->label('Ver Estado de firmas')
                     ->color('info')
                     ->url(fn (MettingDocument $record): string => route('metting-documents.show', ['code' => $record->code]))
                     ->tooltip('Ver detalles del acta de reunión'),
