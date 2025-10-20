@@ -36,7 +36,7 @@ class MettingDocument extends Model
      */
     public function assistants()
     {
-        return $this->belongsToMany(Assistant::class)->withPivot('approved', 'ip_address', 'browser', 'device', 'comment', 'created_at', 'updated_at')->withTimestamps();
+        return $this->belongsToMany(Assistant::class)->withPivot('type','approved', 'ip_address', 'browser', 'device', 'comment', 'created_at', 'updated_at')->withTimestamps();
     }
 
     /**

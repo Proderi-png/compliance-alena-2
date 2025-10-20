@@ -194,4 +194,5 @@ Route::get('/metting-documents/signature/{dataBase64}', [MettingDocumentControll
 Route::get('/open-metting-documents/{code}', function ($code) {
     return redirect()->away("https://teslaconsultingg.sharepoint.com/sites/consultores1/Lists/Actas_De_Reuniones/AllItems.aspx?FilterField1=IDDB&FilterValue1=$code&FilterType1=Text&viewid=942b1988%2D1a44%2D4aa9%2D8374%2D354225ad9ede");
 })->name('metting-documents.open');
+Route::get('/metting-documents/resend/{code}', [MettingDocumentController::class, 'resendPA'])->name('metting-documents.resend');
 
