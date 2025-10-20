@@ -6,9 +6,12 @@ use App\Models\MettingDocument\Assistant;
 use App\Models\MettingDocument\MettingDocument;
 use App\Http\Controllers\Controller;
 use App\Jobs\SendMettingDocumentSignatureEmail;
+use App\Jobs\SendSignedMettingDocumentPDF;
+use Barryvdh\DomPDF\Facade\Pdf;
 use DeviceDetector\DeviceDetector;
 use DeviceDetector\Parser\Client\Browser;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 
 
@@ -555,4 +558,55 @@ class MettingDocumentController extends Controller
 
         $mettingDocument->save();
     }
+
+    /**
+     * Generar PDF del acta firmada y enviar a todos los participantes
+     */
+    public function sendSignedActaPDF($code)
+    {
+        try {
+            $mettingDocument = MettingDocument::with(['assistants', 'company', 'status'])->where('code', $code)->first();
+
+            if (!$mettingDocument) {
+                return redirect()->back()->with('error', 'Acta de reunión no encontrada.');
+            }
+
+            // Verificar que el acta esté completada
+            if ($mettingDocument->status_id != 3) {
+                return redirect()->back()->with('error', 'El acta debe estar completada (con todas las firmas) para poder enviar el PDF.');
+            }
+
+            // Generar el PDF
+            $pdf = Pdf::loadView('pdf.metting-document-signed', ['mettingDocument' => $mettingDocument]);
+            $pdf->setPaper('a4', 'portrait');
+
+            // Guardar el PDF en storage/app/pdfs
+            $pdfFileName = 'acta_' . $mettingDocument->code . '_' . time() . '.pdf';
+            $pdfPath = storage_path('app/pdfs/' . $pdfFileName);
+
+            // Crear directorio si no existe
+            if (!file_exists(storage_path('app/pdfs'))) {
+                mkdir(storage_path('app/pdfs'), 0755, true);
+            }
+
+            // Guardar el PDF
+            $pdf->save($pdfPath);
+
+            $emailsSent = 0;
+
+            // Enviar correo con PDF a cada asistente
+            foreach ($mettingDocument->assistants as $assistant) {
+                if ($assistant->email) {
+                    SendSignedMettingDocumentPDF::dispatch($mettingDocument, $assistant, $pdfPath);
+                    $emailsSent++;
+                }
+            }
+
+            return redirect()->back()->with('success', "Se han enviado {$emailsSent} correos con el acta firmada en PDF a todos los participantes.");
+
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('error', 'Error al generar y enviar el PDF: ' . $th->getMessage());
+        }
+    }
 }
+

@@ -7,9 +7,10 @@
         <x-content.card-header :title="'Acta de reunión #' . $mettingDocument->id">
             <div class="flex gap-2">
                 {{-- Mostrar botones solo si NO está completada (status_id != 3) --}}
-                @if($mettingDocument->status_id != 3)
+                @if ($mettingDocument->status_id != 3)
                     {{-- Botón para reenviar SOLO a pendientes de firma --}}
-                    <form action="{{ route('metting-documents.resend-pending', $mettingDocument->code) }}" method="GET" class="inline">
+                    <form action="{{ route('metting-documents.resend-pending', $mettingDocument->code) }}" method="GET"
+                        class="inline">
                         <button type="submit" class="btn btn-accent btn-sm">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                                 stroke="currentColor">
@@ -21,8 +22,10 @@
                     </form>
                 @else
                     <div class="badge badge-success gap-4 p-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-8" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                         Acta Completada
                     </div>
@@ -50,12 +53,25 @@
                                 {{ $mettingDocument->status->name ?? 'Sin estado' }}</p>
                         </div>
                         <div class="card-actions justify-end mt-4">
-                             @if($mettingDocument->status_id != 3)
-                            <a href="{{ route('metting-documents.test', $mettingDocument->code) }}"
-                                class="btn btn-primary btn-sm">
-                                Actualizar Estado del Acta
-                            </a>
-                                @endif
+                            @if ($mettingDocument->status_id == 3)
+                                {{-- Botón para enviar PDF cuando está completada --}}
+                                <form action="{{ route('metting-documents.send-pdf', $mettingDocument->code) }}" method="GET" class="inline">
+                                    <button type="submit" class="btn btn-success btn-sm">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                        </svg>
+                                        Enviar Acta Firmada (PDF)
+                                    </button>
+                                </form>
+                            @else
+                                {{-- Botón para actualizar estado cuando NO está completada --}}
+                                <a href="{{ route('metting-documents.test', $mettingDocument->code) }}"
+                                    class="btn btn-primary btn-sm">
+                                    Actualizar Estado del Acta
+                                </a>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -188,7 +204,8 @@
 
                     if (data.success) {
                         // Mostrar mensaje de éxito
-                        alert(`✓ ${data.message}\n\nCorreos enviados: ${data.emails_sent}\nTotal de asistentes: ${data.total_assistants}`);
+                        alert(
+                            `✓ ${data.message}\n\nCorreos enviados: ${data.emails_sent}\nTotal de asistentes: ${data.total_assistants}`);
 
                         // Recargar la página para actualizar el estado
                         setTimeout(() => {
