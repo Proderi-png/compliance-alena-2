@@ -25,6 +25,7 @@ class MettingDocumentController extends Controller
 
     private $response = null;
     private $colorResponse = null;
+    private $data = [];
 
     private MettingDocument $mettingDocument;
 
@@ -232,5 +233,52 @@ class MettingDocumentController extends Controller
         }
 
         return $arrayData;
+    }
+
+    public function resendPA($code)
+    {
+        try {
+            $mettingDocument = MettingDocument::where('code', $code)->first();
+            $this->mettingDocument = $mettingDocument;
+            $this->httpRequestPA();
+            return response()->json(['message' => 'Solicitud enviada correctamente', 'data' => $this->data], 200);
+        } catch (\Throwable $th) {
+             abort(403, 'Error al consultar la base de datos, intentelo de nuevo, error: ' . $th->getMessage());
+        }
+    }
+
+    public function httpRequestPA()
+    {
+        $data = [
+            'id_db' => $this->mettingDocument->code,
+            'metting' => $this->mettingDocument->name,
+            'customer' => $this->mettingDocument->company->name,
+            'identificacion' => [
+                'date' => $this->mettingDocument->date,
+                'date_start' => $this->mettingDocument->date_start,
+                'date_end' => $this->mettingDocument->date_end,
+                'modality' => $this->mettingDocument->modality
+            ],
+            'attendance' => $this->mettingDocument->assistants->map(function ($assistant) {
+                return [
+                    'id' => $assistant->id,
+                    'fullname' => $assistant->fullname,
+                    'position' => $assistant->position,
+                    'email' => $assistant->email,
+                    'type' => $assistant->pivot->type,
+                ];
+            }),
+            'objective' => $this->mettingDocument->objective,
+            'work_schedule' => $this->mettingDocument->work_schedule,
+            'performed_activities' => $this->mettingDocument->performed_activities,
+            'conclusions_and_commitments' => $this->mettingDocument->conclusions_and_commitments,
+        ];
+        $this->data = $data;
+
+        // Solicitud http a Power Automate
+        $response = Http::post(
+            'https://defaulta705b4b9a7ce407a8a7e6458eb5dd4.16.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/1628b706559e452a9059d779eda47123/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=IXa8FaXosAUEMHRGiS3He_V5bermydwwUrylDUx5Dic',
+            $data
+        );
     }
 }
