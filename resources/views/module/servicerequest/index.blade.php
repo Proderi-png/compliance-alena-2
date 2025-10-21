@@ -4,26 +4,37 @@
 
     <x-content.section class="space-y-6">
 
-        {{-- Card header --}}
-        <x-content.card-header title="{{ __('') }}" class="justify-start">
-            <div class="rounded-box relative overflow-x-auto">
-                <div class="stats shadow">
-                    <div class="stat">
-                        <div class="stat-figure text-secondary">
-                            <x-heroicon-o-information-circle class="h-8 w-8" />
+        {{-- Card header con gradiente --}}
+        <div class="card bg-gradient-to-r from-primary to-secondary text-primary-content shadow-xl">
+            <div class="card-body">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                    {{-- Título y estadística destacada --}}
+                    <div class="flex items-center gap-6">
+                        <div class="bg-base-100/20 backdrop-blur-sm rounded-2xl p-4">
+                            <x-heroicon-o-document-text class="h-12 w-12" />
                         </div>
-                        <div class="stat-title">Total solicitudes</div>
-                        <div class="stat-value text-3xl">{{ $totalRequests }}</div>
+                        <div>
+                            <h2 class="text-3xl font-bold mb-2">Solicitudes de Servicio</h2>
+                            <p class="opacity-80 text-sm">Crea, gestiona y da seguimiento a tus solicitudes de Debida Diligencia para verificación de candidatos</p>
+                            <div class="flex items-center gap-3 mt-3">
+                                <div class="badge badge-lg bg-base-100/30 backdrop-blur-sm border-base-100/50 font-semibold p-4">
+                                    <x-heroicon-o-information-circle class="h-4 w-4 mr-1" />
+                                    Total: {{ $totalRequests }}
+                                </div>
+                            </div>
+                        </div>
                     </div>
+
+                    {{-- Botón de acción --}}
+                    <x-button-href
+                        class="btn btn-lg btn-accent shadow-lg hover:shadow-xl transition-all duration-300 gap-2 font-bold"
+                        :href="route('ope.service-request.create')">
+                        <x-heroicon-o-plus-circle class="h-6 w-6" />
+                        Nueva Solicitud
+                    </x-button-href>
                 </div>
             </div>
-            <x-button-href
-                class="btn bg-green-500 hover:bg-green-700 focus:bg-green-700 active:bg-green-900 text-white font-bold gap-2"
-                :href="route('ope.service-request.create')">
-                <x-heroicon-o-plus-circle class="h-6 w-6 text-white" />
-                Nueva solicitud de servicio
-            </x-button-href>
-        </x-content.card-header>
+        </div>
 
 
         <div class="rounded-box relative overflow-x-auto">
