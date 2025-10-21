@@ -50,14 +50,14 @@ class UsersLivewire extends Component implements HasForms, HasTable
                     TextColumn::make('status')
                         ->formatStateUsing(fn (string $state): string => match ($state) {
                             '1' => 'Activo',
-                            '2' => 'Inactivo',
+                            '0' => 'Inactivo',
                             default => 'Inactivo',
                         })
                         ->badge()
                         ->label('Estado')->badge()->sortable()->searchable()->toggleable()
                         ->color(fn (string $state): string => match ($state) {
                             '1'                         => 'success',
-                            '2'                        => 'warning',
+                            '0'                        => 'warning',
                         }),
                     TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de creación')
                 ])
