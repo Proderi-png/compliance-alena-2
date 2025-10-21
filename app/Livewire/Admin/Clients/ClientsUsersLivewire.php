@@ -90,19 +90,6 @@ class ClientsUsersLivewire extends Component implements HasForms, HasTable
             ]);
     }
 
-
-    /**
-     * Define las opciones de la barra de búsqueda.
-     *
-     * @return array
-     */
-    protected $queryString = [
-        'tableFilters',
-        'tableSortColumn' => ['default' => 'created_at'],
-        'tableSortDirection' => ['default' => 'desc'],
-        'tableSearchQuery' => ['except' => ''],
-    ];
-
     /**
      * Indica si la tabla es buscable.
      *

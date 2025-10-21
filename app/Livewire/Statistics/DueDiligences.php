@@ -72,136 +72,145 @@ class DueDiligences extends Component
 
 
     public function render()
-{
-    // Obtener solo los registros del servicio "DueDiligences"
-    $DueDiligences = ServiceRequestModel::when($this->estado ?? null, function ($query) {
-        $query->where('status', $this->estado);
-    })
-    ->when($this->Concepto ?? null, function ($query) {
-        $query->where('result', $this->Concepto);
-    })
-    ->when($this->desde ?? null, function ($query) {
-        $query->whereDate('created_at', '>=', $this->desde);
-    })
-    ->when($this->hasta ?? null, function ($query) {
-        $query->whereDate('created_at', '<=', $this->hasta);
-    })
-    ->when(Auth::user()->hasRole('Admin'), function ($query) {
-        $usersInCompany = User::whereHas('company', function ($q) {
-            $q->where('companies.id', Auth::user()->company_id);
-        })->pluck('id');
-        $query->whereIn('user_id', $usersInCompany);
-    })
-    ->when(Auth::user()->hasRole('Standard'), function ($query) {
-        $query->where('user_id', Auth::id());
-    })
-    ->when(Auth::user()->hasRole('Oficial de Cumplimiento'), function ($query) {
-        // Obtener IDs de clientes asignados al Oficial de Cumplimiento
-        $assignedCompanyIds = Auth::user()->companies->pluck('id');
+    {
+        // Obtener solo los registros del servicio "DueDiligences"
+        $DueDiligences = ServiceRequestModel::when($this->estado ?? null, function ($query) {
+            $query->where('status', $this->estado);
+        })
+            ->when($this->Concepto ?? null, function ($query) {
+                $query->where('result', $this->Concepto);
+            })
+            ->when($this->desde ?? null, function ($query) {
+                $query->whereDate('created_at', '>=', $this->desde);
+            })
+            ->when($this->hasta ?? null, function ($query) {
+                $query->whereDate('created_at', '<=', $this->hasta);
+            })
+            ->when(Auth::user()->hasRole('Admin'), function ($query) {
+                $usersInCompany = User::whereHas('company', function ($q) {
+                    $q->where('companies.id', Auth::user()->company_id);
+                })->pluck('id');
+                $query->whereIn('user_id', $usersInCompany);
+            })
+            ->when(Auth::user()->hasRole('Standard'), function ($query) {
+                $query->where('user_id', Auth::id());
+            })
+            ->when(Auth::user()->hasRole('Oficial de Cumplimiento'), function ($query) {
+                // Obtener IDs de clientes asignados al Oficial de Cumplimiento
+                $assignedCompanyIds = Auth::user()->companies->pluck('id');
 
-        // Filtrar por usuarios que pertenecen a esas compañías
-        $usersInAssignedCompanies = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
-        $query->whereIn('user_id', $usersInAssignedCompanies);
-    })
-    ->where('type_service', 'Debida Diligencia')
-    ->get();
+                // Filtrar por usuarios que pertenecen a esas compañías
+                $usersInAssignedCompanies = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
+                $query->whereIn('user_id', $usersInAssignedCompanies);
+            })
+            ->where('type_service', 'Debida Diligencia')
+            ->get();
 
-    // Agrupar los registros de Vetting por año y Mes
-    $Mes = $DueDiligences->groupBy(function($item) {
-        return $item->created_at->format('Y-M');
-    });
+        // Agrupar los registros de Vetting por año y Mes
+        $Mes = $DueDiligences->groupBy(function ($item) {
+            return $item->created_at->format('Y-M');
+        });
 
-    // Agrupar los registros de Vetting por Mes y Dia
-    $Grouped = $DueDiligences->groupBy(function($item) {
-        return $item->created_at->format('M-d');
-    });
+        // Agrupar los registros de Vetting por Mes y Dia
+        $Grouped = $DueDiligences->groupBy(function ($item) {
+            return $item->created_at->format('M-d');
+        });
 
-    // Agrupar los registros de Vetting por Concepto
-    $Concept = $DueDiligences->groupBy(function($item) {
-        return $item->result;
-    });
+        // Agrupar los registros de Vetting por Concepto
+        $Concept = $DueDiligences->groupBy(function ($item) {
+            return $item->result;
+        });
 
-    // Agrupar los registros de Vetting por Cliente
-    $Cliente = $DueDiligences->groupBy(function($item) {
-        return $item->user->company->name;
-    });
+        // Agrupar los registros de Vetting por Cliente
+        $Cliente = $DueDiligences->groupBy(function ($item) {
+            return $item->user->company->name;
+        });
 
-    // Agrupar los registros de Vetting por Estado
-    $Status = $DueDiligences->groupBy(function($item) {
-        return $item->status;
-    });
+        // Agrupar los registros de Vetting por Estado
+        $Status = $DueDiligences->groupBy(function ($item) {
+            return $item->status;
+        });
 
-    // Generar gráfico 1
-    $columnChartModel = $Mes->reduce(function ($columnChartModel, $data, $date) {
-        $value = $data->count(); // Contar la cantidad de vettings en esa fecha
+        // Generar gráfico 1
+        $columnChartModel = $Mes->reduce(
+            function ($columnChartModel, $data, $date) {
+                $value = $data->count(); // Contar la cantidad de vettings en esa fecha
 
-        return $columnChartModel->addColumn($date, $value, '#f6ad55'); // Agregar la fecha y cantidad al gráfico
-    }, LivewireCharts::columnChartModel()
-        ->setTitle('Cantidad de Debidas Diligencias por Mes')
-        ->setAnimated($this->firstRun)
-        ->setLegendVisibility(false)
-        ->setDataLabelsEnabled($this->showDataLabels)
-    );
+                return $columnChartModel->addColumn($date, $value, '#f6ad55'); // Agregar la fecha y cantidad al gráfico
+            },
+            LivewireCharts::columnChartModel()
+                ->setTitle('Cantidad de Debidas Diligencias por Mes')
+                ->setAnimated($this->firstRun)
+                ->setLegendVisibility(false)
+                ->setDataLabelsEnabled($this->showDataLabels)
+        );
 
-      // Generar gráfico 2
-    $lineChartModel = $Grouped->reduce(function ($lineChartModel, $data, $date) {
-        $value = $data->count(); // Contar la cantidad de vettings en esa fecha
+        // Generar gráfico 2
+        $lineChartModel = $Grouped->reduce(
+            function ($lineChartModel, $data, $date) {
+                $value = $data->count(); // Contar la cantidad de vettings en esa fecha
 
-        return $lineChartModel->addPoint($date, $value); // Agregar la fecha y cantidad al gráfico
-    }, LivewireCharts::lineChartModel()
-        ->setTitle('Cantidad de Debidas Diligencias por Día')
-        ->setAnimated($this->firstRun)
-        ->setLegendVisibility(false)
-        ->setDataLabelsEnabled($this->showDataLabels)
-        ->setColors(['#fc8181']) // Color de la línea
-    );
+                return $lineChartModel->addPoint($date, $value); // Agregar la fecha y cantidad al gráfico
+            },
+            LivewireCharts::lineChartModel()
+                ->setTitle('Cantidad de Debidas Diligencias por Día')
+                ->setAnimated($this->firstRun)
+                ->setLegendVisibility(false)
+                ->setDataLabelsEnabled($this->showDataLabels)
+                ->setColors(['#fc8181']) // Color de la línea
+        );
         // Generar gráfico 3
-    $pieChartModel = $Concept->reduce(function ($pieChartModel, $data, $date) {
-        $value = $data->count(); // Contar la cantidad de vettings
+        $pieChartModel = $Concept->reduce(
+            function ($pieChartModel, $data, $date) {
+                $value = $data->count(); // Contar la cantidad de vettings
 
-        return $pieChartModel->addSlice($date, $value,'#fc8181'); // Agregar la fecha y cantidad al gráfico como una porción
-    }, LivewireCharts::pieChartModel()
-        ->setTitle('Numero de Debidas Diligencias segun Concepto')
-        ->setAnimated($this->firstRun)
-        ->setLegendVisibility(true)
-        ->setDataLabelsEnabled($this->showDataLabels)
-        ->setColors(['#fc8181', '#ffed4a', '#6b7280']) // Colores de las porciones
-    );
+                return $pieChartModel->addSlice($date, $value, '#fc8181'); // Agregar la fecha y cantidad al gráfico como una porción
+            },
+            LivewireCharts::pieChartModel()
+                ->setTitle('Numero de Debidas Diligencias segun Concepto')
+                ->setAnimated($this->firstRun)
+                ->setLegendVisibility(true)
+                ->setDataLabelsEnabled($this->showDataLabels)
+                ->setColors(['#fc8181', '#ffed4a', '#6b7280']) // Colores de las porciones
+        );
 
-    // Generar gráfico 4
-    $columnChartModel2 = $Cliente->reduce(function ($columnChartModel2, $data, $date) {
-        $value = $data->count(); // Contar la cantidad de vettings en esa fecha
+        // Generar gráfico 4
+        $columnChartModel2 = $Cliente->reduce(
+            function ($columnChartModel2, $data, $date) {
+                $value = $data->count(); // Contar la cantidad de vettings en esa fecha
 
-        return $columnChartModel2->addColumn($date, $value, '#f6ad55'); // Agregar la fecha y cantidad al gráfico
-    }, LivewireCharts::columnChartModel()
-        ->setTitle('Cantidad de Debidas Diligencias por Cliente')
-        ->setAnimated($this->firstRun)
-        ->setLegendVisibility(false)
-        ->setDataLabelsEnabled($this->showDataLabels)
-    );
+                return $columnChartModel2->addColumn($date, $value, '#f6ad55'); // Agregar la fecha y cantidad al gráfico
+            },
+            LivewireCharts::columnChartModel()
+                ->setTitle('Cantidad de Debidas Diligencias por Cliente')
+                ->setAnimated($this->firstRun)
+                ->setLegendVisibility(false)
+                ->setDataLabelsEnabled($this->showDataLabels)
+        );
 
-     // Generar gráfico 5
-     $columnChartModel3 = $Status->reduce(function ($columnChartModel3, $data, $date) {
-        $value = $data->count(); // Contar la cantidad de vettings en esa fecha
+        // Generar gráfico 5
+        $columnChartModel3 = $Status->reduce(
+            function ($columnChartModel3, $data, $date) {
+                $value = $data->count(); // Contar la cantidad de vettings en esa fecha
 
-        return $columnChartModel3->addColumn($date, $value, '#fc8181'); // Agregar la fecha y cantidad al gráfico
-    }, LivewireCharts::columnChartModel()
-        ->setTitle('Cantidad de Debidas Diligencias por Estado')
-        ->setAnimated($this->firstRun)
-        ->setLegendVisibility(false)
-        ->setDataLabelsEnabled($this->showDataLabels)
-    );
+                return $columnChartModel3->addColumn($date, $value, '#fc8181'); // Agregar la fecha y cantidad al gráfico
+            },
+            LivewireCharts::columnChartModel()
+                ->setTitle('Cantidad de Debidas Diligencias por Estado')
+                ->setAnimated($this->firstRun)
+                ->setLegendVisibility(false)
+                ->setDataLabelsEnabled($this->showDataLabels)
+        );
 
 
-    $this->firstRun = false;
+        $this->firstRun = false;
 
-    return view('livewire.statistics.duediligences-statistics')->with([
-        'columnChartModel' => $columnChartModel,
-        'columnChartModel2' => $columnChartModel2,
-        'columnChartModel3' => $columnChartModel3,
-        'lineChartModel' => $lineChartModel,
-        'pieChartModel' =>$pieChartModel,
-    ]);
-}
-
+        return view('livewire.statistics.duediligences-statistics')->with([
+            'columnChartModel' => $columnChartModel,
+            'columnChartModel2' => $columnChartModel2,
+            'columnChartModel3' => $columnChartModel3,
+            'lineChartModel' => $lineChartModel,
+            'pieChartModel' => $pieChartModel,
+        ]);
+    }
 }
