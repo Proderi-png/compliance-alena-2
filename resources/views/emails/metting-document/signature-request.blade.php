@@ -226,40 +226,26 @@
                                         </td>
                                     </tr>
 
-                                    {{-- Document Name --}}
+                                    {{-- Attached Document Notice --}}
                                     <tr>
-                                        <td class="esdev-adapt-off" align="left" style="Margin:0;padding-bottom:5px;padding-top:10px;padding-left:20px;padding-right:20px">
-                                            <table cellpadding="0" cellspacing="0" class="esdev-mso-table" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;width:560px">
+                                        <td align="left" style="padding:20px;Margin:0;background-color:#e1f5fe;border-radius:8px">
+                                            <table cellpadding="0" cellspacing="0" width="100%" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
                                                 <tr>
-                                                    <td class="esdev-mso-td" valign="top" style="padding:0;Margin:0">
-                                                        <table cellpadding="0" cellspacing="0" class="es-left" align="left" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:left">
+                                                    <td align="center" valign="top" style="padding:0;Margin:0;width:520px">
+                                                        <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
                                                             <tr>
-                                                                <td align="left" style="padding:0;Margin:0;width:49px">
-                                                                    <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
-                                                                        <tr>
-                                                                            <td align="center" class="es-m-txt-c" style="padding:0;Margin:0;font-size:0px">
-                                                                                <img src="https://uhcowp.stripocdn.email/content/guids/CABINET_3d0df4c18b0cea2cd3d10f772261e0b3/images/54131617959756485.png" alt style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" width="25" height="25">
-                                                                            </td>
-                                                                        </tr>
-                                                                    </table>
+                                                                <td align="center" style="padding:0;Margin:0;padding-bottom:10px;font-size:0px">
+                                                                    <img src="https://uhcowp.stripocdn.email/content/guids/CABINET_3d0df4c18b0cea2cd3d10f772261e0b3/images/96681618385447305.png" alt style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" width="40" height="40">
                                                                 </td>
                                                             </tr>
-                                                        </table>
-                                                    </td>
-                                                    <td style="padding:0;Margin:0;width:10px"></td>
-                                                    <td class="esdev-mso-td" valign="top" style="padding:0;Margin:0">
-                                                        <table cellpadding="0" cellspacing="0" class="es-right" align="right" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:right">
                                                             <tr>
-                                                                <td align="left" style="padding:0;Margin:0;width:501px">
-                                                                    <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
-                                                                        <tr>
-                                                                            <td align="left" class="es-m-txt-l" style="padding:0;Margin:0;padding-bottom:5px">
-                                                                                <h3 style="Margin:0;line-height:24px;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:20px;font-style:normal;font-weight:bold;color:#333333">
-                                                                                    Documento: <em>{{ $mettingDocument->code }}-{{ $mettingDocument->name }}.pdf</em>
-                                                                                </h3>
-                                                                            </td>
-                                                                        </tr>
-                                                                    </table>
+                                                                <td align="center" style="padding:0;Margin:0">
+                                                                    <p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:23px;color:#01579b;font-size:15px;font-weight:bold">
+                                                                        📎 El documento de vista previa del acta está adjunto en este correo
+                                                                    </p>
+                                                                    <p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:21px;color:#0277bd;font-size:14px;padding-top:8px">
+                                                                        Revise el contenido antes de aprobar o rechazar
+                                                                    </p>
                                                                 </td>
                                                             </tr>
                                                         </table>
