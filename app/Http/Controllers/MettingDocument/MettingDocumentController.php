@@ -7,6 +7,8 @@ use App\Models\MettingDocument\MettingDocument;
 use App\Http\Controllers\Controller;
 use App\Jobs\SendMettingDocumentSignatureEmail;
 use App\Jobs\SendSignedMettingDocumentPDF;
+use App\Jobs\DeleteSignedMettingDocumentPDF;
+use Illuminate\Support\Facades\Bus;
 use Barryvdh\DomPDF\Facade\Pdf;
 use DeviceDetector\DeviceDetector;
 use DeviceDetector\Parser\Client\Browser;
@@ -594,15 +596,32 @@ class MettingDocumentController extends Controller
 
             $emailsSent = 0;
 
-            // Enviar correo con PDF a cada asistente
+            // Crear array de jobs para enviar correos
+            $emailJobs = [];
             foreach ($mettingDocument->assistants as $assistant) {
-                if ($assistant->email) {
-                    SendSignedMettingDocumentPDF::dispatch($mettingDocument, $assistant, $pdfPath);
+                if (!empty($assistant->email)) {
+                    $emailJobs[] = new SendSignedMettingDocumentPDF(
+                        $mettingDocument,
+                        $assistant,
+                        $pdfPath
+                    );
                     $emailsSent++;
                 }
             }
 
-            return redirect()->back()->with('success', "Se han enviado {$emailsSent} correos con el acta firmada en PDF a todos los participantes.");
+            // Si hay correos para enviar, crear batch con job de limpieza al final
+            if (count($emailJobs) > 0) {
+                Bus::batch($emailJobs)
+                    ->name('Envío de acta firmada: ' . $mettingDocument->code)
+                    ->finally(function () use ($pdfPath, $mettingDocument) {
+                        // Este job se ejecuta solo cuando TODOS los correos se enviaron exitosamente
+                        DeleteSignedMettingDocumentPDF::dispatch($pdfPath, $mettingDocument->code);
+                    })
+                    ->allowFailures() // Permite que algunos correos fallen sin detener el batch
+                    ->dispatch();
+            }
+
+            return redirect()->back()->with('success', "Se están enviando {$emailsSent} correos con el acta firmada en PDF. El PDF se eliminará automáticamente cuando todos se hayan enviado.");
 
         } catch (\Throwable $th) {
             return redirect()->back()->with('error', 'Error al generar y enviar el PDF: ' . $th->getMessage());

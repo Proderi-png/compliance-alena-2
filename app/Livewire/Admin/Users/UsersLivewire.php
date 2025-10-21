@@ -56,8 +56,9 @@ class UsersLivewire extends Component implements HasForms, HasTable
                         ->badge()
                         ->label('Estado')->badge()->sortable()->searchable()->toggleable()
                         ->color(fn (string $state): string => match ($state) {
-                            '1'                         => 'success',
-                            '0'                        => 'warning',
+                            '1'     => 'success',
+                            '0'     => 'warning',
+                            default => 'warning',
                         }),
                     TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de creación')
                 ])

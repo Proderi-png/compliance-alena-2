@@ -10,6 +10,7 @@ use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
 
 class SignedMettingDocumentPDF extends Mailable implements ShouldQueue
 {
@@ -55,8 +56,22 @@ class SignedMettingDocumentPDF extends Mailable implements ShouldQueue
      */
     public function attachments(): array
     {
+        // Normalizar la ruta del PDF (convertir todas las barras a barras del sistema)
+        $normalizedPath = str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $this->pdfPath);
+
+        // Verificar que el archivo existe antes de adjuntarlo
+        if (!file_exists($normalizedPath)) {
+            Log::error('Archivo PDF no encontrado para adjuntar al correo', [
+                'original_path' => $this->pdfPath,
+                'normalized_path' => $normalizedPath,
+                'meeting_document_id' => $this->mettingDocument->id
+            ]);
+
+            throw new \Exception("Archivo PDF no encontrado: {$normalizedPath}");
+        }
+
         return [
-            Attachment::fromPath($this->pdfPath)
+            Attachment::fromPath($normalizedPath)
                 ->as('Acta_' . $this->mettingDocument->code . '.pdf')
                 ->withMime('application/pdf'),
         ];
