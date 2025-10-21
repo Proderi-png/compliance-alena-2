@@ -1592,7 +1592,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ])
                         ])
                         ->columns(4)
-                        ->createItemButtonLabel('Agregar Miembro')
+                        ->addActionLabel('Agregar Miembro')
                         ->reorderable(false)
                         ->default($this->members)
                         ->addActionAlignment(Alignment::Start)
