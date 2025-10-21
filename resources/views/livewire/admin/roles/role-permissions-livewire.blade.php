@@ -179,10 +179,10 @@
                                             @endphp
                                             <tr class="hover">
                                                 <td>
-                                                    <input type="checkbox" 
+                                                    <input type="checkbox"
                                                         wire:click="togglePermission('{{ $permission->uuid }}')"
                                                         {{ $hasPermission ? 'checked' : '' }}
-                                                        class="checkbox checkbox-primary" 
+                                                        class="checkbox checkbox-primary"
                                                         wire:loading.attr="disabled"
                                                         wire:target="togglePermission('{{ $permission->uuid }}')"/>
                                                 </td>

@@ -73,14 +73,14 @@ class RolePermissionsLivewire extends Component
         }
 
         $role = Role::where('uuid', $this->selectedRole)->first();
-        
+
         if (!$role) {
             return;
         }
 
         // Obtener todos los permisos filtrados
         $permissions = $this->getFilteredPermissions()->get();
-        
+
         foreach ($permissions as $permission) {
             if (!$role->hasPermissionTo($permission->name)) {
                 $role->givePermissionTo($permission->name);
@@ -98,14 +98,14 @@ class RolePermissionsLivewire extends Component
         }
 
         $role = Role::where('uuid', $this->selectedRole)->first();
-        
+
         if (!$role) {
             return;
         }
 
         // Obtener todos los permisos filtrados
         $permissions = $this->getFilteredPermissions()->get();
-        
+
         foreach ($permissions as $permission) {
             if ($role->hasPermissionTo($permission->name)) {
                 $role->revokePermissionTo($permission->name);
@@ -162,7 +162,7 @@ class RolePermissionsLivewire extends Component
     public function render()
     {
         $roles = Role::orderBy('title')->get();
-        
+
         $permissions = $this->getFilteredPermissions()->paginate(15);
 
         return view('livewire.admin.roles.role-permissions-livewire', [
