@@ -84,7 +84,7 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
                             'Rechazada'                         => 'danger',
                             'Cancelada por el cliente'          => 'danger',
                         }),
-                    TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')
+                    TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')->toggleable(isToggledHiddenByDefault: true),
                 ]
             )
             ->filters([
