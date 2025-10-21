@@ -117,8 +117,10 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
             ->actions([
 
                 Action::make('assing')
-                    ->label('Asignarme solicitud')
+                    ->label('Asignarme')
                     ->icon('heroicon-o-check')
+                    ->button()
+                    ->color('success')
                     ->requiresConfirmation()
                     ->action(function ($record) {
                         $record->update(['status' => 'En proceso', 'user_operador_id' => Auth::user()->id]);
