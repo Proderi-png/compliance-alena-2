@@ -615,7 +615,9 @@ class MettingDocumentController extends Controller
                     ->name('Envío de acta firmada: ' . $mettingDocument->code)
                     ->finally(function () use ($pdfPath, $mettingDocument) {
                         // Este job se ejecuta solo cuando TODOS los correos se enviaron exitosamente
-                        DeleteSignedMettingDocumentPDF::dispatch($pdfPath, $mettingDocument->code);
+                        // Esperar 10 segundos adicionales para asegurar que todos los correos se procesaron
+                        DeleteSignedMettingDocumentPDF::dispatch($pdfPath, $mettingDocument->code)
+                            ->delay(now()->addSeconds(10));
                     })
                     ->allowFailures() // Permite que algunos correos fallen sin detener el batch
                     ->dispatch();

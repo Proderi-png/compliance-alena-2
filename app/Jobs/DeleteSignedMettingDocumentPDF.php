@@ -30,6 +30,12 @@ class DeleteSignedMettingDocumentPDF implements ShouldQueue
     public function handle(): void
     {
         try {
+            Log::info('Iniciando eliminación de PDF (todos los correos fueron enviados)', [
+                'pdf_path' => $this->pdfPath,
+                'metting_document' => $this->mettingDocumentCode,
+                'delay' => '10 segundos después del último envío'
+            ]);
+
             // Intentar eliminar el archivo
             if (file_exists($this->pdfPath)) {
                 unlink($this->pdfPath);
