@@ -95,6 +95,14 @@ class DueDiligences extends Component
     ->when(Auth::user()->hasRole('Standard'), function ($query) {
         $query->where('user_id', Auth::id());
     })
+    ->when(Auth::user()->hasRole('Oficial de Cumplimiento'), function ($query) {
+        // Obtener IDs de clientes asignados al Oficial de Cumplimiento
+        $assignedCompanyIds = Auth::user()->companies->pluck('id');
+        
+        // Filtrar por usuarios que pertenecen a esas compañías
+        $usersInAssignedCompanies = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
+        $query->whereIn('user_id', $usersInAssignedCompanies);
+    })
     ->where('type_service', 'Debida Diligencia')
     ->get();
 

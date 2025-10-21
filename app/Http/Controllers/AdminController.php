@@ -116,4 +116,22 @@ class AdminController extends Controller
     {
         return view('admin.roles.permissions');
     }
+
+    /**
+     * MODULO OFICIAL DE CUMPLIMIENTO
+     */
+    public function oficial_clients()
+    {
+        return view('oficial.clients.index');
+    }
+
+    public function oficial_client_show($id)
+    {
+        return view('oficial.clients.show', compact('id'));
+    }
+
+    public function oficial_client_user_create($id)
+    {
+        return view('oficial.clients.users.create', compact('id'));
+    }
 }

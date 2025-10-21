@@ -183,6 +183,22 @@ Route::middleware(['auth'])
     Route::middleware(['can:root'])->get('/roles/permissions',[AdminController::class,'role_permissions'])->name('admin.roles.permissions');
 });
 
+/**
+ * -----------------------------------------------------------------------
+ * RUTAS modulo oficial de cumplimiento
+ * -----------------------------------------------------------------------
+ */
+Route::middleware(['auth', 'can:Oficial de Cumplimiento'])
+->prefix('oficial')
+->group(function () {
+    // Listado de clientes asignados
+    Route::get('/clients', [AdminController::class, 'oficial_clients'])->name('oficial.clients.index');
+    // Ver usuarios de un cliente específico
+    Route::get('/clients/{id}', [AdminController::class, 'oficial_client_show'])->name('oficial.clients.show');
+    // Crear usuario para un cliente asignado
+    Route::get('/clients/{id}/user/create', [AdminController::class, 'oficial_client_user_create'])->name('oficial.clients.user.create');
+});
+
 
 /*
 |--------------------------------------------------------------------------

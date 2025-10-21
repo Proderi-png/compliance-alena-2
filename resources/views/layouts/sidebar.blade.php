@@ -59,21 +59,79 @@
 
         @can('Oficial de Cumplimiento')
             <li class="menu-title">
-                <span>{{ __('Servicios') }}</span>
+                <span>{{ __('Operaciones') }}</span>
             </li>
+            
             <li>
                 <x-nav-link :href="route('ope.service-request.index')" :active="request()->routeIs('ope.service-request.*')" class="flex gap-4">
-                    <span class="flex-1">{{ __('Solicitud de Debidas Diligencias') }}</span>
+                    <span class="flex-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </span>
+                    <span class="flex-1">{{ __('Debidas Diligencias') }}</span>
                 </x-nav-link>
             </li>
+            
             <li>
                 <x-nav-link :href="route('metting-documents.index')" :active="request()->routeIs('metting-documents.*')" class="flex gap-4">
-                    <span class="flex-1">{{ __('Actas de Reunion') }}</span>
+                    <span class="flex-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </span>
+                    <span class="flex-1">{{ __('Actas de Reunión') }}</span>
+                </x-nav-link>
+            </li>
+
+            <li class="menu-title mt-4">
+                <span>{{ __('Gestión') }}</span>
+            </li>
+
+            <li>
+                <x-nav-link :href="route('oficial.clients.index')" :active="request()->routeIs('oficial.clients.*')" class="flex gap-4">
+                    <span class="flex-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </span>
+                    <span class="flex-1">{{ __('Mis Clientes') }}</span>
+                </x-nav-link>
+            </li>
+
+            <li class="menu-title mt-4">
+                <span>{{ __('Reportes') }}</span>
+            </li>
+
+            <li>
+                <x-nav-link :href="route('ope.statistics.duediligences')" :active="request()->routeIs('ope.statistics.duediligences')" class="flex gap-4">
+                    <span class="flex-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </span>
+                    <span class="flex-1">{{ __('Estadísticas') }}</span>
+                </x-nav-link>
+            </li>
+
+            <li>
+                <x-nav-link :href="route('ope.reports.generar')" :active="request()->routeIs('ope.reports.generar')" class="flex gap-4">
+                    <span class="flex-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </span>
+                    <span class="flex-1">{{ __('Generar Informes') }}</span>
                 </x-nav-link>
             </li>
         @endcan
 
+            
         @can('operador.service')
+            <li class="menu-title">
+                <span>{{ __('Operaciones') }}</span>
+            </li>
+            
             <x-nav-collapsible :title="'Debidas Diligencias'" :active="request()->routeIs('operador.*')">
                 <li>
                     <x-nav-link :href="route('operador.unattended')" :active="request()->routeIs('operador.unattended')" class="flex gap-4">
@@ -94,7 +152,11 @@
         @endcan
 
         @canany(['root', 'operador.service', 'management'])
-            <x-nav-collapsible :title="'Estadisticas'" :active="request()->routeIs('ope.statistics.*')">
+            <li class="menu-title">
+                <span>{{ __('Reportes') }}</span>
+            </li>
+            
+            <x-nav-collapsible :title="'Estadísticas'" :active="request()->routeIs('ope.statistics.*')">
                 @canany(['root', 'management'])
                     <li>
                         <x-nav-link :href="route('ope.statistics.general')" :active="request()->routeIs('ope.statistics.general')" class="flex gap-4">
@@ -106,37 +168,13 @@
                 @can('operador.service')
                     <li>
                         <x-nav-link :href="route('ope.statistics.duediligences')" :active="request()->routeIs('ope.statistics.duediligences')" class="flex gap-4">
-                            <span class="flex-1">{{ __('Debida Diligencias') }}</span>
+                            <span class="flex-1">{{ __('Debidas Diligencias') }}</span>
                         </x-nav-link>
                     </li>
                 @endcan
-
-                {{-- @can('admin')
-                    <li>
-                        <x-nav-link :href="route('ope.statistics.admin')" :active="request()->routeIs('ope.statistics.admin')" class="flex gap-4">
-                            <span class="flex-1">{{ __('Cliente') }}</span>
-                        </x-nav-link>
-                    </li>
-                @endcan --}}
             </x-nav-collapsible>
         @endcanany
 
-        @can('Oficial de Cumplimiento')
-            <x-nav-collapsible :title="'Estadisticas'" :active="request()->routeIs('ope.statistics.*')">
-                <li>
-                    <x-nav-link :href="route('ope.statistics.duediligences')" :active="request()->routeIs('ope.statistics.duediligences')" class="flex gap-4">
-                        <span class="flex-1">{{ __('Debida Diligencias') }}</span>
-                    </x-nav-link>
-                </li>
-            </x-nav-collapsible>
-            <x-nav-collapsible :title="'Informes'" :active="request()->routeIs('ope.reports.*')">
-                <li>
-                    <x-nav-link :href="route('ope.reports.generar')" :active="request()->routeIs('ope.reports.generar')" class="flex gap-4">
-                        <span class="flex-1">{{ __('Generar') }}</span>
-                    </x-nav-link>
-                </li>
-            </x-nav-collapsible>
-        @endcan
 
         @canany(['root', 'operador.service', 'contador', 'administrativo', 'management'])
             <x-nav-collapsible :title="'Informes'" :active="request()->routeIs('ope.reports.*')">
