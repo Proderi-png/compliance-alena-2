@@ -45,6 +45,24 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
 
     use Forms\Concerns\InteractsWithForms;
 
+    // Configuración base de archivos para diferentes contrapartes
+    private const FILE_CONFIGS = [
+        'identification_document_file' => ['required' => true, 'visible' => true],
+        'rut_file' => ['required' => true, 'visible' => true],
+        'chamber_commerce_file' => ['required' => true, 'visible' => true],
+        'shareholding_composition_file' => ['required' => true, 'visible' => true],
+        'statement_income_file' => ['required' => false, 'visible' => true],
+        'knowledge_format_file' => ['required' => true, 'visible' => true],
+        'other_file' => ['required' => false, 'visible' => true],
+    ];
+
+    private const FILE_CONFIGS_NATURAL = [
+        'identification_document_file' => ['required' => true, 'visible' => true],
+        'rut_file' => ['required' => true, 'visible' => true],
+        'knowledge_format_file' => ['required' => true, 'visible' => true],
+        'other_file' => ['required' => false, 'visible' => true],
+    ];
+
     public $is_combo_services = false;
     public $workstation = "";
     public $uniqid;
@@ -1223,7 +1241,123 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
     public function mount(): void
     {
         $this->uniqid = uniqid('OSR');
-        $this->form->fill([]);
+        $this->form->fill([
+            'type_service' => 'Debida Diligencia', // Valor por defecto
+        ]);
+        $this->options = $this->buildFileOptionsConfig();
+    }
+
+    /**
+     * Construye dinámicamente el array de opciones de archivos
+     * Reduce repetición de código al generar configuraciones similares
+     */
+    private function buildFileOptionsConfig(): array
+    {
+        $baseFiles = [
+            'identification_document_file',
+            'rut_file',
+            'chamber_commerce_file',
+            'financial_state_file',
+            'shareholding_composition_file',
+            'statement_income_file',
+            'commercial_references_file',
+            'bank_certification_file',
+            'knowledge_format_file',
+            'other_file',
+            'credit_application_file',
+            'payment_slip_file'
+        ];
+
+        $hidden = ['required' => false, 'visible' => false];
+        $optional = ['required' => false, 'visible' => true];
+        $required = ['required' => true, 'visible' => true];
+
+        // Configuración estándar para Proveedor, Cliente, Contratista, Aliado Comercial
+        $standardJuridica = [
+            'identification_document_file' => $required,
+            'rut_file' => $required,
+            'chamber_commerce_file' => $required,
+            'shareholding_composition_file' => $required,
+            'statement_income_file' => $optional,
+            'knowledge_format_file' => $required,
+            'other_file' => $optional,
+        ];
+
+        $standardNatural = [
+            'identification_document_file' => $required,
+            'rut_file' => $required,
+            'knowledge_format_file' => $required,
+            'other_file' => $optional,
+        ];
+
+        // Tipos que comparten configuración estándar
+        $standardTypes = ['Proveedor', 'Cliente', 'Contratista', 'Aliado Comercial'];
+        $options = [];
+
+        foreach ($standardTypes as $type) {
+            $options[$type] = [
+                'Natural' => $this->fillHiddenFiles($standardNatural, $baseFiles),
+                'Juridica' => $this->fillHiddenFiles($standardJuridica, $baseFiles),
+            ];
+        }
+
+        // Configuraciones especiales
+        $options['Empleado'] = [
+            'Natural' => $this->fillHiddenFiles(['identification_document_file' => $required, 'knowledge_format_file' => $optional, 'other_file' => $optional], $baseFiles),
+            'Juridica' => $this->fillHiddenFiles(['identification_document_file' => $required, 'knowledge_format_file' => $optional, 'other_file' => $optional], $baseFiles),
+        ];
+
+        $options['Cliente DDI'] = [
+            'Natural' => $this->fillHiddenFiles([
+                'identification_document_file' => $required,
+                'knowledge_format_file' => $required,
+                'credit_application_file' => $required,
+                'payment_slip_file' => $required,
+                'other_file' => $optional
+            ], $baseFiles),
+            'Juridica' => $this->fillHiddenFiles([
+                'identification_document_file' => $required,
+                'knowledge_format_file' => $optional,
+                'credit_application_file' => $required,
+                'payment_slip_file' => $required,
+                'other_file' => $optional
+            ], $baseFiles),
+        ];
+
+        $options['Saneamiento'] = $options['prepago de obligacion'] = [
+            'Natural' => $this->fillHiddenFiles(['other_file' => $required], $baseFiles),
+            'Juridica' => $this->fillHiddenFiles(['other_file' => $required], $baseFiles),
+        ];
+
+        $options['Accionista'] = $options['beneficiario'] = $options['Otros'] = [
+            'Natural' => array_fill_keys($baseFiles, $optional),
+            'Juridica' => array_fill_keys($baseFiles, $optional),
+        ];
+
+        $options['Asesor Externo'] = [
+            'Natural' => $this->fillHiddenFiles(['identification_document_file' => $required, 'knowledge_format_file' => $required, 'other_file' => $optional], $baseFiles),
+            'Juridica' => $this->fillHiddenFiles(['identification_document_file' => $required, 'knowledge_format_file' => $optional, 'other_file' => $optional], $baseFiles),
+        ];
+
+        $options['Proveedor no Recurrente'] = [
+            'Natural' => $this->fillHiddenFiles(['identification_document_file' => $required, 'rut_file' => $required, 'other_file' => $optional], $baseFiles),
+            'Juridica' => $this->fillHiddenFiles(['identification_document_file' => $required, 'knowledge_format_file' => $optional, 'other_file' => $optional], $baseFiles),
+        ];
+
+        return $options;
+    }
+
+    /**
+     * Rellena archivos no especificados con hidden
+     */
+    private function fillHiddenFiles(array $specified, array $allFiles): array
+    {
+        $hidden = ['required' => false, 'visible' => false];
+        $result = [];
+        foreach ($allFiles as $file) {
+            $result[$file] = $specified[$file] ?? $hidden;
+        }
+        return $result;
     }
 
     protected function getFormSchema(): array
@@ -1242,8 +1376,9 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         })
                         ->hint('Escoja los servicios necesarios, de forma individual.')
                         ->hintIcon('heroicon-s-information-circle')
+
                         ->required()
-                ]),
+                ])->hidden(),
             Fieldset::make('Información')
                 ->columns(2)
                 ->extraAttributes(['class' => 'bg-white'])
@@ -1258,6 +1393,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             'Personas expuestas políticamente' => 'Personas expuestas políticamente'
                         ])
                         ->reactive()
+                        ->helperText('Seleccione el tipo de documento de identificación de la persona o empresa.')
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
@@ -1265,40 +1401,44 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             ], $get)
                         )
                         ->dehydrateStateUsing(function ($state) {
-                            $this->type_document = Str::title($state);
+                            $this->type_document = $state;
                         }),
 
                     TextInput::make('identification_number')
-                    ->label('Número de identificación')
-                    ->required()
-                    ->rule(fn(Get $get) => function ($attribute, $value, $fail) use ($get) {
-        if (!preg_match('/^[0-9]+$/', $value)) {
-            $fail('Solo se permiten números, sin puntos ni guiones.');
-            return;
-        }
+                        ->label('Número de identificación')
+                        ->required()
+                        ->rule(fn(Get $get) => function ($attribute, $value, $fail) use ($get) {
+                            if (!preg_match('/^[0-9]+$/', $value)) {
+                                $fail('Solo se permiten números, sin puntos ni guiones.');
+                                return;
+                            }
 
-        if ($get('type_document') === 'NIT' && strlen($value) !== 9) {
-            $fail('El NIT debe tener exactamente 9 dígitos.');
-        }
+                            if ($get('type_document') === 'NIT' && strlen($value) !== 9) {
+                                $fail('El NIT debe tener exactamente 9 dígitos.');
+                            }
 
-        if ($get('type_document') === 'Cedula de Ciudadania' && (strlen($value) < 5 || strlen($value) > 12)) {
-            $fail('La cédula debe tener entre 5 y 12 dígitos.');
-        }
+                            if ($get('type_document') === 'Cedula de Ciudadania' && (strlen($value) < 5 || strlen($value) > 12)) {
+                                $fail('La cédula debe tener entre 5 y 12 dígitos.');
+                            }
 
-        if (!in_array($get('type_document'), ['NIT', 'Cedula de Ciudadania']) && strlen($value) > 50) {
-            $fail('El documento no puede superar los 50 caracteres.');
-        }
-    })
-                    ->reactive()
-                    ->helperText('Ingrese solo números, sin puntos ni guiones.')
-                    ->hidden(
-                    fn(Get $get) =>
-                         $this->validatesHidden([
-                             'Debida Diligencia',
-                                 ], $get)),
+                            if (!in_array($get('type_document'), ['NIT', 'Cedula de Ciudadania']) && strlen($value) > 50) {
+                                $fail('El documento no puede superar los 50 caracteres.');
+                            }
+                        })
+                        ->reactive()
+                        ->placeholder('Ej: 1234567890')
+                        ->helperText('Solo números, sin puntos, guiones ni espacios. NIT: 9 dígitos, Cédula: 5-12 dígitos.')
+                        ->hidden(
+                            fn(Get $get) =>
+                            $this->validatesHidden([
+                                'Debida Diligencia',
+                            ], $get)
+                        ),
                     TextInput::make('name_of_the_evaluated')
                         ->label('Nombre Completo')
                         ->rules(['required', 'regex:/^[a-zA-Z0-9\s\p{L}]+$/u', 'max:100'])
+                        ->placeholder('Ej: Juan Pérez García o Empresa S.A.S.')
+                        ->helperText('Ingrese el nombre completo de la persona o razón social de la empresa (máx. 100 caracteres).')
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
@@ -1317,6 +1457,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             'Natural' => 'Natural',
                             'Juridica' => 'Juridica'
                         ])
+                        ->helperText('Natural: Persona individual. Jurídica: Empresa, sociedad o entidad legal.')
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
@@ -1344,6 +1485,8 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             'Asesor Externo' => 'Asesor Externo',
                             'Otros' => 'Otros'
                         ])
+                        ->helperText('Seleccione la relación comercial que tiene con la persona o entidad a verificar.')
+                        ->searchable()
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
@@ -1357,6 +1500,9 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
 
                     TextInput::make('Other')
                         ->label('Otros')
+                        ->placeholder('Especifique el tipo de contraparte')
+                        ->helperText('Describa el tipo de relación comercial no listada anteriormente.')
+                        ->maxLength(100)
                         ->reactive()
                         ->hidden(
                             fn(Get $get) =>
@@ -1366,6 +1512,8 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                     TextInput::make('workstation')
                         ->label('Cargo')
                         ->rules(['regex:/^[a-zA-Z0-9\s\p{L}]+$/u', 'max:100'])
+                        ->placeholder('Ej: Gerente General, Contador, Operario')
+                        ->helperText('Indique el cargo o posición que ocupa/ocupará la persona (opcional).')
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
@@ -1380,6 +1528,8 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                     TextInput::make('city')
                         ->label('Ciudad')
                         ->rules(['required', 'regex:/^[a-zA-Z0-9\s\p{L}]+$/u', 'max:100'])
+                        ->placeholder('Seleccione o escriba la ciudad')
+                        ->helperText('Ciudad donde reside o tiene domicilio la persona/empresa. Puede seleccionar de la lista o escribir.')
                         ->datalist([
                             'Barranquilla',
                             'Santa Marta',
@@ -1406,43 +1556,51 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         }),
 
                 ]),
-
-            Repeater::make('members')
-                ->label('Miembros Adicionales')
-                ->reactive()
-                ->hidden(fn(Get $get) =>
-                    $get('person_type') != 'Juridica')
+            Card::make()
                 ->schema([
-
-                    Select::make('type_document')
-                        ->label('Tipo de Documento')
-                        ->options(
-                            [
-                                'Cedula de Ciudadania' => 'Cedula de Ciudadania',
-                                'NIT' => 'NIT',
-                                'Permiso de Permanencia' => 'Permiso de Permanencia',
-                                'Personas expuestas políticamente' => 'Personas expuestas políticamente'
-                            ]
-                        ),
-                    TextInput::make('identification_number')
-                        ->label('Numero de Identificacion'),
-                    TextInput::make('name')
-                        ->label('Nombre Completo'),
-                    Select::make('role')
-                        ->label('Rol')
-                        ->options([
-                            'representante legal ' => 'Representante legal ',
-                            'accionista ' => 'Accionista ',
-                            'junta directiva' => 'Junta directiva',
-                            'maximo organo' => 'Maximo organo',
-                            'apoderado' => 'Apoderado',
-                            'revisor fiscal principal' => 'revisor fiscal principal',
-                            'revisor fiscal suplente' => 'revisor fiscal suplente'
+                    Repeater::make('members')
+                        ->label('Miembros Adicionales')
+                        ->helperText('Para personas jurídicas: Agregue información de representantes legales, accionistas, junta directiva, etc.')
+                        ->reactive()
+                        ->schema([
+                            Select::make('type_document')
+                                ->label('Tipo de Documento')
+                                ->options(
+                                    [
+                                        'Cedula de Ciudadania' => 'Cedula de Ciudadania',
+                                        'NIT' => 'NIT',
+                                        'Permiso de Permanencia' => 'Permiso de Permanencia',
+                                        'Personas expuestas políticamente' => 'Personas expuestas políticamente'
+                                    ]
+                                )
+                                ->placeholder('Seleccione tipo'),
+                            TextInput::make('identification_number')
+                                ->label('Numero de Identificacion')
+                                ->placeholder('Ej: 1234567890')
+                                ->helperText('Solo números'),
+                            TextInput::make('name')
+                                ->label('Nombre Completo')
+                                ->placeholder('Nombre completo del miembro'),
+                            Select::make('role')
+                                ->label('Rol')
+                                ->placeholder('Seleccione rol')
+                                ->options([
+                                    'representante legal ' => 'Representante legal ',
+                                    'accionista ' => 'Accionista ',
+                                    'junta directiva' => 'Junta directiva',
+                                    'maximo organo' => 'Maximo organo',
+                                    'apoderado' => 'Apoderado',
+                                    'revisor fiscal principal' => 'revisor fiscal principal',
+                                    'revisor fiscal suplente' => 'revisor fiscal suplente'
+                                ])
                         ])
+                        ->columns(4)
+                        ->addActionLabel('Agregar Miembro')
+                        ->reorderable(false)
+                        ->defaultItems(0)
                 ])
-                ->columns(4)
-                ->createItemButtonLabel('Agregar Miembro')
-                ->reorderable(false),
+                ->hidden(fn(Get $get) => $get('person_type') != 'Juridica'),
+
             Card::make()
                 ->schema([
                     Fieldset::make('Documentos')
@@ -1451,6 +1609,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         ->schema([
                             FileUpload::make('identification_document_file')
                                 ->label('Documento de identidad')
+                                ->helperText('Cédula, pasaporte o documento de identificación vigente. Formatos: PDF, Word, Excel, PowerPoint (máx. 20MB)')
                                 ->disk('local')
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'identification_document_file')['required'])
                                 ->visibility('public')
@@ -1460,10 +1619,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 })
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
-                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'identification_document_file')['visible'])
-                            ,
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'identification_document_file')['visible']),
                             FileUpload::make('rut_file')
                                 ->label('RUT')
+                                ->helperText('Registro Único Tributario actualizado (máx. 20MB)')
                                 ->disk('local')
                                 ->visibility('public')
                                 ->directory('due_diligences')
@@ -1473,10 +1632,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'rut_file')['required'])
-                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'rut_file')['visible'])
-                            ,
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'rut_file')['visible']),
                             FileUpload::make('chamber_commerce_file')
                                 ->label('Archivo de cámara de comercio')
+                                ->helperText('Certificado de Cámara de Comercio con fecha de expedición no mayor a 30 días (máx. 20MB)')
                                 ->disk('local')
                                 ->visibility('public')
                                 ->directory('due_diligences')
@@ -1487,10 +1646,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'chamber_commerce_file')['required'])
                                 ->maxSize(20000)
-                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'chamber_commerce_file')['visible'])
-                            ,
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'chamber_commerce_file')['visible']),
                             FileUpload::make('financial_state_file')
                                 ->label('Archivo de estado financiero')
+                                ->helperText('Estados financieros del último periodo (Balance General y Estado de Resultados) (máx. 20MB)')
                                 ->disk('local')
                                 ->visibility('public')
                                 ->directory('due_diligences')
@@ -1501,10 +1660,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->reactive()
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'financial_state_file')['required'])
                                 ->maxSize(20000)
-                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'financial_state_file')['visible'])
-                            ,
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'financial_state_file')['visible']),
                             FileUpload::make('shareholding_composition_file')
                                 ->label('Certificado de composición accionaria')
+                                ->helperText('Documento que detalla la estructura de accionistas y porcentajes de participación (máx. 20MB)')
                                 ->disk('local')
                                 ->visibility('public')
                                 ->directory('due_diligences')
@@ -1515,10 +1674,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->maxSize(20000)
                                 ->reactive()
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'shareholding_composition_file')['required'])
-                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'shareholding_composition_file')['visible'])
-                            ,
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'shareholding_composition_file')['visible']),
                             FileUpload::make('statement_income_file')
                                 ->label('Archivo de declaración de renta(ultimo año)')
+                                ->helperText('Declaración de renta del último año fiscal presentada ante la DIAN (máx. 20MB)')
                                 ->disk('local')
                                 ->visibility('public')
                                 ->directory('due_diligences')
@@ -1529,10 +1688,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->maxSize(20000)
                                 ->reactive()
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'statement_income_file')['required'])
-                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'statement_income_file')['visible'])
-                            ,
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'statement_income_file')['visible']),
                             FileUpload::make('commercial_references_file')
                                 ->label('Archivo de referencias comerciales')
+                                ->helperText('Mínimo 2 referencias comerciales con datos de contacto verificables (máx. 20MB)')
                                 ->disk('local')
                                 ->visibility('public')
                                 ->directory('due_diligences')
@@ -1543,10 +1702,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->maxSize(20000)
                                 ->reactive()
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'commercial_references_file')['required'])
-                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'commercial_references_file')['visible'])
-                            ,
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'commercial_references_file')['visible']),
                             FileUpload::make('bank_certification_file')
                                 ->label('Archivo de certificación bancaria')
+                                ->helperText('Certificación bancaria reciente (máximo 30 días) que acredite las cuentas activas (máx. 20MB)')
                                 ->disk('local')
                                 ->visibility('public')
                                 ->directory('due_diligences')
@@ -1557,10 +1716,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->maxSize(20000)
                                 ->reactive()
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'bank_certification_file')['required'])
-                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'bank_certification_file')['visible'])
-                            ,
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'bank_certification_file')['visible']),
                             FileUpload::make('knowledge_format_file')
                                 ->label('Archivo de formato de conocimiento')
+                                ->helperText('Formato diligenciado con información del cliente/proveedor. Este documento es fundamental para el proceso.')
                                 ->disk('local')
                                 ->reactive()
                                 ->required()
@@ -1572,10 +1731,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'knowledge_format_file')['required'])
-                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'knowledge_format_file')['visible'])
-                            ,
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'knowledge_format_file')['visible']),
                             FileUpload::make('credit_application_file')
                                 ->label('Solicitud de Crédito')
+                                ->helperText('Formulario de solicitud de crédito debidamente diligenciado y firmado (máx. 20MB)')
                                 ->disk('local')
                                 ->reactive()
                                 ->required()
@@ -1587,10 +1746,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'credit_application_file')['required'])
-                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'credit_application_file')['visible'])
-                            ,
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'credit_application_file')['visible']),
                             FileUpload::make('payment_slip_file')
                                 ->label('Volante de pago')
+                                ->helperText('Comprobante de pago o volante de consignación del último mes (máx. 20MB)')
                                 ->disk('local')
                                 ->reactive()
                                 ->required()
@@ -1602,10 +1761,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'payment_slip_file')['required'])
-                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'payment_slip_file')['visible'])
-                            ,
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'payment_slip_file')['visible']),
                             FileUpload::make('other_file')
                                 ->label('Otros Archivos')
+                                ->helperText('Cualquier documento adicional relevante para el proceso de verificación (máx. 20MB)')
                                 ->disk('local')
                                 ->visibility('public')
                                 ->directory('due_diligences')
@@ -1615,8 +1774,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'other_file')['required'])
-                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'other_file')['visible'])
-                            ,
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'other_file')['visible']),
                         ]),
                     Fieldset::make('Comentarios')
                         ->columns(1)
@@ -1624,7 +1782,9 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         ->schema([
                             Textarea::make('customer_comment')
                                 ->label('Escriba su Comentario')
-                                ->rows(3)
+                                ->placeholder('Ej: Prioridad alta, situación especial, información adicional relevante...')
+                                ->helperText('Información adicional relevante para el proceso (opcional, máx. 255 caracteres)')
+                                ->rows(4)
                                 ->cols(3)
                                 ->minLength(2)
                                 ->maxLength(255)
@@ -1633,8 +1793,9 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
 
                 ])->hidden(
                     fn(Get $get) =>
-                    $get('type_service') == [] &&
-                    $get('type_combo') == ''
+                    empty($get('counterparty')) ||
+                        empty($get('person_type')) ||
+                        empty($get('type_service'))
                 ),
         ];
     }
@@ -1695,7 +1856,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
 
         $value = $this->type_service;
         $this->create($value);
-
     }
 
 
@@ -1705,7 +1865,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
         if ($this->counterparty != 'otros') {
 
             $contraparte = $this->counterparty;
-
         } else {
             $contraparte = $this->Other;
         }

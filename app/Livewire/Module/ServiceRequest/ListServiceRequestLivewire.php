@@ -27,6 +27,7 @@ use Filament\Tables\Actions\Action;
 
 use Filament\Tables\Table;
 use Filament\Actions\StaticAction;
+use Filament\Tables\Actions\ActionGroup;
 
 class ListServiceRequestLivewire extends Component implements HasForms, HasTable
 {
@@ -177,27 +178,32 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                     ->icon('heroicon-o-arrow-down-tray')
             ])
             ->actions([
-                Action::make('edit')
-                    ->label('editar')
-                    ->icon('heroicon-o-pencil')
-                    ->color('primary')
-                    ->url(fn($record): string => route('ope.service-request.edit', $record->id))
-                    ->hidden(fn($record): bool => !in_array($record->status, ['Pendiente', 'Rechazada'])),
-                Action::make('cancel')
-                    ->label('cancelar')
-                    ->requiresConfirmation()
-                    ->icon('heroicon-o-x-circle')
-                    ->color('primary')
-                    ->hidden(fn($record): bool => $record->status !== 'Pendiente')
-                    ->action(fn($record) => $record->update(['status' => 'Cancelada por el cliente'])),
-                Action::make('modal')
-                    ->label('ver información')
-                    ->icon('heroicon-o-eye')
-                    ->color('success')
-                    ->modalContent(fn($record): View => view(
-                        'livewire.module.modal.info',
-                        ['record' => $record],
-                    ))->modalSubmitAction(false)->modalCancelAction(fn(StaticAction $action) => $action->label('Cerrar')),
+                ActionGroup::make([
+                    Action::make('modal')
+                        ->label('Información Relevante ')
+                        ->icon('heroicon-o-eye')
+                        ->color('success')
+                        ->modalContent(fn($record): View => view(
+                            'livewire.module.modal.info',
+                            ['record' => $record],
+                        ))->modalSubmitAction(false)->modalCancelAction(fn(StaticAction $action) => $action->label('Cerrar')),
+                    Action::make('edit')
+                        ->label('editar')
+                        ->icon('heroicon-o-pencil')
+                        ->color('primary')
+                        ->url(fn($record): string => route('ope.service-request.edit', $record->id))
+                        ->hidden(fn($record): bool => !in_array($record->status, ['Pendiente', 'Rechazada'])),
+                    Action::make('cancel')
+                        ->label('cancelar')
+                        ->requiresConfirmation()
+                        ->icon('heroicon-o-x-circle')
+                        ->color('primary')
+                        ->hidden(fn($record): bool => $record->status !== 'Pendiente')
+                        ->action(fn($record) => $record->update(['status' => 'Cancelada por el cliente'])),
+                ])
+                    ->button()
+                    ->label('Acciones')
+
             ]);
     }
 
@@ -215,68 +221,10 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
     ];
 
     /**
-     * Define las acciones masivas disponibles en la tabla.
-     *
-     * @return array
-     */
-    // protected function getTableBulkActions(): array
-    // {
-    //     return [
-    //         BulkAction::make('export')
-    //             ->label('Exportar en Excel')
-    //             ->color('success')
-    //             ->action(function (Collection $records) {
-    //                 return Excel::download(new ServiceRequestExport($records), 'Solicitudes de servicio - ' . now() . '.xlsx');
-    //             })
-    //             ->icon('heroicon-o-arrow-down-tray')
-    //     ];
-    // }
-
-    /**
      * Define los filtros de la tabla.
      *
      * @return array
      */
-    // protected function getTableFilters(): array
-    // {
-    //     return [
-    //         Filter::make('created_at')
-    //             ->form([
-    //                 Forms\Components\DatePicker::make('created_from')->label('Solicitado desde'),
-    //                 Forms\Components\DatePicker::make('created_until')->label('Solicitado hasta')->default(now()),
-    //             ])
-    //             ->query(function (Builder $query, array $data): Builder {
-    //                 return $query
-    //                     ->when(
-    //                         $data['created_from'],
-    //                         fn (Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
-    //                     )
-    //                     ->when(
-    //                         $data['created_until'],
-    //                         fn (Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
-    //                     );
-    //             }),
-
-    //         // MultiSelectFilter::make('Estado')
-    //         //     ->options([
-    //         //         'Pendiente' => 'Pendiente',
-    //         //         'Realizada' => 'Realizada',
-    //         //         'Cancelada' => 'Cancelada',
-    //         //     ])->column('status'),
-
-    //         // MultiSelectFilter::make('Tipo de servicio')
-    //         //     ->options([
-    //         //         'Poligrafia'                => 'Poligrafia',
-    //         //         'Vetting'                   => 'Vetting',
-    //         //         'Visita domiciliaria'       => 'Visita domiciliaria',
-    //         //         'Análisis financiero'       => 'Análisis financiero',
-    //         //         'Investigaciones'           => 'Investigaciones',
-    //         //         'Estudio de seguridad'      => 'Estudio de seguridad',
-    //         //         'Estudio de confiabilidad'  => 'Estudio de confiabilidad',
-    //         //     ])->column('type_service')
-    //     ];
-    // }
-
     /**
      * Indica si la tabla es buscable.
      *

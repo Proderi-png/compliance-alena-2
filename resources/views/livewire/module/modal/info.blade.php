@@ -1,60 +1,130 @@
-<div>
-    {{-- Muestra otros detalles del registro según sea necesario --}}
-    <h3 class="font-bold text-lg text-center">Detalles de la Solicitud</h3>
-    <p class="text-center text-sm">Código: {{ $record->code }}</p>
-    <div class="grid grid-cols-2 gap-4 py-4">
-        <div>
-            <p>
-                <b>Tipo de Servicio:</b> {{ $record->type_service ?? 'N/A' }}<br>
-                <b>Tipo de Identificacion:</b> {{ $record->type_document ?? 'N/A' }}<br>
-                <b>Identificación:</b> {{ $record->identification_number }}<br>
-                <b>Nombre o Razon Social:</b> {{ $record->name_of_the_evaluated }}<br>
-                <b>Persona Tipo:</b> {{ $record->person_type ?? 'N/A' }}<br>
-
-            </p>
-        </div>
-
-        <div>
-            <p>
-                <b>Contra Parte:</b> {{ $record->counterparty ?? 'N/A' }}<br>
-                <b>Ciudad:</b> {{ $record->city ?? 'N/A' }}<br>
-            </p>
+<div class="space-y-3">
+    {{-- Header con gradiente --}}
+    <div class="bg-gradient-to-r from-primary to-secondary text-primary-content rounded-lg p-4 shadow-lg">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-base-100/20 backdrop-blur-sm rounded-xl p-2">
+                    <x-heroicon-o-document-text class="h-6 w-6" />
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl">Detalles de la Solicitud</h3>
+                    <p class="text-xs opacity-80">Información completa del registro</p>
+                </div>
+            </div>
+            <div class="badge badge-md bg-base-100/30 backdrop-blur-sm border-base-100/50 font-mono font-bold text-xs">
+                {{ $record->code }}
+            </div>
         </div>
     </div>
-        @if (!empty(trim($record->customer_comment)) && $record->status === 'Pendiente')
-        <br>
-        <div style="border: 1px solid #ccc; border-radius: 8px; padding: 10px;">
-            <p>
-                <b>Observaciones:</b> <br>{{ $record->customer_comment }}<br>
-            </p>
+
+    {{-- Información Principal --}}
+    <div class="card bg-base-100 shadow-md">
+        <div class="card-body p-4">
+            <h4 class="card-title text-base flex items-center gap-2 mb-3">
+                <x-heroicon-o-user class="h-4 w-4 text-primary" />
+                Información del Evaluado
+            </h4>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-2">
+                <div class="flex flex-col">
+                    <span class="text-xs text-base-content/60 uppercase font-semibold">Tipo de Servicio</span>
+                    <span class="text-sm font-medium">{{ $record->type_service ?? 'N/A' }}</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs text-base-content/60 uppercase font-semibold">Tipo de Identificación</span>
+                    <span class="text-sm font-medium">{{ $record->type_document ?? 'N/A' }}</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs text-base-content/60 uppercase font-semibold">Número de Identificación</span>
+                    <span class="text-sm font-medium font-mono">{{ $record->identification_number }}</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs text-base-content/60 uppercase font-semibold">Tipo de Persona</span>
+                    <span class="text-sm font-medium">{{ $record->person_type ?? 'N/A' }}</span>
+                </div>
+                <div class="flex flex-col col-span-2">
+                    <span class="text-xs text-base-content/60 uppercase font-semibold">Nombre o Razón Social</span>
+                    <span class="text-sm font-medium">{{ $record->name_of_the_evaluated }}</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs text-base-content/60 uppercase font-semibold">Contraparte</span>
+                    <span class="text-sm font-medium">{{ $record->counterparty ?? 'N/A' }}</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs text-base-content/60 uppercase font-semibold">Ciudad</span>
+                    <span class="text-sm font-medium">{{ $record->city ?? 'N/A' }}</span>
+                </div>
+            </div>
         </div>
-    @endif
-    @if (!empty(trim($record->operador_to_customer_comment)) && $record->status === 'Rechazada')
-        <div style="border: 1px solid #ccc; border-radius: 8px; padding: 10px;">
-            <p>
-                <b>Motivo del Rechazo:</b> <br>{{ $record->operador_to_customer_comment }}<br>
-            </p>
+    </div>
+    {{-- Observaciones --}}
+    @if (!empty(trim($record->customer_comment)) && $record->status === 'Pendiente')
+        <div class="alert alert-info shadow-md py-2">
+            <div class="flex items-start gap-2">
+                <x-heroicon-o-information-circle class="h-5 w-5 flex-shrink-0 mt-0.5" />
+                <div class="flex-1 min-w-0">
+                    <h3 class="font-bold text-sm">Observaciones del Cliente</h3>
+                    <div class="text-xs leading-relaxed">{{ $record->customer_comment }}</div>
+                </div>
+            </div>
         </div>
     @endif
 
-    @if (!empty($record->members))
-        <div class="divider"></div>
-        <div class="grid grid-cols-2 gap-2 py-2">
-            <b>Miembros</b><br>
-            @foreach ($record->members as $member)
-                <div>
-                    <b>Nombre:</b> {{ $member['name'] }}<br>
-                    <b>Tipo de Documento:</b> {{ $member['type_document'] }}<br>
-                    <b>Número de Identificación:</b> {{ $member['identification_number'] }}<br>
-                    <b>Rol:</b> {{ $member['role'] }}<br>
+    {{-- Motivo de Rechazo --}}
+    @if (!empty(trim($record->operador_to_customer_comment)) && $record->status === 'Rechazada')
+        <div class="alert alert-error shadow-md py-2">
+            <div class="flex items-start gap-2">
+                <x-heroicon-o-x-circle class="h-5 w-5 flex-shrink-0 mt-0.5" />
+                <div class="flex-1 min-w-0">
+                    <h3 class="font-bold text-sm">Motivo del Rechazo</h3>
+                    <div class="text-xs leading-relaxed">{{ $record->operador_to_customer_comment }}</div>
                 </div>
-            @endforeach
+            </div>
         </div>
     @endif
-    <div class="divider"></div>
+
+    {{-- Miembros Adicionales --}}
+    @if (!empty($record->members))
+        <div class="card bg-base-100 shadow-md">
+            <div class="card-body p-4">
+                <h4 class="card-title text-base flex items-center gap-2 mb-3">
+                    <x-heroicon-o-user-group class="h-4 w-4 text-secondary" />
+                    Miembros Adicionales
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                    @foreach ($record->members as $member)
+                        <div class="border border-base-300 rounded-lg p-3 hover:shadow-md transition-shadow">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="badge badge-secondary badge-xs">{{ $member['role'] ?? 'N/A' }}</div>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-xs text-base-content/60 uppercase font-semibold">Nombre</span>
+                                    <span class="text-xs font-medium">{{ $member['name'] ?? 'N/A' }}</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-xs text-base-content/60 uppercase font-semibold">Tipo</span>
+                                    <span class="text-xs font-medium">{{ $member['type_document'] ?? 'N/A' }}</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-xs text-base-content/60 uppercase font-semibold">Identificación</span>
+                                    <span class="text-xs font-medium font-mono">{{ $member['identification_number'] ?? 'N/A' }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    @endif
+    {{-- Archivos Adjuntos --}}
     @if (is_array($record?->formats))
-        <h3 class="font-bold text-lg">Archivos Adjuntos</h3>
-        <ul class="mt-4">
+        <div class="card bg-base-100 shadow-md">
+            <div class="card-body p-4">
+                <h4 class="card-title text-base flex items-center gap-2 mb-3">
+                    <x-heroicon-o-paper-clip class="h-4 w-4 text-accent" />
+                    Archivos Adjuntos
+                </h4>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-2">
             @php
                 $n_format = 1;
                 $labels = [
@@ -78,16 +148,16 @@
                     @if (is_array($files) && !empty($files))
                         @foreach ($files as $file)
                             <li>
-                                <a class="flex items-center mb-2"
+                                <a class="flex items-center justify-between p-2 rounded-lg hover:bg-base-200 transition-colors group"
                                     href="{{ route('ope.documents.formats', ['base64' => base64_encode($file)]) }}"
                                     target="_blank" rel="noopener noreferrer">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-red-500"
-                                        viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd"
-                                            d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 5.75V18a.75.75 0 00.75.75h8.5a.75.75 0 00.75-.75V9.75l-3.514 3.514a.75.75 0 01-1.06 0l-3.514-3.514z"
-                                            clip-rule="evenodd" />
-                                    </svg>
-                                    {{ $labels[$key] ?? ucfirst(str_replace('_', ' ', $key)) }}
+                                    <div class="flex items-center gap-2 flex-1 min-w-0">
+                                        <div class="bg-error/10 p-1.5 rounded-lg group-hover:bg-error/20 transition-colors flex-shrink-0">
+                                            <x-heroicon-o-document class="h-4 w-4 text-error" />
+                                        </div>
+                                        <span class="text-xs font-medium truncate">{{ $labels[$key] ?? ucfirst(str_replace('_', ' ', $key)) }}</span>
+                                    </div>
+                                    <x-heroicon-o-arrow-top-right-on-square class="h-3 w-3 text-base-content/40 group-hover:text-primary transition-colors flex-shrink-0" />
                                 </a>
                             </li>
                         @endforeach
@@ -96,21 +166,23 @@
             @else
                 @foreach ($record->user->company->formats as $format)
                     <li>
-                        <a class="flex items-center mb-2"
+                        <a class="flex items-center justify-between p-2 rounded-lg hover:bg-base-200 transition-colors group"
                             href="{{ route('ope.documents.formats', ['base64' => base64_encode($format)]) }}"
                             target="_blank" rel="noopener noreferrer">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-red-500"
-                                viewBox="0 0 20 20" fill="currentColor">
-                                <path fill-rule="evenodd"
-                                    d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 5.75V18a.75.75 0 00.75.75h8.5a.75.75 0 00.75-.75V9.75l-3.514 3.514a.75.75 0 01-1.06 0l-3.514-3.514z"
-                                    clip-rule="evenodd" />
-                            </svg>
-                            Formato-{{ $n_format }}
+                            <div class="flex items-center gap-2 flex-1 min-w-0">
+                                <div class="bg-error/10 p-1.5 rounded-lg group-hover:bg-error/20 transition-colors flex-shrink-0">
+                                    <x-heroicon-o-document class="h-4 w-4 text-error" />
+                                </div>
+                                <span class="text-xs font-medium">Formato-{{ $n_format }}</span>
+                            </div>
+                            <x-heroicon-o-arrow-top-right-on-square class="h-3 w-3 text-base-content/40 group-hover:text-primary transition-colors flex-shrink-0" />
                         </a>
                     </li>
                 @endforeach
             @endif
-        </ul>
+                </ul>
+            </div>
+        </div>
     @endif
 
 </div>
