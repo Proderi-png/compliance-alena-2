@@ -6,188 +6,312 @@
     <title>Acta de Reunión - {{ $mettingDocument->code }}</title>
     <style>
         @page {
-            margin: 2cm;
+            size: A4;
+            margin: 200px 50px 120px 50px;
         }
+
         body {
             font-family: 'DejaVu Sans', Arial, sans-serif;
             font-size: 9pt;
-            line-height: 1.4;
+            line-height: 1.2;
             color: #333;
+            margin: 0;
+            padding: 0;
         }
+
+        /* Header fijo en todas las páginas */
         .header {
-            text-align: center;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #003E72;
-            padding-bottom: 15px;
+            position: fixed;
+            top: -180px;
+            left: 0;
+            right: 0;
+            height: 160px;
+            background: white;
+            padding: 15px 50px 15px 50px;
+            z-index: 1000;
         }
+
         .header-logo {
             text-align: center;
-            margin-bottom: 15px;
+            margin-bottom: 8px;
         }
+
         .header-logo img {
-            max-width: 250px;
+            max-width: 200px;
             height: auto;
         }
+
+        .header-title {
+            text-align: center;
+        }
+
         .header h1 {
             color: #003E72;
-            font-size: 18pt;
-            margin: 0 0 8px 0;
+            font-size: 16pt;
+            margin: 0 0 4px 0;
+            font-weight: bold;
         }
+
         .header h2 {
             color: #64748b;
-            font-size: 12pt;
-            margin: 0;
+            font-size: 10pt;
+            margin: 0 0 4px 0;
             font-weight: normal;
         }
+
+        .header-code {
+            text-align: center;
+            margin: 4px 0 12px 0;
+            font-size: 8pt;
+            color: #64748b;
+        }
+
+        /* Línea separadora del header */
+        .header-separator {
+            position: fixed;
+            top: -20px;
+            left: 50px;
+            right: 50px;
+            height: 0;
+            border-top: 2px solid #003E72;
+            z-index: 999;
+        }
+
+        /* Footer fijo en todas las páginas */
+        .footer {
+            position: fixed;
+            bottom: -100px;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: white;
+            border-top: 2px solid #003E72;
+            padding: 12px 50px;
+            font-size: 7pt;
+            color: #64748b;
+            text-align: center;
+        }
+
+        .footer-content {
+            margin-top: 5px;
+        }
+
+        .footer-line {
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        /* Numeración de páginas */
+        .page-number {
+            font-size: 7pt;
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        /* Contenido principal */
+        .content {
+            margin-top: 20px;
+        }
+
         .section {
-            margin: 15px 0;
+            margin: 10px 0;
             page-break-inside: avoid;
         }
+
         .section-title {
             color: #003E72;
-            font-size: 11pt;
+            font-size: 10pt;
             font-weight: bold;
-            margin: 15px 0 10px 0;
-            padding-bottom: 5px;
+            margin: 10px 0 6px 0;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #e5e7eb;
+            page-break-after: avoid;
         }
+
         .info-box {
             border: 1px solid #003E72;
-            border-radius: 12px;
-            padding: 12px;
-            margin: 10px 0;
+            border-radius: 8px;
+            padding: 8px;
+            margin: 6px 0;
             background-color: #f8f9fa;
             page-break-inside: avoid;
         }
+
         .info-grid {
             display: table;
             width: 100%;
             margin: 0;
         }
+
         .info-row {
             display: table-row;
         }
+
         .info-label {
             display: table-cell;
             font-weight: bold;
-            padding: 5px 12px 5px 0;
-            width: 160px;
+            padding: 3px 12px 3px 0;
+            width: 150px;
             vertical-align: top;
-            font-size: 8.5pt;
+            font-size: 8pt;
             color: #003E72;
         }
+
         .info-value {
             display: table-cell;
-            padding: 5px 0;
+            padding: 3px 0;
             vertical-align: top;
-            font-size: 8.5pt;
+            font-size: 8pt;
         }
+
         .content-box {
             border: 1px solid #003E72;
-            border-radius: 12px;
+            border-radius: 8px;
             background-color: #f8f9fa;
-            padding: 12px;
-            margin: 10px 0;
+            padding: 8px;
+            margin: 6px 0;
             white-space: pre-wrap;
             word-wrap: break-word;
-            font-size: 8.5pt;
-            line-height: 1.5;
+            font-size: 8pt;
+            line-height: 1.3;
         }
+
         .signatures-section {
-            margin-top: 25px;
-            page-break-before: auto;
+            margin-top: 15px;
+            page-break-before: always;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 15px 0;
+            margin: 10px 0;
         }
+
         table th {
             background-color: #003E72;
             color: white;
-            padding: 8px 6px;
+            padding: 5px 4px;
             text-align: left;
-            font-size: 8pt;
-        }
-        table td {
-            padding: 6px;
-            border-bottom: 1px solid #e5e7eb;
             font-size: 7.5pt;
         }
+
+        table td {
+            padding: 4px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 7pt;
+            line-height: 1.2;
+        }
+
         table tr:nth-child(even) {
             background-color: #f8f9fa;
         }
+
         .signature-box {
             border: 1px solid #003E72;
-            border-radius: 12px;
-            padding: 12px;
-            margin: 15px 0 8px 0;
+            border-radius: 8px;
+            padding: 8px;
+            margin: 8px 0 5px 0;
             text-align: center;
             page-break-inside: avoid;
         }
+
+        /* Clase para salto de página cada 4 firmas */
+        .page-break-before {
+            page-break-before: always !important;
+        }
+
         .signature-line {
             border-top: 1.5px solid #003E72;
-            margin: 30px auto 8px auto;
-            width: 220px;
+            margin: 20px auto 5px auto;
+            width: 200px;
         }
+
         .signature-name {
             font-weight: bold;
-            font-size: 10pt;
-            margin: 4px 0;
-        }
-        .signature-info {
-            font-size: 7.5pt;
-            color: #64748b;
+            font-size: 9pt;
             margin: 2px 0;
+            line-height: 1.2;
         }
-        .status-badge {
-            padding: 3px 10px;
-            border-radius: 10px;
+
+        .signature-info {
             font-size: 7pt;
+            color: #64748b;
+            margin: 1px 0;
+            line-height: 1.2;
+        }
+
+        .status-badge {
+            padding: 2px 7px;
+            border-radius: 8px;
+            font-size: 6.5pt;
             font-weight: bold;
             display: inline-block;
         }
+
         .status-approved {
             background-color: #10b981;
             color: white;
         }
+
         .status-rejected {
             background-color: #ef4444;
             color: white;
         }
-        .footer {
-            margin-top: 30px;
-            padding-top: 15px;
-            border-top: 1px solid #e5e7eb;
-            font-size: 7pt;
-            color: #64748b;
-            text-align: center;
-        }
+
         .completion-badge {
             background-color: #10b981;
             color: white;
-            padding: 8px 15px;
+            padding: 5px 10px;
             border-radius: 6px;
             text-align: center;
-            font-size: 10pt;
+            font-size: 9pt;
             font-weight: bold;
-            margin: 15px 0;
+            margin: 8px 0;
         }
     </style>
 </head>
 <body>
-    {{-- Logo en el encabezado --}}
-    <div class="header-logo">
-        <img src="{{ public_path('img/LOGO PRODERI CON SLOGAN.png') }}" alt="PRODERI Logo">
+    {{-- Header fijo --}}
+    <div class="header">
+        <div class="header-logo">
+            <img src="{{ public_path('img/LOGO PRODERI CON SLOGAN.png') }}" alt="PRODERI Logo">
+        </div>
+        <div class="header-title">
+            <h1>ACTA DE REUNIÓN</h1>
+            <h2>{{ $mettingDocument->name }}</h2>
+            <div class="header-code">
+                Código: <strong>{{ $mettingDocument->code }}</strong>
+            </div>
+        </div>
     </div>
 
-    {{-- Encabezado --}}
-    <div class="header">
-        <h1>ACTA DE REUNIÓN</h1>
-        <h2>{{ $mettingDocument->name }}</h2>
-        <p style="margin: 8px 0 0 0; font-size: 8.5pt; color: #64748b;">
-            Código: <strong>{{ $mettingDocument->code }}</strong>
-        </p>
+    {{-- Línea separadora del header --}}
+    <div class="header-separator"></div>
+
+    {{-- Footer fijo --}}
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-line">Documento generado automáticamente por el Sistema de Gestión de Actas</div>
+            <div>© {{ date('Y') }} PRODERI S.A.S. - Todos los derechos reservados</div>
+            <div>Este documento contiene información confidencial y está protegido por las leyes de propiedad intelectual</div>
+        </div>
     </div>
+
+    <script type="text/php">
+        if (isset($pdf)) {
+            $text = "Página {PAGE_NUM} de {PAGE_COUNT}";
+            $size = 7;
+            $font = $fontMetrics->getFont("DejaVu Sans");
+            $width = $fontMetrics->get_text_width($text, $font, $size);
+            $pageWidth = $pdf->get_width();
+            $x = ($pageWidth - $width) / 2;
+            $y = $pdf->get_height() - 105;
+            $pdf->page_text($x, $y, $text, $font, $size, array(0.4, 0.45, 0.53));
+        }
+    </script>
+
+    {{-- Contenido principal --}}
+    <div class="content">
 
     {{-- Badge de completado --}}
     @if($mettingDocument->status_id == 3)
@@ -198,7 +322,7 @@
 
     {{-- 1. INFORMACIÓN GENERAL --}}
     <div class="section">
-        <div class="section-title">• INFORMACIÓN GENERAL</div>
+        <div class="section-title">1. INFORMACIÓN GENERAL</div>
         <div class="info-box">
             <div class="info-grid">
                 <div class="info-row">
@@ -236,7 +360,7 @@
     {{-- 2. OBJETIVO --}}
     @if($mettingDocument->objective)
     <div class="section">
-        <div class="section-title">• OBJETIVO</div>
+        <div class="section-title">2. OBJETIVO</div>
         <div class="content-box">{{ $mettingDocument->objective }}</div>
     </div>
     @endif
@@ -244,7 +368,7 @@
     {{-- 3. AGENDA / CRONOGRAMA DE TRABAJO --}}
     @if($mettingDocument->work_schedule)
     <div class="section">
-        <div class="section-title">• AGENDA / CRONOGRAMA DE TRABAJO</div>
+        <div class="section-title">3. AGENDA / CRONOGRAMA DE TRABAJO</div>
         <div class="content-box">{{ $mettingDocument->work_schedule }}</div>
     </div>
     @endif
@@ -252,7 +376,7 @@
     {{-- 4. ACTIVIDADES REALIZADAS --}}
     @if($mettingDocument->performed_activities)
     <div class="section">
-        <div class="section-title">• ACTIVIDADES REALIZADAS</div>
+        <div class="section-title">4. ACTIVIDADES REALIZADAS</div>
         <div class="content-box">{{ $mettingDocument->performed_activities }}</div>
     </div>
     @endif
@@ -260,31 +384,31 @@
     {{-- 5. CONCLUSIONES Y COMPROMISOS --}}
     @if($mettingDocument->conclusions_and_commitments)
     <div class="section">
-        <div class="section-title">• CONCLUSIONES Y COMPROMISOS</div>
+        <div class="section-title">5. CONCLUSIONES Y COMPROMISOS</div>
         <div class="content-box">{{ $mettingDocument->conclusions_and_commitments }}</div>
     </div>
     @endif
 
     {{-- 6. PARTICIPANTES Y FIRMAS --}}
     <div class="signatures-section">
-        <div class="section-title">• PARTICIPANTES Y FIRMAS</div>
+        <div class="section-title">6. PARTICIPANTES Y FIRMAS</div>
 
-        <p style="margin: 8px 0; font-size: 8.5pt;">
+        <p style="margin: 6px 0; font-size: 8pt;">
             Los siguientes participantes han intervenido en esta reunión:
         </p>
 
         @foreach ($mettingDocument->assistants as $index => $assistant)
-        <div class="signature-box">
+        <div class="signature-box{{ ($index > 0 && $index % 4 == 0) ? ' page-break-before' : '' }}">
             <div class="signature-name">{{ $assistant->fullname }}</div>
             <div class="signature-info">{{ $assistant->position ?? 'N/A' }}</div>
             <div class="signature-info">{{ $assistant->email }}</div>
 
             @if ($assistant->pivot->approved === 1)
                 <div class="signature-line"></div>
-                <div style="margin-top: 10px;">
+                <div style="margin-top: 8px;">
                     <span class="status-badge status-approved">✓ FIRMADO DIGITALMENTE</span>
                 </div>
-                <div class="signature-info" style="margin-top: 8px;">
+                <div class="signature-info" style="margin-top: 6px;">
                     <strong>Fecha de firma:</strong>
                     {{ $assistant->pivot->approval_date ? \Carbon\Carbon::parse($assistant->pivot->approval_date)->format('d/m/Y H:i:s') : 'N/A' }}
                 </div>
@@ -293,26 +417,26 @@
                     <strong>Dispositivo:</strong> {{ $assistant->pivot->device ?? 'N/A' }}
                 </div>
                 @if($assistant->pivot->comment)
-                <div class="signature-info" style="margin-top: 5px; font-style: italic;">
+                <div class="signature-info" style="margin-top: 4px; font-style: italic;">
                     <strong>Comentario:</strong> "{{ $assistant->pivot->comment }}"
                 </div>
                 @endif
             @elseif($assistant->pivot->approved === 0)
-                <div style="margin-top: 10px;">
+                <div style="margin-top: 8px;">
                     <span class="status-badge status-rejected">✗ RECHAZADO</span>
                 </div>
-                <div class="signature-info" style="margin-top: 8px;">
+                <div class="signature-info" style="margin-top: 6px;">
                     <strong>Fecha de rechazo:</strong>
                     {{ $assistant->pivot->approval_date ? \Carbon\Carbon::parse($assistant->pivot->approval_date)->format('d/m/Y H:i:s') : 'N/A' }}
                 </div>
                 @if($assistant->pivot->comment)
-                <div class="signature-info" style="margin-top: 5px; font-style: italic;">
+                <div class="signature-info" style="margin-top: 4px; font-style: italic;">
                     <strong>Motivo:</strong> "{{ $assistant->pivot->comment }}"
                 </div>
                 @endif
             @else
                 <div class="signature-line" style="border-top: 1px dashed #0066cc; opacity: 0.4;"></div>
-                <div style="margin-top: 10px; color: #94a3b8;">
+                <div style="margin-top: 8px; color: #94a3b8;">
                     <em>Firma pendiente</em>
                 </div>
             @endif
@@ -321,8 +445,8 @@
     </div>
 
     {{-- Información de Seguridad --}}
-    <div class="section" style="margin-top: 30px;">
-        <div class="section-title">• INFORMACIÓN DE SEGURIDAD Y AUTENTICIDAD</div>
+    <div class="section" style="margin-top: 20px;">
+        <div class="section-title">7. INFORMACIÓN DE SEGURIDAD Y AUTENTICIDAD</div>
         <div class="info-box">
             <div class="info-grid">
                 <div class="info-row">
@@ -345,13 +469,6 @@
         </div>
     </div>
 
-    {{-- Footer --}}
-    <div class="footer">
-        <p>
-            <strong>Documento generado automáticamente por el Sistema de Gestión de Actas</strong><br>
-            © {{ date('Y') }} PRODERI S.A.S. - Todos los derechos reservados<br>
-            Este documento contiene información confidencial y está protegido por las leyes de propiedad intelectual
-        </p>
-    </div>
+    </div> {{-- Fin del contenido --}}
 </body>
 </html>
