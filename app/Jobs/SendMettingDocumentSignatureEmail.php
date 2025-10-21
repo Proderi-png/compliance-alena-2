@@ -5,13 +5,16 @@ namespace App\Jobs;
 use App\Mail\MettingDocument\MettingDocumentSignatureRequest;
 use App\Models\MettingDocument\Assistant;
 use App\Models\MettingDocument\MettingDocument;
+use App\Jobs\DeletePreviewPDF;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class SendMettingDocumentSignatureEmail implements ShouldQueue
 {
@@ -32,16 +35,84 @@ class SendMettingDocumentSignatureEmail implements ShouldQueue
      */
     public function handle(): void
     {
-        // Generar un token único para este asistente y documento
-        $signatureToken = $this->generateSignatureToken();
+        try {
+            // Generar un token único para este asistente y documento
+            $signatureToken = $this->generateSignatureToken();
 
-        // Enviar el correo
-        Mail::to($this->assistant->email)
-            ->send(new MettingDocumentSignatureRequest(
-                $this->mettingDocument,
-                $this->assistant,
-                $signatureToken
-            ));
+            // Generar PDF de vista previa (sin firmas)
+            $previewPdfPath = $this->generatePreviewPdf();
+
+            // Enviar el correo con el PDF adjunto
+            Mail::to($this->assistant->email)
+                ->send(new MettingDocumentSignatureRequest(
+                    $this->mettingDocument,
+                    $this->assistant,
+                    $signatureToken,
+                    $previewPdfPath
+                ));
+
+            // Programar la eliminación del PDF de vista previa después de 2 minutos
+            // Esto asegura que el correo ya se haya enviado completamente
+            if ($previewPdfPath) {
+                DeletePreviewPDF::dispatch($previewPdfPath)
+                    ->delay(now()->addMinutes(2));
+
+                Log::info('Programada eliminación de PDF de vista previa en 2 minutos', [
+                    'path' => $previewPdfPath,
+                    'assistant' => $this->assistant->email
+                ]);
+            }
+
+        } catch (\Throwable $e) {
+            Log::error('Error al enviar solicitud de firma con PDF', [
+                'error' => $e->getMessage(),
+                'metting_document' => $this->mettingDocument->id,
+                'assistant' => $this->assistant->email
+            ]);
+            throw $e;
+        }
+    }
+
+    /**
+     * Generate preview PDF without signatures
+     */
+    private function generatePreviewPdf(): ?string
+    {
+        try {
+            // Generar el PDF de vista previa
+            $pdf = Pdf::loadView('pdf.metting-document-preview', [
+                'mettingDocument' => $this->mettingDocument
+            ]);
+            $pdf->setPaper('a4', 'portrait');
+
+            // Guardar el PDF temporalmente
+            $pdfFileName = 'preview_' . $this->mettingDocument->code . '_' . $this->assistant->id . '_' . time() . '.pdf';
+            $pdfPath = storage_path('app/pdfs/previews/' . $pdfFileName);
+
+            // Crear directorio si no existe
+            if (!file_exists(storage_path('app/pdfs/previews'))) {
+                mkdir(storage_path('app/pdfs/previews'), 0755, true);
+            }
+
+            // Guardar el PDF
+            $pdf->save($pdfPath);
+
+            Log::info('PDF de vista previa generado', [
+                'path' => $pdfPath,
+                'metting_document' => $this->mettingDocument->code,
+                'assistant' => $this->assistant->email
+            ]);
+
+            return $pdfPath;
+
+        } catch (\Throwable $e) {
+            Log::error('Error al generar PDF de vista previa', [
+                'error' => $e->getMessage(),
+                'metting_document' => $this->mettingDocument->id,
+                'assistant' => $this->assistant->email
+            ]);
+            return null; // Continuar sin PDF si falla
+        }
     }
 
     /**

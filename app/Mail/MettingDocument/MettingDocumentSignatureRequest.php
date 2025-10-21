@@ -5,13 +5,13 @@ namespace App\Mail\MettingDocument;
 use App\Models\MettingDocument\MettingDocument;
 use App\Models\MettingDocument\Assistant;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class MettingDocumentSignatureRequest extends Mailable implements ShouldQueue
+class MettingDocumentSignatureRequest extends Mailable
 {
     use Queueable, SerializesModels;
 
@@ -21,7 +21,8 @@ class MettingDocumentSignatureRequest extends Mailable implements ShouldQueue
     public function __construct(
         public MettingDocument $mettingDocument,
         public Assistant $assistant,
-        public string $signatureToken
+        public string $signatureToken,
+        public ?string $previewPdfPath = null
     ) {
         //
     }
@@ -60,6 +61,15 @@ class MettingDocumentSignatureRequest extends Mailable implements ShouldQueue
      */
     public function attachments(): array
     {
-        return [];
+        $attachments = [];
+
+        // Adjuntar PDF de vista previa si está disponible
+        if ($this->previewPdfPath && file_exists($this->previewPdfPath)) {
+            $attachments[] = Attachment::fromPath($this->previewPdfPath)
+                ->as('Acta_Reunion_Vista_Previa_' . $this->mettingDocument->code . '.pdf')
+                ->withMime('application/pdf');
+        }
+
+        return $attachments;
     }
 }
