@@ -108,4 +108,12 @@ class AdminController extends Controller
     {
         return view('module.administrator.users.edit', compact('user_id'));
     }
+
+    /**
+     * MODULO ROLES Y PERMISOS
+     */
+    public function role_permissions()
+    {
+        return view('admin.roles.permissions');
+    }
 }

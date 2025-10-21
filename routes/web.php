@@ -178,6 +178,9 @@ Route::middleware(['auth'])
     Route::middleware(['can:operador.provider.index'])->get('/suppliers',[AdminController::class,'suppliers'])->name('admin.suppliers.index');
     Route::middleware(['can:operador.provider.create'])->get('/suppliers/create',[AdminController::class,'supplier_create'])->name('admin.suppliers.create');
     Route::middleware(['can:operador.provider.edit'])->get('/suppliers/{id}/edit',[AdminController::class,'supplier_edit'])->name('admin.suppliers.edit');
+
+    // Gestión de Roles y Permisos
+    Route::middleware(['can:root'])->get('/roles/permissions',[AdminController::class,'role_permissions'])->name('admin.roles.permissions');
 });
 
 

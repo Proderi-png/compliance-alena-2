@@ -187,6 +187,14 @@
                         </x-nav-link>
                     </li>
                 @endcan
+
+                @can('root')
+                    <li>
+                        <x-nav-link :href="route('admin.roles.permissions')" :active="request()->routeIs('admin.roles.permissions')" class="flex gap-4">
+                            <span class="flex-1">{{ __('Roles y Permisos') }}</span>
+                        </x-nav-link>
+                    </li>
+                @endcan
             </x-nav-collapsible>
         @endcanany
     </ul>
