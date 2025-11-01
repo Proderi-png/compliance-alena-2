@@ -73,48 +73,52 @@
 
                         </div>
 
-                        <div x-data>
+                        <div x-data="{ openDropdown: @entangle('openSearch') }">
                             <x-forms.form-group class="sm:grid-cols-3">
                                 <x-forms.form-control class="relative">
                                     <x-forms.label for="search" title="Buscar asistente" />
                                     <span id="assistant-message-added" class="text-xs text-info hidden"></span>
-                                    <label class="input-group">
-
-                                        <span class="bg-gray-100 border border-r-0">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-                                                viewBox="0 0 24 24" stroke="currentColor">
+                                    <div class="flex items-center">
+                                        <span class="px-3 py-2 h-12 flex items-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500"
+                                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                                             </svg>
                                         </span>
-
                                         <input type="text" id="search" placeholder="Buscar por nombre o correo"
-                                            class="input input-bordered w-full" wire:model.debounce.300ms="search"
-                                            autocomplete="zmxncbv">
-                                    </label>
-                                    <div class="absolute w-full hidden z-40" :class="{ 'hidden': !$wire.openSearch }"
-                                        @click.away="$wire.search = '';">
+                                            class="input input-bordered w-full rounded-l-none border-l-0"
+                                            wire:model.live.debounce.300ms="search" autocomplete="off">
+                                    </div>
+                                    <div class="absolute w-full z-40 mt-1" x-show="openDropdown"
+                                        @click.away="openDropdown = false; $wire.search = ''; $wire.openSearch = false;"
+                                        x-transition>
 
-                                        <ul class="menu bg-base-100 p-2 rounded-box w-full border-lg shadow">
+                                        <ul
+                                            class="menu bg-base-100 p-2 rounded-box w-full border shadow-lg max-h-96 overflow-y-auto">
                                             <li class="menu-title pb-2">
                                                 <span class="text-sm">
                                                     Seleccione un asistente o
-                                                    <a id="btn-add-input" wire:click="addInput" wire:target="addInput"
-                                                        class="link">cree uno</a>
+                                                    <a wire:click="addInput(); openDropdown = false; $wire.search = ''; $wire.openSearch = false;"
+                                                        class="link cursor-pointer">cree uno</a>
                                                 </span>
                                             </li>
                                             @forelse ($searchAssistants as $assistant)
                                                 <li class="hover-bordered border-t rounded-lg">
-                                                    <a class="flex flex-col gap-1 text-sm"
-                                                        wire:click="addInputFromSearch('{{ $assistant->id }}', '{{ $assistant->fullname }}', '{{ $assistant->position }}', '{{ $assistant->email }}')">
-                                                        <span class="text-left">{{ $assistant->fullname }}</span>
-                                                        <span>{{ $assistant->email }}</span>
+                                                    <a class="flex flex-col gap-1 text-sm cursor-pointer"
+                                                        wire:click="addInputFromSearch('{{ $assistant->id }}', '{{ $assistant->fullname }}', '{{ $assistant->position }}', '{{ $assistant->email }}'); openDropdown = false; $wire.search = ''; $wire.openSearch = false;">
+                                                        <span
+                                                            class="text-left font-semibold">{{ $assistant->fullname }}</span>
+                                                        <span
+                                                            class="text-xs text-gray-600">{{ $assistant->position }}</span>
+                                                        <span
+                                                            class="text-xs text-gray-500">{{ $assistant->email }}</span>
                                                     </a>
                                                 </li>
                                             @empty
                                                 <li>
-                                                    <p class="text-sm font-semibold pointer-events-none">
-                                                        Ningun registro coincidente.
+                                                    <p class="text-sm font-semibold pointer-events-none text-gray-500">
+                                                        Ningún registro coincidente.
                                                     </p>
                                                 </li>
                                             @endforelse

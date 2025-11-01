@@ -36,18 +36,18 @@ class ListMettingDocuments extends Component implements HasTable, HasForms
     public function deleteMettingDocument($code)
     {
         $mettingDocument = MettingDocument::where('code', $code)->first();
-        
+
         if ($mettingDocument) {
             $actaName = $mettingDocument->name;
-            
+
             // El evento deleting() del modelo se encargará de eliminar las relaciones
             $mettingDocument->delete();
-            
+
             session()->flash('success', "Acta '{$actaName}' eliminada correctamente junto con todas sus relaciones.");
         } else {
             session()->flash('error', 'Acta de reunión no encontrada.');
         }
-        
+
         return redirect()->route('metting-documents.index');
     }
 
@@ -93,7 +93,8 @@ class ListMettingDocuments extends Component implements HasTable, HasForms
                 ->icon('heroicon-o-pencil-square')
                 ->color('primary')
                 ->url(fn(MettingDocument $record): string => route('metting-documents.edit', ['code' => $record->code]))
-                ->tooltip('Editar acta de reunión'),
+                ->tooltip('Editar acta de reunión')
+                ->visible(fn(): bool => Auth::user()->can('empleados.actas.edit')),
             Action::make('delete')
                 ->requiresConfirmation()
                 ->tooltip('Borrar acta de reunión')
@@ -101,6 +102,7 @@ class ListMettingDocuments extends Component implements HasTable, HasForms
                 ->label('Borrar')
                 ->color('danger')
                 ->action(fn(MettingDocument $record) => $this->deleteMettingDocument($record->code))
+                ->visible(fn(): bool => Auth::user()->can('empleados.actas.delete'))
             ])
             ->button()
             ->label('Acciones')
