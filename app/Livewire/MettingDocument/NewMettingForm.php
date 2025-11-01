@@ -81,6 +81,11 @@ class NewMettingForm extends Component
                 'msg' => 'No se permiten asistentes duplicados <i class="fa-solid fa-xmark"></i>'
             ]);
         }
+
+        // Resetear búsqueda y cerrar dropdown
+        $this->search = '';
+        $this->openSearch = false;
+        $this->searchAssistants = [];
     }
 
     /**

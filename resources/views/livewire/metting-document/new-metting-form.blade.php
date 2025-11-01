@@ -22,8 +22,8 @@
 
                                 <x-forms.form-control>
                                     <x-forms.label for="name" title="Nombre de acta" required />
-                                    <x-forms.input type="text" id="name" wire:model.defer="name" required autofocus
-                                        autocomplete="zmxncbv" />
+                                    <x-forms.input type="text" id="name" wire:model.defer="name" required
+                                        autofocus autocomplete="zmxncbv" />
                                     <x-forms.error input="name" />
                                 </x-forms.form-control>
 
@@ -42,7 +42,8 @@
 
                                 <x-forms.form-control>
                                     <x-forms.label for="date" title="Fecha" required />
-                                    <x-forms.input id="date" name="date" type="date" wire:model.defer="date" required />
+                                    <x-forms.input id="date" name="date" type="date" wire:model.defer="date"
+                                        required />
                                     <x-forms.error input="date" />
                                 </x-forms.form-control>
 
@@ -55,8 +56,8 @@
 
                                 <x-forms.form-control>
                                     <x-forms.label for="date_end" title="Hora fin" required />
-                                    <x-forms.input id="date_end" name="date_end" type="time" wire:model.defer="date_end"
-                                        required />
+                                    <x-forms.input id="date_end" name="date_end" type="time"
+                                        wire:model.defer="date_end" required />
                                     <x-forms.error input="date_end" />
                                 </x-forms.form-control>
 
@@ -73,48 +74,53 @@
 
                         </div>
 
-                        <div x-data>
+                        <div x-data="{ openDropdown: @entangle('openSearch') }">
                             <x-forms.form-group class="sm:grid-cols-3">
                                 <x-forms.form-control class="relative">
                                     <x-forms.label for="search" title="Buscar asistente" />
                                     <span id="assistant-message-added" class="text-xs text-info hidden"></span>
-                                    <label class="input-group">
-
-                                        <span class="bg-gray-100 border border-r-0">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-                                                viewBox="0 0 24 24" stroke="currentColor">
+                                    <div class="flex items-center">
+                                        <span
+                                            class="px-3 py-2 h-12 flex items-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500"
+                                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                                             </svg>
                                         </span>
-
                                         <input type="text" id="search" placeholder="Buscar por nombre o correo"
-                                            class="input input-bordered w-full" wire:model.debounce.300ms="search"
-                                            autocomplete="zmxncbv">
-                                    </label>
-                                    <div class="absolute w-full hidden z-40" :class="{ 'hidden': !$wire.openSearch }"
-                                        @click.away="$wire.search = '';">
+                                            class="input input-bordered w-full rounded-l-none border-l-0"
+                                            wire:model.live.debounce.300ms="search" autocomplete="off">
+                                    </div>
+                                    <div class="absolute w-full z-40 mt-1" x-show="openDropdown"
+                                        @click.away="openDropdown = false; $wire.search = ''; $wire.openSearch = false;"
+                                        x-transition>
 
-                                        <ul class="menu bg-base-100 p-2 rounded-box w-full border-lg shadow">
+                                        <ul
+                                            class="menu bg-base-100 p-2 rounded-box w-full border shadow-lg max-h-96 overflow-y-auto">
                                             <li class="menu-title pb-2">
                                                 <span class="text-sm">
                                                     Seleccione un asistente o
-                                                    <a id="btn-add-input" wire:click="addInput" wire:target="addInput"
-                                                        class="link">cree uno</a>
+                                                    <a wire:click="addInput(); openDropdown = false; $wire.search = ''; $wire.openSearch = false;"
+                                                        class="link cursor-pointer">cree uno</a>
                                                 </span>
                                             </li>
                                             @forelse ($searchAssistants as $assistant)
                                                 <li class="hover-bordered border-t rounded-lg">
-                                                    <a class="flex flex-col gap-1 text-sm"
-                                                        wire:click="addInputFromSearch('{{ $assistant->id }}', '{{ $assistant->fullname }}', '{{ $assistant->position }}', '{{ $assistant->email }}')">
-                                                        <span class="text-left">{{ $assistant->fullname }}</span>
-                                                        <span>{{ $assistant->email }}</span>
+                                                    <a class="flex flex-col gap-1 text-sm cursor-pointer"
+                                                        wire:click="addInputFromSearch('{{ $assistant->id }}', '{{ $assistant->fullname }}', '{{ $assistant->position }}', '{{ $assistant->email }}'); openDropdown = false; $wire.search = ''; $wire.openSearch = false;">
+                                                        <span
+                                                            class="text-left font-semibold">{{ $assistant->fullname }}</span>
+                                                        <span
+                                                            class="text-xs text-gray-600">{{ $assistant->position }}</span>
+                                                        <span
+                                                            class="text-xs text-gray-500">{{ $assistant->email }}</span>
                                                     </a>
                                                 </li>
                                             @empty
                                                 <li>
-                                                    <p class="text-sm font-semibold pointer-events-none">
-                                                        Ningun registro coincidente.
+                                                    <p class="text-sm font-semibold pointer-events-none text-gray-500">
+                                                        Ningún registro coincidente.
                                                     </p>
                                                 </li>
                                             @endforelse
@@ -149,8 +155,8 @@
                                 <x-forms.form-group class="sm:grid-cols-4">
                                     {{-- Campo nombre completo --}}
                                     <x-forms.form-control>
-                                        <x-forms.label for="input_{{ $key }}_fullname" title="Nombre completo"
-                                            required />
+                                        <x-forms.label for="input_{{ $key }}_fullname"
+                                            title="Nombre completo" required />
                                         <x-forms.input type="text" id="input_{{ $key }}_fullname"
                                             wire:model.defer="inputs.{{ $key }}.fullname" required
                                             autocomplete="zmxncbv" />
@@ -199,8 +205,8 @@
                         @endforeach
 
                         <div class="col-span-full">
-                            <x-forms.button type="button" id="btn-add-input" class="btn-xs"
-                                wire:click="addInput" wire:target="addInput">
+                            <x-forms.button type="button" id="btn-add-input" class="btn-xs" wire:click="addInput"
+                                wire:target="addInput">
                                 <span>Agregar otro campo</span>
                             </x-forms.button>
                         </div>
@@ -228,7 +234,8 @@
 
                                 {{-- Campo actividades realizadas --}}
                                 <x-forms.form-control>
-                                    <x-forms.label for="performed_activities" title="Actividades realizadas" required />
+                                    <x-forms.label for="performed_activities" title="Actividades realizadas"
+                                        required />
                                     <x-forms.textarea id="performed_activities" name="performed_activities"
                                         wire:model.defer="performed_activities" required />
                                     <x-forms.error input="performed_activities" />
@@ -236,8 +243,8 @@
 
                                 {{-- Campo conclusiones y compromisos --}}
                                 <x-forms.form-control>
-                                    <x-forms.label for="conclusions_and_commitments" title="Conclusiones y compromisos"
-                                        required />
+                                    <x-forms.label for="conclusions_and_commitments"
+                                        title="Conclusiones y compromisos" required />
                                     <x-forms.textarea id="conclusions_and_commitments"
                                         name="conclusions_and_commitments"
                                         wire:model.defer="conclusions_and_commitments" required />
@@ -257,7 +264,7 @@
                     <span wire:loading.remove wire:target="submit">{{ __('Crear Nueva Acta') }}</span>
                     <span wire:loading wire:target="submit">Cargando</span>
                 </x-forms.button>
-                 <a href="{{ route('metting-documents.index') }}" class="btn btn-info">
+                <a href="{{ route('metting-documents.index') }}" class="btn btn-info">
                     <span>{{ __('Cancelar') }}</span>
                 </a>
             </div>

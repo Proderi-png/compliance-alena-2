@@ -77,6 +77,13 @@ class RoleSeeder extends Seeder
             'description'   => 'Administrativo del sistema'
         ]);
 
+        $roleEmpleados = Role::create([
+            'uuid'          => Str::uuid(),
+            'name'          => 'Empleados',
+            'title'         => 'Empleados',
+            'description'   => 'Empleados con acceso a gestión de actas'
+        ]);
+
 
         //contador
         Permission::create([
@@ -296,6 +303,43 @@ class RoleSeeder extends Seeder
             'category'      => 'Modulo',
             'subcategory'   => 'Estadisticas'
         ])->assignRole([$roleCliente, $roleStandard,$roleAdmin,$roleOperador,$roleRoot,$roleGerencia,$rolecumplimiento]);
+
+        // Permisos para el rol Empleados - Gestión de Actas
+        Permission::create([
+            'uuid'          => Str::uuid(),
+            'name'          => 'empleados.actas.index',
+            'title'         => 'Ver actas',
+            'description'   => 'Permiso para ver las actas de reunión',
+            'category'      => 'Empleados',
+            'subcategory'   => 'Actas'
+        ])->assignRole($roleEmpleados);
+
+        Permission::create([
+            'uuid'          => Str::uuid(),
+            'name'          => 'empleados.actas.create',
+            'title'         => 'Crear actas',
+            'description'   => 'Permiso para crear actas de reunión',
+            'category'      => 'Empleados',
+            'subcategory'   => 'Actas'
+        ])->assignRole($roleEmpleados);
+
+        Permission::create([
+            'uuid'          => Str::uuid(),
+            'name'          => 'empleados.actas.edit',
+            'title'         => 'Editar actas',
+            'description'   => 'Permiso para editar sus propias actas de reunión',
+            'category'      => 'Empleados',
+            'subcategory'   => 'Actas'
+        ])->assignRole($roleEmpleados);
+
+        Permission::create([
+            'uuid'          => Str::uuid(),
+            'name'          => 'empleados.actas.delete',
+            'title'         => 'Eliminar actas',
+            'description'   => 'Permiso para eliminar sus propias actas de reunión',
+            'category'      => 'Empleados',
+            'subcategory'   => 'Actas'
+        ])->assignRole($roleEmpleados);
 
     }
 }
