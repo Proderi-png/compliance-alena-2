@@ -47,6 +47,7 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
         "Admin" => 2,
         "Management" => 5,
         "Oficial de Cumplimiento" => 6,
+        "Empleados" => 7
 
     ];
 
