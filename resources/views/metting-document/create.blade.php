@@ -3,8 +3,7 @@
 
     <x-content.section>
 
-
-        <livewire:metting-document.new-metting-form />
+     <livewire:metting-document.new-metting-form />
 
     </x-content.section>
 

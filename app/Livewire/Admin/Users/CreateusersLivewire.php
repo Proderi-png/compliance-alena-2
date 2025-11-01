@@ -112,7 +112,8 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
                                     'Operador' => 'Operador',
                                     'Admin' => 'Administrador',
                                     'Management' => "Gerencia",
-                                    'Oficial de Cumplimiento' => "Oficial de Cumplimiento"
+                                    'Oficial de Cumplimiento' => "Oficial de Cumplimiento",
+                                    'Empleados' => 'Empleados'
                                 ]),
                             Select::make('status')
                                 ->label('Estado')

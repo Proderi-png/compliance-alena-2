@@ -36,7 +36,7 @@ class UsersLivewire extends Component implements HasForms, HasTable
     {
         return $table
             ->query(User::query()->with('profile')->whereHas('roles', function ($query) {
-                $query->whereIn('name', ['Operador', 'Root','Contador','Administrativo','Management','Oficial de Cumplimiento']);
+                $query->whereIn('name', ['Operador', 'Root','Contador','Administrativo','Management','Oficial de Cumplimiento', 'Empleados']);
             }))
             ->defaultSort('created_at', 'desc')
             ->columns([
