@@ -495,6 +495,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                     "required" => true,
                     "visible" => true
                 ],
+                "vixor_file" => [
+                    "required" => false,
+                    "visible" => true
+                ],
                 "other_file" => [
                     "required" => false,
                     "visible" => true
@@ -539,6 +543,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 ],
                 "credit_application_file" => [
                     "required" => true,
+                    "visible" => true
+                ],
+                "vixor_file" => [
+                    "required" => false,
                     "visible" => true
                 ],
                 "payment_slip_file" => [
