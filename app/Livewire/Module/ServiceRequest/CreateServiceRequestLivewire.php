@@ -54,6 +54,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
         'statement_income_file' => ['required' => false, 'visible' => true],
         'knowledge_format_file' => ['required' => true, 'visible' => true],
         'other_file' => ['required' => false, 'visible' => true],
+        'vixor_file' => ['required' => false, 'visible' => true],
     ];
 
     private const FILE_CONFIGS_NATURAL = [
@@ -61,6 +62,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
         'rut_file' => ['required' => true, 'visible' => true],
         'knowledge_format_file' => ['required' => true, 'visible' => true],
         'other_file' => ['required' => false, 'visible' => true],
+        'vixor_file' => ['required' => false, 'visible' => true],
     ];
 
     public $is_combo_services = false;
@@ -76,6 +78,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
     public $commercial_references_file = "";
     public $payment_slip_file = "";
     public $credit_application_file = "";
+    public $vixor_file = "";
     public $rut_file = "";
     public $Other = "";
     public $phone_1 = "";
@@ -1322,7 +1325,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 'knowledge_format_file' => $optional,
                 'credit_application_file' => $required,
                 'payment_slip_file' => $required,
-                'vixor_file' => $required,
+                'vixor_file' => $optional,
                 'other_file' => $optional
             ], $baseFiles),
         ];
