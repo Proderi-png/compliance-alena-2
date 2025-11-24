@@ -1265,7 +1265,8 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
             'knowledge_format_file',
             'other_file',
             'credit_application_file',
-            'payment_slip_file'
+            'payment_slip_file',
+            'vixor_file'
         ];
 
         $hidden = ['required' => false, 'visible' => false];
@@ -1313,6 +1314,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 'knowledge_format_file' => $required,
                 'credit_application_file' => $required,
                 'payment_slip_file' => $required,
+                'vixor_file' => $required,
                 'other_file' => $optional
             ], $baseFiles),
             'Juridica' => $this->fillHiddenFiles([
@@ -1320,6 +1322,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 'knowledge_format_file' => $optional,
                 'credit_application_file' => $required,
                 'payment_slip_file' => $required,
+                'vixor_file' => $required,
                 'other_file' => $optional
             ], $baseFiles),
         ];
@@ -1762,6 +1765,19 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->maxSize(20000)
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'payment_slip_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'payment_slip_file')['visible']),
+                                FileUpload::make('vixor_file')
+                                ->label('Archivo Vixor')
+                                ->helperText('Documento Generado en la Plataforma Vixor (máx. 20MB)')
+                                ->disk('local')
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('vixor_file-');
+                                })
+                                ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
+                                ->maxSize(20000)
+                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'vixor_file')['required'])
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'vixor_file')['visible']),
                             FileUpload::make('other_file')
                                 ->label('Otros Archivos')
                                 ->helperText('Cualquier documento adicional relevante para el proceso de verificación (máx. 20MB)')
@@ -1816,6 +1832,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
             'commercial_references_file',
             'identification_document_file',
             'shareholding_composition_file',
+            'vixor_file'
         ];
 
         $result = [];
