@@ -139,6 +139,7 @@
                     'knowledge_format_file' => 'Archivo de formato de conocimiento',
                     'credit_application_file' => 'Solicitud de Crédito',
                     'payment_slip_file' => 'Volante de pago',
+                    'vixor_file' => 'Archivo Vixor',
                     'other_file' => 'Otro archivo',
                 ];
             @endphp
