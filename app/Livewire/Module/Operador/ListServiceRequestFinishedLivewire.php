@@ -28,6 +28,7 @@ use Filament\Actions\StaticAction;
 
 use Illuminate\Support\Facades\Mail;
 use App\Mail\Operador\NotificationResultMail;
+use App\Mail\Operador\NotificationStatusProcessMail;
 use Filament\Forms\Get;
 
 use Filament\Forms\Components\FileUpload;
@@ -165,13 +166,13 @@ class ListServiceRequestFinishedLivewire extends Component implements HasForms, 
                             ->directory('ope-service-request')
                             ->maxFiles(10)
                             ->maxSize(50000),
-                            
+
                             TextInput::make('queries')
                             ->label('No. consulta')
                             ->required()
                             ->numeric()
                             ->reactive(),
-    
+
                             textarea::make('comments')
                                 ->label('observaciones'),
                         ];
@@ -196,9 +197,26 @@ class ListServiceRequestFinishedLivewire extends Component implements HasForms, 
                             'text'  => 'Informe enviado exitosamente.',
                             'icon'  => 'success'
                         ]);
-                
+
                         Mail::queue(new NotificationResultMail($record->code,$record,$data['queries']));
-                    })
+                    }),
+
+                    Action::make('reset')
+                        ->label('Devolver al Inicio')
+                        ->icon('heroicon-o-arrow-uturn-left')
+                        ->color('warning')
+                        ->requiresConfirmation()
+                        ->modalHeading('Devolver solicitud al estado inicial')
+                        ->modalDescription('¿Está seguro que desea devolver esta solicitud al estado inicial? Se reiniciarán todos los cambios.')
+                        ->action(function ($record) {
+                            $record->update([
+                                'status' => 'Pendiente',
+                                'user_operador_id' => null,
+                                'operador_to_customer_comment' => null,
+                            ]);
+                            Mail::queue(new NotificationStatusProcessMail($record->code, $record));
+                            session()->flash('success', 'Solicitud devuelta al estado inicial exitosamente.');
+                        }),
                 ])
             ]);
     }

@@ -137,6 +137,23 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
                             ['record' => $record],
                         ))->modalSubmitAction(false)->modalCancelAction(fn(StaticAction $action) => $action->label('Cerrar')),
 
+                    Action::make('reset')
+                        ->label('Devolver al Inicio')
+                        ->icon('heroicon-o-arrow-uturn-left')
+                        ->color('warning')
+                        ->requiresConfirmation()
+                        ->modalHeading('Devolver solicitud al estado inicial')
+                        ->modalDescription('¿Está seguro que desea devolver esta solicitud al estado inicial? Se reiniciarán todos los cambios.')
+                        ->action(function ($record) {
+                            $record->update([
+                                'status' => 'Pendiente',
+                                'user_operador_id' => null,
+                                'operador_to_customer_comment' => null,
+                            ]);
+                            Mail::queue(new NotificationStatusProcessMail($record->code, $record));
+                            session()->flash('success', 'Solicitud devuelta al estado inicial exitosamente.');
+                        }),
+
                     Action::make('cancel')
                         ->label('cancelar')
                         ->icon('heroicon-o-x-circle')
