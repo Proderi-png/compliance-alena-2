@@ -114,7 +114,7 @@
                 </x-nav-link>
             </li>
 
-            <li class="menu-title mt-4">
+            {{-- <li class="menu-title mt-4">
                 <span>{{ __('Reportes') }}</span>
             </li>
 
@@ -142,7 +142,7 @@
                     </span>
                     <span class="flex-1">{{ __('Generar Informes') }}</span>
                 </x-nav-link>
-            </li>
+            </li> --}}
         @endcan
 
         {{-- Menú específico para rol Empleados --}}
