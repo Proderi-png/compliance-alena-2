@@ -126,6 +126,7 @@ class NewMettingForm extends Component
         /**
          * Guardar registros en la tabla assistants.
          * Es necesario guardar el id de cada registro en un array, para luego hacer un attach entre assistants y metting_document
+         * Además, se valida si hay cambios en los datos existentes y se actualizan si es necesario
          */
         $assistantsIds = [];
         foreach ($this->inputs as $assistant) {
@@ -134,6 +135,22 @@ class NewMettingForm extends Component
             $existAssistant = Assistant::where('email', $assistant['email'])->first();
 
             if ($existAssistant !== null) {
+                // Validar si hay cambios en los datos del asistente
+                $hasChanges = false;
+
+                if ($existAssistant->fullname !== $assistant['fullname'] ||
+                    $existAssistant->position !== $assistant['position']) {
+                    $hasChanges = true;
+                }
+
+                // Si hay cambios, actualizar los datos
+                if ($hasChanges) {
+                    $existAssistant->update([
+                        'fullname' => $assistant['fullname'],
+                        'position' => $assistant['position'],
+                    ]);
+                }
+
                 array_push($assistantsIds, $existAssistant->id);
                 $mettingDocument->assistants()->attach($existAssistant->id, ['type' => $assistant['type']]);
             } else {
