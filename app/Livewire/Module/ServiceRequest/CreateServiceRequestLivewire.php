@@ -1385,14 +1385,14 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         ->reactive()
                         ->options(function () {
                             return Auth::user()->hasRole('Oficial de Cumplimiento')
-                                ? array('Debida Diligencia' => 'Debida Diligencia')
+                                ? array('Debida Diligencia' => 'Debida Diligencia', 'Debida Diligencia Intensificada'=>'Debida Diligencia Intensificada')
                                 : CompaniesService::pluckService(Auth::user()->company->id);
                         })
                         ->hint('Escoja los servicios necesarios, de forma individual.')
                         ->hintIcon('heroicon-s-information-circle')
 
                         ->required()
-                ])->hidden(),
+                ]),
             Fieldset::make('Información')
                 ->columns(2)
                 ->extraAttributes(['class' => 'bg-white'])
@@ -1412,6 +1412,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             fn(Get $get) =>
                             $this->validatesHidden([
                                 'Debida Diligencia',
+                                'Debida Diligencia Intensificada',
                             ], $get)
                         )
                         ->dehydrateStateUsing(function ($state) {
@@ -1446,6 +1447,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             fn(Get $get) =>
                             $this->validatesHidden([
                                 'Debida Diligencia',
+                                'Debida Diligencia Intensificada',
                             ], $get)
                         ),
                     TextInput::make('name_of_the_evaluated')
@@ -1457,6 +1459,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             fn(Get $get) =>
                             $this->validatesHidden([
                                 'Debida Diligencia',
+                                'Debida Diligencia Intensificada',
                             ], $get)
                         )
                         ->required()
@@ -1476,6 +1479,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             fn(Get $get) =>
                             $this->validatesHidden([
                                 'Debida Diligencia',
+                                'Debida Diligencia Intensificada',
                             ], $get)
                         )
                         ->reactive()
@@ -1491,7 +1495,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             'Accionista' => 'Accionista',
                             'Contratista' => 'Contratista',
                             'beneficiario' => 'beneficiario ',
-                            'Cliente DDI' => 'Cliente DDI',
                             'Saneamiento' => 'Saneamiento / Compra de Cartera',
                             'prepago de obligacion' => 'Prepago de Obligacion',
                             'Proveedor no Recurrente' => 'Proveedor no Recurrente',
@@ -1505,6 +1508,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             fn(Get $get) =>
                             $this->validatesHidden([
                                 'Debida Diligencia',
+                                'Debida Diligencia Intensificada',
                             ], $get)
                         )
                         ->reactive()
@@ -1532,6 +1536,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             fn(Get $get) =>
                             $this->validatesHidden([
                                 'Debida Diligencia',
+                                'Debida Diligencia Intensificada',
                             ], $get)
                         )
                         ->reactive()
@@ -1556,12 +1561,14 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                             fn(Get $get) =>
                             $this->validatesRequired([
                                 'Debida Diligencia',
+                                'Debida Diligencia Intensificada',
                             ], $get)
                         )
                         ->hidden(
                             fn(Get $get) =>
                             $this->validatesHidden([
                                 'Debida Diligencia',
+                                'Debida Diligencia Intensificada',
                             ], $get)
                         )
                         ->reactive()
