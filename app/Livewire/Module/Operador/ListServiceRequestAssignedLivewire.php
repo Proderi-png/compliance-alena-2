@@ -81,7 +81,8 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         }),
                     TextColumn::make('customer_comment')->label('Comentario del cliente')->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('operador_to_customer_comment')->label('Comentario del operador')->toggleable(isToggledHiddenByDefault: true),
-                    TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')
+                    TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('updated_at')->sortable()->dateTime()->label('Fecha de Actualización')->toggleable(isToggledHiddenByDefault: true),
                 ]
             )
             ->filters([

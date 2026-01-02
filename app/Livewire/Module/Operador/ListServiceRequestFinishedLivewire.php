@@ -111,7 +111,8 @@ class ListServiceRequestFinishedLivewire extends Component implements HasForms, 
                             ['record' => $record],
                         ))->modalSubmitAction(false)->modalCancelAction(fn (StaticAction $action) => $action->label('Cerrar')),
                     ),
-                    TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')
+                    TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud'),
+                    TextColumn::make('updated_at')->sortable()->dateTime()->label('Fecha de Actualización')->toggleable(isToggledHiddenByDefault: true),
                 ]
             )
             ->filters([
