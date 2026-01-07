@@ -1384,9 +1384,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         ->label('Tipo de servicio')
                         ->reactive()
                         ->options(function () {
-                            return Auth::user()->hasRole('Oficial de Cumplimiento')
-                                ? array('Debida Diligencia' => 'Debida Diligencia', 'Debida Diligencia Intensificada'=>'Debida Diligencia Intensificada')
-                                : CompaniesService::pluckService(Auth::user()->company->id);
+                            return Auth::user()->hasRole('Oficial de Cumplimiento') ? array('Debida Diligencia' => 'Debida Diligencia', 'Debida Diligencia Intensificada'=>'Debida Diligencia Intensificada'): CompaniesService::pluckService(Auth::user()->company->id);
                         })
                         ->hint('Escoja los servicios necesarios, de forma individual.')
                         ->hintIcon('heroicon-s-information-circle')

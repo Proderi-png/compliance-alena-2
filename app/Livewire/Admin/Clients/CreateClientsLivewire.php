@@ -365,14 +365,8 @@ class CreateClientsLivewire extends Component implements Forms\Contracts\HasForm
                                             ->reactive()
                                             ->required()
                                             ->options([
-                                                'Poligrafia' => 'Poligrafia',
-                                                'Estudio de seguridad' => 'Estudio de seguridad',
-                                                'Vetting' => 'Vetting',
                                                 'Debida Diligencia' => 'Debida Diligencia',
-                                                'Visita domiciliaria' => 'Visita domiciliaria',
-                                                'Estudio de confiabilidad' => 'Estudio de confiabilidad',
-                                                'Investigaciones' => 'Investigaciones',
-                                                'Análisis financiero' => 'Análisis financiero'
+                                                'Debida Diligencia Intencificadas'       => 'Debida Diligencia Intencificadas',
                                             ])
                                             ->disableOptionsWhenSelectedInSiblingRepeaterItems(),
 
