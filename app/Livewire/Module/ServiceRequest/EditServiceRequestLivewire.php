@@ -57,6 +57,9 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
     public $knowledge_format_file = "";
     public $bank_certification_file = "";
     public $commercial_references_file = "";
+    public $payment_slip_file = "";
+    public $credit_application_file = "";
+    public $vixor_file = "";
     public $rut_file = "";
     public $Other = "";
     public $identification_document_file = "";
@@ -1236,6 +1239,9 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
             'commercial_references_file' => $this->serviceRequest->formats['commercial_references_file'] ?? null,
             'bank_certification_file' => $this->serviceRequest->formats['bank_certification_file'] ?? null,
             'knowledge_format_file' => $this->serviceRequest->formats['knowledge_format_file'] ?? null,
+            'credit_application_file' => $this->serviceRequest->formats['credit_application_file'] ?? null,
+            'payment_slip_file' => $this->serviceRequest->formats['payment_slip_file'] ?? null,
+            'vixor_file' => $this->serviceRequest->formats['vixor_file'] ?? null,
             'other_file' => $this->serviceRequest->formats['other_file'] ?? null,
             'identification_document_file' => $this->serviceRequest->formats['identification_document_file'] ?? null,
             'rut_file' => $this->serviceRequest->formats['rut_file'] ?? null,
@@ -1261,7 +1267,8 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
             'knowledge_format_file',
             'other_file',
             'credit_application_file',
-            'payment_slip_file'
+            'payment_slip_file',
+            'vixor_file'
         ];
 
         $hidden = ['required' => false, 'visible' => false];
@@ -1286,8 +1293,28 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
             'other_file' => $optional,
         ];
 
+        // Configuración especial para Cliente con vixor_file
+        $clienteJuridica = [
+            'identification_document_file' => $required,
+            'rut_file' => $required,
+            'chamber_commerce_file' => $required,
+            'shareholding_composition_file' => $required,
+            'statement_income_file' => $optional,
+            'knowledge_format_file' => $required,
+            'vixor_file' => $optional,
+            'other_file' => $optional,
+        ];
+
+        $clienteNatural = [
+            'identification_document_file' => $required,
+            'rut_file' => $required,
+            'knowledge_format_file' => $required,
+            'vixor_file' => $optional,
+            'other_file' => $optional,
+        ];
+
         // Tipos que comparten configuración estándar
-        $standardTypes = ['Proveedor', 'Cliente', 'Contratista', 'Aliado Comercial'];
+        $standardTypes = ['Proveedor', 'Contratista', 'Aliado Comercial'];
         $options = [];
 
         foreach ($standardTypes as $type) {
@@ -1296,6 +1323,12 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                 'Juridica' => $this->fillHiddenFiles($standardJuridica, $baseFiles),
             ];
         }
+
+        // Cliente con configuración especial para vixor_file
+        $options['Cliente'] = [
+            'Natural' => $this->fillHiddenFiles($clienteNatural, $baseFiles),
+            'Juridica' => $this->fillHiddenFiles($clienteJuridica, $baseFiles),
+        ];
 
         // Configuraciones especiales
         $options['Empleado'] = [
@@ -1309,6 +1342,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                 'knowledge_format_file' => $required,
                 'credit_application_file' => $required,
                 'payment_slip_file' => $required,
+                'vixor_file' => $required,
                 'other_file' => $optional
             ], $baseFiles),
             'Juridica' => $this->fillHiddenFiles([
@@ -1316,6 +1350,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                 'knowledge_format_file' => $optional,
                 'credit_application_file' => $required,
                 'payment_slip_file' => $required,
+                'vixor_file' => $optional,
                 'other_file' => $optional
             ], $baseFiles),
         ];
@@ -1471,20 +1506,29 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                         }),
                     Select::make('counterparty')
                         ->label('Contraparte')
-                        ->options([
-                            'Proveedor' => 'Proveedor',
-                            'Cliente' => 'Cliente',
-                            'Empleado' => 'Empleado',
-                            'Accionista' => 'Accionista',
-                            'Contratista' => 'Contratista',
-                            'beneficiario' => 'beneficiario ',
-                            'Saneamiento' => 'Saneamiento / Compra de Cartera',
-                            'prepago de obligacion' => 'Prepago de Obligacion',
-                            'Proveedor no Recurrente' => 'Proveedor no Recurrente',
-                            'Aliado Comercial' => 'Aliado Comercial',
-                            'Asesor Externo' => 'Asesor Externo',
-                            'Otros' => 'Otros'
-                        ])
+                        ->options(function (Get $get) {
+                            $baseOptions = [
+                                'Proveedor' => 'Proveedor',
+                                'Cliente' => 'Cliente',
+                                'Empleado' => 'Empleado',
+                                'Accionista' => 'Accionista',
+                                'Contratista' => 'Contratista',
+                                'beneficiario' => 'beneficiario ',
+                                'Saneamiento' => 'Saneamiento / Compra de Cartera',
+                                'prepago de obligacion' => 'Prepago de Obligacion',
+                                'Proveedor no Recurrente' => 'Proveedor no Recurrente',
+                                'Aliado Comercial' => 'Aliado Comercial',
+                                'Asesor Externo' => 'Asesor Externo',
+                                'Otros' => 'Otros'
+                            ];
+
+                            // Cliente DDI solo se muestra cuando el tipo de servicio es Debida Diligencia Intensificada
+                            if ($get('type_service') === 'Debida Diligencia Intensificada') {
+                                $baseOptions['Cliente DDI'] = 'Cliente DDI';
+                            }
+
+                            return $baseOptions;
+                        })
                         ->helperText('Seleccione la relación comercial que tiene con la persona o entidad a verificar.')
                         ->searchable()
                         ->hidden(
@@ -1768,6 +1812,19 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->maxSize(20000)
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'payment_slip_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'payment_slip_file')['visible']),
+                            FileUpload::make('vixor_file')
+                                ->label('Archivo Vixor')
+                                ->helperText('Documento Generado en la Plataforma Vixor (máx. 20MB)')
+                                ->disk('local')
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                    return (string) str(uniqid('DOC') . '.' . $file->getClientOriginalExtension())->prepend('vixor_file-');
+                                })
+                                ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
+                                ->maxSize(20000)
+                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'vixor_file')['required'])
+                                ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'vixor_file')['visible']),
                             FileUpload::make('other_file')
                                 ->label('Otros Archivos')
                                 ->helperText('Cualquier documento adicional relevante para el proceso de verificación (máx. 20MB)')
@@ -1856,13 +1913,36 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
     {
         $counterparty = $get('counterparty');
         $person_type = $get('person_type');
+        $type_service = $get('type_service');
 
         if (
             isset($this->options[$counterparty]) &&
             isset($this->options[$counterparty][$person_type]) &&
             isset($this->options[$counterparty][$person_type][$file_name])
         ) {
-            return $this->options[$counterparty][$person_type][$file_name];
+            $fileConfig = $this->options[$counterparty][$person_type][$file_name];
+
+            // Para Cliente, el rut_file es obligatorio solo con Debida Diligencia Intensificada
+            if ($counterparty === 'Cliente' && $file_name === 'rut_file') {
+                if ($type_service === 'Debida Diligencia Intensificada') {
+                    $fileConfig['required'] = false;
+                } else {
+                    $fileConfig['required'] = true;
+                }
+            }
+
+            // vixor_file se muestra en TODAS las contrapartes solo cuando está seleccionado Debida Diligencia Intensificada
+            if ($file_name === 'vixor_file') {
+                if ($type_service === 'Debida Diligencia Intensificada') {
+                    $fileConfig['visible'] = true;
+                    $fileConfig['required'] = false;
+                } else {
+                    $fileConfig['visible'] = false;
+                    $fileConfig['required'] = false;
+                }
+            }
+
+            return $fileConfig;
         }
 
         return [

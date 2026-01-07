@@ -1520,20 +1520,29 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         }),
                     Select::make('counterparty')
                         ->label('Contraparte')
-                        ->options([
-                            'Proveedor' => 'Proveedor',
-                            'Cliente' => 'Cliente',
-                            'Empleado' => 'Empleado',
-                            'Accionista' => 'Accionista',
-                            'Contratista' => 'Contratista',
-                            'beneficiario' => 'beneficiario ',
-                            'Saneamiento' => 'Saneamiento / Compra de Cartera',
-                            'prepago de obligacion' => 'Prepago de Obligacion',
-                            'Proveedor no Recurrente' => 'Proveedor no Recurrente',
-                            'Aliado Comercial' => 'Aliado Comercial',
-                            'Asesor Externo' => 'Asesor Externo',
-                            'Otros' => 'Otros'
-                        ])
+                        ->options(function (Get $get) {
+                            $baseOptions = [
+                                'Proveedor' => 'Proveedor',
+                                'Cliente' => 'Cliente',
+                                'Empleado' => 'Empleado',
+                                'Accionista' => 'Accionista',
+                                'Contratista' => 'Contratista',
+                                'beneficiario' => 'beneficiario ',
+                                'Saneamiento' => 'Saneamiento / Compra de Cartera',
+                                'prepago de obligacion' => 'Prepago de Obligacion',
+                                'Proveedor no Recurrente' => 'Proveedor no Recurrente',
+                                'Aliado Comercial' => 'Aliado Comercial',
+                                'Asesor Externo' => 'Asesor Externo',
+                                'Otros' => 'Otros'
+                            ];
+
+                            // Cliente DDI solo se muestra cuando el tipo de servicio es Debida Diligencia Intensificada
+                            if ($get('type_service') === 'Debida Diligencia Intensificada') {
+                                $baseOptions['Cliente DDI'] = 'Cliente DDI';
+                            }
+
+                            return $baseOptions;
+                        })
                         ->helperText('Seleccione la relación comercial que tiene con la persona o entidad a verificar.')
                         ->searchable()
                         ->hidden(
@@ -1978,10 +1987,15 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 }
             }
 
-            // vixor_file solo se muestra cuando está seleccionado Debida Diligencia Intensificada
-            if ($file_name === 'vixor_file' && $type_service !== 'Debida Diligencia Intensificada') {
-                $fileConfig['visible'] = false;
-                $fileConfig['required'] = false;
+            // vixor_file se muestra en TODAS las contrapartes solo cuando está seleccionado Debida Diligencia Intensificada
+            if ($file_name === 'vixor_file') {
+                if ($type_service === 'Debida Diligencia Intensificada') {
+                    $fileConfig['visible'] = true;
+                    $fileConfig['required'] = false;
+                } else {
+                    $fileConfig['visible'] = false;
+                    $fileConfig['required'] = false;
+                }
             }
 
             return $fileConfig;
