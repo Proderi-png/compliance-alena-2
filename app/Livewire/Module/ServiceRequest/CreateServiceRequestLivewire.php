@@ -1978,6 +1978,12 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 }
             }
 
+            // vixor_file solo se muestra cuando está seleccionado Debida Diligencia Intensificada
+            if ($file_name === 'vixor_file' && $type_service !== 'Debida Diligencia Intensificada') {
+                $fileConfig['visible'] = false;
+                $fileConfig['required'] = false;
+            }
+
             return $fileConfig;
         }
 
