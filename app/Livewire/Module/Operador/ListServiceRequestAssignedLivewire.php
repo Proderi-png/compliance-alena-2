@@ -187,6 +187,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
             ->form(function ($record) {
                 switch ($record->type_service) {
                     case 'Debida Diligencia':
+                    case 'Debida Diligencia Intensificada':
                         return $this->formDebida($record->status);
                     default:
                         # code...
@@ -197,6 +198,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                 switch ($record->type_service) {
 
                     case 'Debida Diligencia':
+                    case 'Debida Diligencia Intensificada':
                         return $this->saveDebida($record, $data);
 
                     default:
