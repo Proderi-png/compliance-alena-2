@@ -293,7 +293,7 @@ class EditClientsLivewire extends Component implements Forms\Contracts\HasForms
                                     // 'Estudio de confiabilidad'  => 'Estudio de confiabilidad',
                                     // 'Investigaciones'           => 'Investigaciones',
                                     'Debida Diligencia'         => 'Debida Diligencia',
-                                    'Debida Diligencia Intencificada'       => 'Debida Diligencia Intencificada',
+                                    'Debida Diligencia Intensificada' => 'Debida Diligencia Intensificada',
                                 ])
                                 ->disableOptionsWhenSelectedInSiblingRepeaterItems(),
                                 TextInput::make('cost')
