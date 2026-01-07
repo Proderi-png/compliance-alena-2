@@ -1523,7 +1523,6 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                         ->options(function (Get $get) {
                             $baseOptions = [
                                 'Proveedor' => 'Proveedor',
-                                'Cliente' => 'Cliente',
                                 'Empleado' => 'Empleado',
                                 'Accionista' => 'Accionista',
                                 'Contratista' => 'Contratista',
