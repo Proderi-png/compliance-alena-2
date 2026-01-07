@@ -1310,8 +1310,28 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
             'other_file' => $optional,
         ];
 
+        // Configuración especial para Cliente con vixor_file
+        $clienteJuridica = [
+            'identification_document_file' => $required,
+            'rut_file' => $required,
+            'chamber_commerce_file' => $required,
+            'shareholding_composition_file' => $required,
+            'statement_income_file' => $optional,
+            'knowledge_format_file' => $required,
+            'vixor_file' => $optional,
+            'other_file' => $optional,
+        ];
+
+        $clienteNatural = [
+            'identification_document_file' => $required,
+            'rut_file' => $required,
+            'knowledge_format_file' => $required,
+            'vixor_file' => $optional,
+            'other_file' => $optional,
+        ];
+
         // Tipos que comparten configuración estándar
-        $standardTypes = ['Proveedor', 'Cliente', 'Contratista', 'Aliado Comercial'];
+        $standardTypes = ['Proveedor', 'Contratista', 'Aliado Comercial'];
         $options = [];
 
         foreach ($standardTypes as $type) {
@@ -1320,6 +1340,12 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 'Juridica' => $this->fillHiddenFiles($standardJuridica, $baseFiles),
             ];
         }
+
+        // Cliente con configuración especial para vixor_file
+        $options['Cliente'] = [
+            'Natural' => $this->fillHiddenFiles($clienteNatural, $baseFiles),
+            'Juridica' => $this->fillHiddenFiles($clienteJuridica, $baseFiles),
+        ];
 
         // Configuraciones especiales
         $options['Empleado'] = [
