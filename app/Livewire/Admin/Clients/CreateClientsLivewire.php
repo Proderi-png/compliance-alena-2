@@ -366,7 +366,7 @@ class CreateClientsLivewire extends Component implements Forms\Contracts\HasForm
                                             ->required()
                                             ->options([
                                                 'Debida Diligencia' => 'Debida Diligencia',
-                                                'Debida Diligencia Intencificadas'       => 'Debida Diligencia Intencificadas',
+                                                'Debida Diligencia Intensificada'       => 'Debida Diligencia Intensificada',
                                             ])
                                             ->disableOptionsWhenSelectedInSiblingRepeaterItems(),
 
