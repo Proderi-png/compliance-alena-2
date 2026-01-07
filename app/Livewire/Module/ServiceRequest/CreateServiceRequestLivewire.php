@@ -1536,9 +1536,11 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 'Otros' => 'Otros'
                             ];
 
-                            // Cliente DDI solo se muestra cuando el tipo de servicio es Debida Diligencia Intensificada
+                            // Cliente o Cliente DDI según el tipo de servicio
                             if ($get('type_service') === 'Debida Diligencia Intensificada') {
                                 $baseOptions['Cliente DDI'] = 'Cliente DDI';
+                            } else {
+                                $baseOptions['Cliente'] = 'Cliente';
                             }
 
                             return $baseOptions;
