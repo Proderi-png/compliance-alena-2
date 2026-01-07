@@ -229,6 +229,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                     "required" => true,
                     "visible" => true
                 ],
+                "vixor_file" => [
+                    "required" => false,
+                    "visible" => true
+                ],
                 "other_file" => [
                     "required" => false,
                     "visible" => true
@@ -269,6 +273,10 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                 ],
                 "knowledge_format_file" => [
                     "required" => true,
+                    "visible" => true
+                ],
+                "vixor_file" => [
+                    "required" => false,
                     "visible" => true
                 ],
                 "other_file" => [
@@ -1926,13 +1934,25 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
     {
         $counterparty = $get('counterparty');
         $person_type = $get('person_type');
+        $type_service = $get('type_service');
 
         if (
             isset($this->options[$counterparty]) &&
             isset($this->options[$counterparty][$person_type]) &&
             isset($this->options[$counterparty][$person_type][$file_name])
         ) {
-            return $this->options[$counterparty][$person_type][$file_name];
+            $fileConfig = $this->options[$counterparty][$person_type][$file_name];
+
+            // Para Cliente, el rut_file es obligatorio solo con Debida Diligencia Intensificada
+            if ($counterparty === 'Cliente' && $file_name === 'rut_file') {
+                if ($type_service === 'Debida Diligencia Intensificada') {
+                    $fileConfig['required'] = false;
+                } else {
+                    $fileConfig['required'] = true;
+                }
+            }
+
+            return $fileConfig;
         }
 
         return [
