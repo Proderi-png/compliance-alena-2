@@ -26,14 +26,23 @@
         <div class="lg:col-span-1">
             <div class="card bg-base-100 shadow-xl">
                 <div class="card-body">
-                    <h2 class="card-title text-primary">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                        </svg>
-                        Roles Disponibles
-                    </h2>
+                    <div class="flex items-center justify-between">
+                        <h2 class="card-title text-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            Roles Disponibles
+                        </h2>
+                        <button wire:click="openCreateRoleModal" class="btn btn-sm btn-primary gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                            Crear Rol
+                        </button>
+                    </div>
 
                     <div class="divider mt-0"></div>
 
@@ -87,14 +96,23 @@
         <div class="lg:col-span-2">
             <div class="card bg-base-100 shadow-xl">
                 <div class="card-body">
-                    <h2 class="card-title text-primary">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                        </svg>
-                        Permisos del Sistema
-                    </h2>
+                    <div class="flex items-center justify-between">
+                        <h2 class="card-title text-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                            Permisos del Sistema
+                        </h2>
+                        <button wire:click="openCreatePermissionModal" class="btn btn-sm btn-primary gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                            Crear Permiso
+                        </button>
+                    </div>
 
                     @if (!$selectedRole)
                         <div class="alert alert-info">
@@ -247,4 +265,177 @@
             </div>
         </div>
     </div>
+
+    {{-- Modal para crear nuevo rol --}}
+    @if ($showCreateRoleModal)
+        <div class="fixed inset-0 z-50 overflow-y-auto">
+            <div class="flex items-end justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+                <!-- Fondo oscuro -->
+                <div class="fixed inset-0 bg-black bg-opacity-50 transition-opacity" wire:click="closeCreateRoleModal"></div>
+
+                <!-- Modal -->
+                <div class="relative inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                    <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                        <div class="sm:flex sm:items-start">
+                            <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </div>
+                            <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left flex-1">
+                                <h3 class="text-lg leading-6 font-medium text-gray-900">
+                                    Crear Nuevo Rol
+                                </h3>
+                                <div class="mt-4 space-y-4">
+                                    <div class="form-control">
+                                        <label class="label">
+                                            <span class="label-text font-semibold">Nombre del Rol</span>
+                                        </label>
+                                        <input
+                                            type="text"
+                                            wire:model="newRoleName"
+                                            placeholder="Ej: Administrador, Editor, Revisor..."
+                                            wire:keydown.enter="createNewRole"
+                                            class="input input-bordered w-full"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div class="form-control">
+                                        <label class="label">
+                                            <span class="label-text font-semibold">Descripción (Opcional)</span>
+                                        </label>
+                                        <textarea
+                                            wire:model="newRoleDescription"
+                                            placeholder="Describe el propósito de este rol..."
+                                            class="textarea textarea-bordered w-full h-24"
+                                        ></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse gap-2">
+                        <button
+                            wire:click="createNewRole"
+                            wire:loading.attr="disabled"
+                            class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-3 sm:w-auto sm:text-sm disabled:opacity-50"
+                        >
+                            <span wire:loading.remove wire:target="createNewRole">Crear Rol</span>
+                            <span wire:loading wire:target="createNewRole" class="flex items-center">
+                                <span class="loading loading-spinner loading-xs mr-2"></span>
+                                Creando...
+                            </span>
+                        </button>
+                        <button
+                            wire:click="closeCreateRoleModal"
+                            wire:loading.attr="disabled"
+                            class="w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-0 sm:w-auto sm:text-sm disabled:opacity-50"
+                        >
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
+
+    {{-- Modal para crear nuevo permiso --}}
+    @if ($showCreatePermissionModal)
+        <div class="fixed inset-0 z-50 overflow-y-auto">
+            <div class="flex items-end justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+                <!-- Fondo oscuro -->
+                <div class="fixed inset-0 bg-black bg-opacity-50 transition-opacity" wire:click="closeCreatePermissionModal"></div>
+
+                <!-- Modal -->
+                <div class="relative inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                    <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                        <div class="sm:flex sm:items-start">
+                            <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </div>
+                            <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left flex-1">
+                                <h3 class="text-lg leading-6 font-medium text-gray-900">
+                                    Crear Nuevo Permiso
+                                </h3>
+                                <div class="mt-4 space-y-4">
+                                    <div class="form-control">
+                                        <label class="label">
+                                            <span class="label-text font-semibold">Nombre del Permiso</span>
+                                        </label>
+                                        <input
+                                            type="text"
+                                            wire:model="newPermissionName"
+                                            placeholder="Ej: crear usuarios, editar roles..."
+                                            wire:keydown.enter="createNewPermission"
+                                            class="input input-bordered w-full"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div class="form-control">
+                                        <label class="label">
+                                            <span class="label-text font-semibold">Título del Permiso</span>
+                                        </label>
+                                        <input
+                                            type="text"
+                                            wire:model="newPermissionTitle"
+                                            placeholder="Ej: Crear Usuarios, Editar Roles..."
+                                            class="input input-bordered w-full"
+                                            required
+                                        />
+                                    </div>
+
+                                    <div class="form-control">
+                                        <label class="label">
+                                            <span class="label-text font-semibold">Categoría (Opcional)</span>
+                                        </label>
+                                        <input
+                                            type="text"
+                                            wire:model="newPermissionCategory"
+                                            placeholder="Ej: Usuarios, Roles, Reportes..."
+                                            class="input input-bordered w-full"
+                                        />
+                                    </div>
+
+                                    <div class="form-control">
+                                        <label class="label">
+                                            <span class="label-text font-semibold">Descripción (Opcional)</span>
+                                        </label>
+                                        <textarea
+                                            wire:model="newPermissionDescription"
+                                            placeholder="Describe el propósito de este permiso..."
+                                            class="textarea textarea-bordered w-full h-24"
+                                        ></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse gap-2">
+                        <button
+                            wire:click="createNewPermission"
+                            wire:loading.attr="disabled"
+                            class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-3 sm:w-auto sm:text-sm disabled:opacity-50"
+                        >
+                            <span wire:loading.remove wire:target="createNewPermission">Crear Permiso</span>
+                            <span wire:loading wire:target="createNewPermission" class="flex items-center">
+                                <span class="loading loading-spinner loading-xs mr-2"></span>
+                                Creando...
+                            </span>
+                        </button>
+                        <button
+                            wire:click="closeCreatePermissionModal"
+                            wire:loading.attr="disabled"
+                            class="w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-0 sm:w-auto sm:text-sm disabled:opacity-50"
+                        >
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
 </div>

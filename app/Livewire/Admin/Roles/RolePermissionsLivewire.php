@@ -19,6 +19,14 @@ class RolePermissionsLivewire extends Component
     public $categories = [];
     public $showSuccessMessage = false;
     public $successMessage = '';
+    public $showCreateRoleModal = false;
+    public $newRoleName = '';
+    public $newRoleDescription = '';
+    public $showCreatePermissionModal = false;
+    public $newPermissionName = '';
+    public $newPermissionTitle = '';
+    public $newPermissionDescription = '';
+    public $newPermissionCategory = '';
 
     protected $paginationTheme = 'tailwind';
 
@@ -138,6 +146,119 @@ class RolePermissionsLivewire extends Component
     public function closeMessage()
     {
         $this->showSuccessMessage = false;
+    }
+
+    public function openCreateRoleModal()
+    {
+        $this->resetCreateRoleForm();
+        $this->showCreateRoleModal = true;
+    }
+
+    public function closeCreateRoleModal()
+    {
+        $this->showCreateRoleModal = false;
+        $this->resetCreateRoleForm();
+    }
+
+    public function resetCreateRoleForm()
+    {
+        $this->newRoleName = '';
+        $this->newRoleDescription = '';
+    }
+
+    public function createNewRole()
+    {
+        // Validar que el nombre del rol no esté vacío
+        if (empty(trim($this->newRoleName))) {
+            $this->showMessage('El nombre del rol es requerido');
+            return;
+        }
+
+        // Validar que el rol no exista
+        if (Role::where('name', strtolower(str_replace(' ', '_', $this->newRoleName)))->exists()) {
+            $this->showMessage('Este rol ya existe en el sistema');
+            return;
+        }
+
+        try {
+            // Crear el nuevo rol
+            $role = Role::create([
+                'name' => strtolower(str_replace(' ', '_', $this->newRoleName)),
+                'title' => $this->newRoleName,
+                'description' => $this->newRoleDescription,
+            ]);
+
+            // Seleccionar el nuevo rol automáticamente
+            $this->selectRole($role->uuid);
+            $this->closeCreateRoleModal();
+            $this->showMessage("Rol '{$this->newRoleName}' creado exitosamente");
+        } catch (\Exception $e) {
+            $this->showMessage('Error al crear el rol: ' . $e->getMessage());
+        }
+    }
+
+    public function openCreatePermissionModal()
+    {
+        $this->resetCreatePermissionForm();
+        $this->showCreatePermissionModal = true;
+    }
+
+    public function closeCreatePermissionModal()
+    {
+        $this->showCreatePermissionModal = false;
+        $this->resetCreatePermissionForm();
+    }
+
+    public function resetCreatePermissionForm()
+    {
+        $this->newPermissionName = '';
+        $this->newPermissionTitle = '';
+        $this->newPermissionDescription = '';
+        $this->newPermissionCategory = '';
+    }
+
+    public function createNewPermission()
+    {
+        // Validar que el nombre del permiso no esté vacío
+        if (empty(trim($this->newPermissionName))) {
+            $this->showMessage('El nombre del permiso es requerido');
+            return;
+        }
+
+        // Validar que el título no esté vacío
+        if (empty(trim($this->newPermissionTitle))) {
+            $this->showMessage('El título del permiso es requerido');
+            return;
+        }
+
+        // Validar que el permiso no exista
+        if (Permission::where('name', strtolower(str_replace(' ', '.', $this->newPermissionName)))->exists()) {
+            $this->showMessage('Este permiso ya existe en el sistema');
+            return;
+        }
+
+        try {
+            // Crear el nuevo permiso
+            $permission = Permission::create([
+                'name' => strtolower(str_replace(' ', '.', $this->newPermissionName)),
+                'title' => $this->newPermissionTitle,
+                'description' => $this->newPermissionDescription,
+                'category' => $this->newPermissionCategory,
+            ]);
+
+            // Actualizar categorías
+            $this->categories = Permission::select('category')
+                ->distinct()
+                ->whereNotNull('category')
+                ->orderBy('category')
+                ->pluck('category')
+                ->toArray();
+
+            $this->closeCreatePermissionModal();
+            $this->showMessage("Permiso '{$this->newPermissionTitle}' creado exitosamente");
+        } catch (\Exception $e) {
+            $this->showMessage('Error al crear el permiso: ' . $e->getMessage());
+        }
     }
 
     private function getFilteredPermissions()
