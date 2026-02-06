@@ -68,7 +68,7 @@ Route::middleware(['auth'])->group(function () {
 | - Cambiar empresa (para oficiales de cumplimiento)
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'check.permissions:service.requests,Oficial de Cumplimiento'])->group(function () {
+Route::middleware(['auth', 'check.permissions:service.requests,Oficial de Cumplimiento,audit.request'])->group(function () {
     Route::get('/operaciones/service-request', [ServiceRequestController::class, 'index'])->name('ope.service-request.index');
     Route::get('/operaciones/service-request/import', [ServiceRequestController::class, 'import'])->name('ope.service-request.import');
     Route::get('/operaciones/service-request/create',  [ServiceRequestController::class, 'create'])->name('ope.service-request.create');

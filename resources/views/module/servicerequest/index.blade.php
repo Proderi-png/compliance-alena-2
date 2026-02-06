@@ -26,12 +26,14 @@
                     </div>
 
                     {{-- Botón de acción --}}
-                    <x-button-href
-                        class="btn btn-lg btn-accent shadow-lg hover:shadow-xl transition-all duration-300 gap-2 font-bold"
-                        :href="route('ope.service-request.create')">
-                        <x-heroicon-o-plus-circle class="h-6 w-6" />
-                        Nueva Solicitud
-                    </x-button-href>
+                    @cannot('audit.request')
+                        <x-button-href
+                            class="btn btn-lg btn-accent shadow-lg hover:shadow-xl transition-all duration-300 gap-2 font-bold"
+                            :href="route('ope.service-request.create')">
+                            <x-heroicon-o-plus-circle class="h-6 w-6" />
+                            Nueva Solicitud
+                        </x-button-href>
+                    @endcannot
                 </div>
             </div>
         </div>
