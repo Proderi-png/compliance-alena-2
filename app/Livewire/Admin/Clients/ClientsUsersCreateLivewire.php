@@ -95,7 +95,8 @@ class ClientsUsersCreateLivewire extends Component implements Forms\Contracts\Ha
                             ->required()
                             ->options([
                                 "Standard" => "Estandar",
-                                "Admin" => "Administrador"
+                                "Admin" => "Administrador",
+                                "lider" => "lider"
                             ]),
                         Select::make('status')
                             ->label('Estado')

@@ -59,6 +59,12 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                 $q->where('companies.id', Auth::user()->company_id);
             })->pluck('id');
             $query->whereIn('user_id', $usersInCompany);
+        }elseif (Auth::user()->hasRole('lider')) {
+            $usersInCompany = User::whereHas('company', function ($q) {
+                $q->where('companies.id', Auth::user()->company_id);
+            })->pluck('id');
+            $query->whereIn('user_id', $usersInCompany);
+            $query->where('counterparty', 'Cliente Ddi');
         } else {
             if (in_array(Auth::user()->id, $user_operator)) {
                 $query->whereIn('user_operador_id', $user_operator);
@@ -203,6 +209,7 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                 ])
                     ->button()
                     ->label('Acciones')
+                    ->hidden(fn(): bool => auth()->user()->hasRole('lider'))
 
             ]);
     }

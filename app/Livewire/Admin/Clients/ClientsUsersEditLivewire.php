@@ -84,7 +84,8 @@ class ClientsUsersEditLivewire extends Component implements Forms\Contracts\HasF
                                 ->required()
                                 ->options([
                                     'Standard' => 'Estandar',
-                                    'Admin' => 'Administrador'
+                                    'Admin' => 'Administrador',
+                                    'lider' => 'lider'
                                 ]),
                             Select::make('status')
                                 ->label('Estado')

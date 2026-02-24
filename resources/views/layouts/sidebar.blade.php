@@ -29,8 +29,10 @@
     <ul class="menu menu-compact flex flex-col p-0 px-4">
         <li></li>
 
+
+
         {{-- Enlaces de micro-servicios --}}
-        @can('service.requests')
+        @canany(['service.requests','audit.request'])
             <li class="menu-title">
                 <span>{{ __('Servicios') }}</span>
             </li>
@@ -48,6 +50,7 @@
                 </x-nav-link>
             </li>
 
+        @canany(['service.requests'])
             <li class="menu-title mt-4">
                 <span>{{ __('Reportes') }}</span>
             </li>
@@ -77,7 +80,8 @@
                     <span class="flex-1">{{ __('Generar Informes') }}</span>
                 </x-nav-link>
             </li>
-        @endcan
+            @endcanany
+        @endcanany
 
         @can('Oficial de Cumplimiento')
             <li class="menu-title">
