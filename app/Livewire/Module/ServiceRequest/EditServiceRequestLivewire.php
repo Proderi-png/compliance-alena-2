@@ -162,6 +162,92 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                 ]
             ]
         ],
+        "Proveedor Financiero" => [
+            "Natural" => [
+                "identification_document_file" => [
+                    "required" => true,
+                    "visible" => true
+                ],
+                "rut_file" => [
+                    "required" => true,
+                    "visible" => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => true,
+                    "visible" => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible" => true
+                ]
+            ],
+            "Juridica" => [
+                "identification_document_file" => [
+                    "required" => true,
+                    "visible" => true
+                ],
+                "rut_file" => [
+                    "required" => true,
+                    "visible" => true
+                ],
+                "chamber_commerce_file" => [
+                    "required" => true,
+                    "visible" => true
+                ],
+                "financial_state_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "shareholding_composition_file" => [
+                    "required" => true,
+                    "visible" => true
+                ],
+                "statement_income_file" => [
+                    "required" => false,
+                    "visible" => true
+                ],
+                "commercial_references_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "bank_certification_file" => [
+                    "required" => false,
+                    "visible" => false
+                ],
+                "knowledge_format_file" => [
+                    "required" => true,
+                    "visible" => true
+                ],
+                "other_file" => [
+                    "required" => false,
+                    "visible" => true
+                ]
+            ]
+        ],
         "Cliente" => [
             "Natural" => [
                 "identification_document_file" => [
@@ -1314,7 +1400,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
         ];
 
         // Tipos que comparten configuración estándar
-        $standardTypes = ['Proveedor', 'Contratista', 'Aliado Comercial'];
+        $standardTypes = ['Proveedor', 'Proveedor Financiero', 'Contratista', 'Aliado Comercial'];
         $options = [];
 
         foreach ($standardTypes as $type) {
@@ -1509,6 +1595,7 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                         ->options(function (Get $get) {
                             $baseOptions = [
                                 'Proveedor' => 'Proveedor',
+                                'Proveedor Financiero' => 'Proveedor Financiero',
                                 'Empleado' => 'Empleado',
                                 'Accionista' => 'Accionista',
                                 'Contratista' => 'Contratista',
