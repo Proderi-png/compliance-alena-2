@@ -118,15 +118,18 @@
 
                 <!-- Contenido -->
                 <div class="card-body p-4 space-y-3">
-                    <div class="flex items-center justify-between p-3 bg-base-200 rounded-lg">
-                        <span class="font-semibold text-sm text-base-content">Concepto:</span>
-                        <span class="text-sm font-bold"
-                              @class(['text-success' => $record->result === 'Favorable',
-                                      'text-error' => $record->result === 'Desfavorable',
-                                      'text-warning' => $record->result === 'Favorable con observación',
-                                      'text-info' => $record->result === 'Sin Definir'])>
-                            {{ $record->result }}
-                        </span>
+                    <div class="space-y-2">
+                        <p class="text-sm text-base-content/70">
+                            @if ($record->result === 'Favorable')
+                                <span class="text-success font-semibold">✓</span> La contraparte ha pasado satisfactoriamente la evaluación de debida diligencia.
+                            @elseif ($record->result === 'Desfavorable')
+                                <span class="text-error font-semibold">✕</span> La contraparte no cumple con los requisitos de debida diligencia.
+                            @elseif ($record->result === 'Favorable con observación')
+                                <span class="text-warning font-semibold">⚠</span> La contraparte cumple con las obligaciones pero presenta observaciones documentadas.
+                            @else
+                                <span class="text-info font-semibold">•</span> El concepto aún no ha sido definido.
+                            @endif
+                        </p>
                     </div>
                 </div>
             </div>
