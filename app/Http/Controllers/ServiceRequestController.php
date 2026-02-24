@@ -242,9 +242,7 @@ class ServiceRequestController extends Controller
         $pdf->setOption('dpi', 96);
         $pdf->setOption('defaultFont', 'Arial');
 
-        return response($pdf->output())
-            ->header('Content-Type', 'application/pdf')
-            ->header('Content-Disposition', 'attachment; filename="Concepto_' . $url->code . '.pdf"');
+        return $pdf->download('Concepto_' . $url->code . '.pdf');
     }
     public function sendComments($base64)
     {
