@@ -13,6 +13,8 @@ use App\Services\StorageService;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Redirect;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 
 use Browser;
 
@@ -196,16 +198,8 @@ class ServiceRequestController extends Controller
 
         $url = ServiceRequests::urlconceptBycode($data['code']);
 
-        if (!$url?->concept_document || !$url) {
+        if (!$url || !$url->result) {
             return abort(404, 'No se encontro Documento, por favor valide si la url este correcta');
-        }
-        $url_document = $url->concept_document;
-
-        if (isset($data['informe'])) {
-            $url_array = json_decode($url->concept_document, true);
-            if (is_array($url_array)) {
-                $url_document = $url_array[$data['informe']];
-            }
         }
 
         ReadDocuments::create([
@@ -215,11 +209,42 @@ class ServiceRequestController extends Controller
             'device' => $device,
         ]);
 
-        if (filter_var($url->concept_document, FILTER_VALIDATE_URL) !== false) {
-            return Redirect::to($url->concept_document);
+        // Generar PDF dinámicamente con información actual
+        setlocale(LC_TIME, 'es_ES.UTF-8');
+        $date = Carbon::now()->translatedFormat('d \d\e F \d\e Y');
+
+        $comment = "";
+        if ($url->result == "Desfavorable") {
+            $comment = "presenta a la fecha investigaciones y/o condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, Corrupción y Soborno Transnacional.";
+        } elseif ($url->result == "Favorable") {
+            $comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
         } else {
-            return StorageService::download(["file" => $url_document]);
+            $comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
         }
+
+        $observations = $url->operador_to_customer_comment ? "Observaciones: " . $url->operador_to_customer_comment : '';
+
+        $pdf = Pdf::loadView('emails.operador.notification-pdf', [
+            'item' => $url,
+            'number_queries' => $url->code,
+            'date' => $date,
+            'comment' => $comment,
+            'observations' => $observations,
+            'color' => $url->result == "Favorable" ? "#008000" : ($url->result == "Desfavorable" ? "#FF0000" : "#FFA500"),
+            'is_pep' => $url->is_pep,
+        ]);
+
+        $pdf->setPaper('A4', 'portrait');
+        $pdf->setOption('isHtml5ParserEnabled', true);
+        $pdf->setOption('isRemoteEnabled', true);
+        $pdf->setOption('isFontSubsettingEnabled', true);
+        $pdf->setOption('encoding', 'UTF-8');
+        $pdf->setOption('dpi', 96);
+        $pdf->setOption('defaultFont', 'Arial');
+
+        return response($pdf->output())
+            ->header('Content-Type', 'application/pdf')
+            ->header('Content-Disposition', 'attachment; filename="Concepto_' . $url->code . '.pdf"');
     }
     public function sendComments($base64)
     {
