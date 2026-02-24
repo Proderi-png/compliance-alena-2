@@ -75,6 +75,11 @@ class ListServiceRequestAccountedLivewire extends Component implements HasForms,
                             'Contabilizado'         => 'info'
                         }),
                     TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true)->default('-'),
+                    TextColumn::make('is_pep')->label('¿Es PEP?')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true)->badge()->color(fn (string $state): string => match ($state) {
+                        'Sí' => 'danger',
+                        'No' => 'success',
+                        default => 'gray'
+                    })->default('-'),
                     TextColumn::make('result_document')->label('Documento de resultado')->toggleable(isToggledHiddenByDefault: true)->default('-')
                     ->formatStateUsing(fn ($record) => $record->result_document ? 'Ver Informe': '-')
                     ->url(fn( $record) => $record->result_document ? $record->result_document : null),

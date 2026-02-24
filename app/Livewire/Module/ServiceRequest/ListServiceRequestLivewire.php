@@ -113,6 +113,11 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                             'Intensificada' => 'warning'
                         }),
                     TextColumn::make('result')->label('Resultado')->sortable()->searchable()->toggleable()->default('-'),
+                    TextColumn::make('is_pep')->label('¿Es PEP?')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true)->badge()->color(fn (string $state): string => match ($state) {
+                        'Sí' => 'danger',
+                        'No' => 'success',
+                        default => 'gray'
+                    })->default('-'),
                     TextColumn::make('result_document')->label('Documento de resultado')->toggleable()->default('-')
                         ->formatStateUsing(fn($record) => $record->result_document ? 'Ver Informe' : '-')
                         ->action(

@@ -252,6 +252,18 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             return $get('status') === 'Realizado';
                         }),
 
+                    Select::make('is_pep')
+                        ->label('¿Es la contraparte PEP? (Persona Expuesta Políticamente)')
+                        ->options([
+                            'Sí' => 'Sí',
+                            'No' => 'No',
+                        ])
+                        ->required(fn(Get $get) => $get('status') === 'Realizado')
+                        ->reactive()
+                        ->visible(function (Get $get) {
+                            return $get('status') === 'Realizado';
+                        }),
+
                     TextInput::make('url')
                         ->url()
                         ->label('Link del informe')
@@ -333,6 +345,18 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             return $get('status') === 'Realizado';
                         }),
 
+                    Select::make('is_pep')
+                        ->label('¿Es la contraparte PEP? (Persona Expuesta Políticamente)')
+                        ->options([
+                            'Sí' => 'Sí',
+                            'No' => 'No',
+                        ])
+                        ->required(fn(Get $get) => $get('status') === 'Realizado')
+                        ->reactive()
+                        ->visible(function (Get $get) {
+                            return $get('status') === 'Realizado';
+                        }),
+
                     TextInput::make('url')
                         ->url()
                         ->label('Link del informe')
@@ -394,6 +418,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         $record->update([
                             'status'                        => 'Realizado',
                             'result'                        => $data['concepto'],
+                            'is_pep'                        => $data['is_pep'],
                             'operador_to_customer_comment'  => $data['comments'],
                             'result_document'               => $link,
                             'status_accounting'             => 'Por facturar',
@@ -415,6 +440,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         $record->update([
                             'status'                        => 'Realizado',
                             'result'                        => $data['concepto'],
+                            'is_pep'                        => $data['is_pep'],
                             'result_document'               => $links,
                             'operador_to_customer_comment'  => $data['comments'],
                             'status_accounting'             => 'Por facturar',
@@ -460,6 +486,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         $record->update([
                             'status'                       => 'Realizado',
                             'result'                       => $data['concepto'],
+                            'is_pep'                       => $data['is_pep'],
                             'operador_to_customer_comment' => $data['comments'],
                             'result_document'              => $link,
                             'status_accounting'            => 'Por facturar',
@@ -480,6 +507,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         $record->update([
                             'status'                       => 'Realizado',
                             'result'                       => $data['concepto'],
+                            'is_pep'                       => $data['is_pep'],
                             'result_document'              => $links,
                             'status_accounting'            => 'Por facturar',
                             'operador_to_customer_comment' => $data['comments'],

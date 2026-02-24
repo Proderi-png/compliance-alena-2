@@ -84,6 +84,7 @@
                 <th>identificación</th>
                 <th>estado</th>
                 <th>concepto</th>
+                <th>¿Es PEP?</th>
                 <th>creado</th>
               </tr>
             </thead>
@@ -100,6 +101,7 @@
                             <td>{{$item->identification_number}}</td>
                             <td>{{$item->status}}</td>
                             <td>{{$item->result}}</td>
+                            <td><span class="badge @if($item->is_pep === 'Sí') badge-error @else badge-success @endif">{{$item->is_pep ?? '-'}}</span></td>
                             <td>{{$item->created_at}}</td>
                         </tr>
                     @endforeach

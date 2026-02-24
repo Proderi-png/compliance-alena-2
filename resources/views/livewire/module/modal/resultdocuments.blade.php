@@ -89,10 +89,88 @@
         @endif
     </div>
 
-    <!-- Columna de Concept Document -->
-    @if (!empty($record->concept_document))
-        <div class="space-y-4">
-            <!-- Card con Header Gradiente -->
+    <!-- Columna de Concepto y PEP -->
+    <div class="space-y-4">
+        <!-- Card de Concepto -->
+        @if (!empty($record->result))
+            <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
+                <!-- Header con gradiente -->
+                <div class="bg-gradient-to-r from-warning to-error p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-lg p-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7-4a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-white font-bold text-lg">Concepto Emitido</h3>
+                            <p class="text-white/80 text-xs">Resultado de la debida diligencia</p>
+                        </div>
+                        <div class="badge badge-lg font-semibold"
+                             @class(['badge-success' => $record->result === 'Favorable',
+                                     'badge-error' => $record->result === 'Desfavorable',
+                                     'badge-warning' => $record->result === 'Favorable con observación',
+                                     'badge-info' => $record->result === 'Sin Definir'])>
+                            {{ $record->result }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido -->
+                <div class="card-body p-4 space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-base-200 rounded-lg">
+                        <span class="font-semibold text-sm text-base-content">Concepto:</span>
+                        <span class="text-sm font-bold"
+                              @class(['text-success' => $record->result === 'Favorable',
+                                      'text-error' => $record->result === 'Desfavorable',
+                                      'text-warning' => $record->result === 'Favorable con observación',
+                                      'text-info' => $record->result === 'Sin Definir'])>
+                            {{ $record->result }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        <!-- Card de PEP -->
+        @if (!empty($record->is_pep))
+            <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
+                <!-- Header con gradiente -->
+                <div class="bg-gradient-to-r from-info to-warning p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-white/20 backdrop-blur-sm rounded-lg p-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-white font-bold text-lg">Estado PEP</h3>
+                            <p class="text-white/80 text-xs">Persona Expuesta Políticamente</p>
+                        </div>
+                        <div class="badge badge-lg font-semibold"
+                             @class(['badge-error' => $record->is_pep === 'Sí',
+                                     'badge-success' => $record->is_pep === 'No'])>
+                            {{ $record->is_pep }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido -->
+                <div class="card-body p-4 space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-base-200 rounded-lg">
+                        <span class="font-semibold text-sm text-base-content">¿Es PEP?</span>
+                        <span class="text-sm font-bold"
+                              @class(['text-error' => $record->is_pep === 'Sí',
+                                      'text-success' => $record->is_pep === 'No'])>
+                            {{ $record->is_pep }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        <!-- Card con Concepto Document -->
+        @if (!empty($record->concept_document))
             <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
                 <!-- Header con gradiente -->
                 <div class="bg-gradient-to-r from-accent to-info p-4">
@@ -103,7 +181,7 @@
                             </svg>
                         </div>
                         <div class="flex-1">
-                            <h3 class="text-white font-bold text-lg">Debida Diligencia</h3>
+                            <h3 class="text-white font-bold text-lg">Documento de Concepto</h3>
                             <p class="text-white/80 text-xs">Concepto de verificación</p>
                         </div>
                         <div class="badge badge-success badge-lg font-semibold">
@@ -137,6 +215,6 @@
                     </a>
                 </div>
             </div>
-        </div>
-    @endif
+        @endif
+    </div>
 </div>

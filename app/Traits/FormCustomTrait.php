@@ -208,6 +208,21 @@ trait FormCustomTrait
         });
     }
 
+    public function SelectPEP()
+    {
+        return Select::make('is_pep')
+        ->label('¿Es la contraparte PEP? (Persona Expuesta Políticamente)')
+        ->options([
+            'Sí' => 'Sí',
+            'No' => 'No',
+        ])
+        ->required()
+        ->reactive()
+        ->visible(function (Get $get) {
+            return $get('status') === 'Realizado';
+        });
+    }
+
     public function InputUrl(array $prop = [])
     {
         $visible             = $prop['visible']             ?? true;
