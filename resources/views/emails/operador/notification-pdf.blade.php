@@ -48,6 +48,9 @@
         <td colspan="2" style="padding: 18px 80px;"><strong>No. Consulta:</strong> #C{{$number_queries}}.</td>
     </tr>
     <tr>
+        <td colspan="2" style="padding: 18px 80px;"><strong>¿Es PEP? (Persona Expuesta Políticamente):</strong> <span style="font-weight: bold; @if($is_pep === 'Sí') color: #FF0000; @else color: #008000; @endif">{{$is_pep ?? 'No definido'}}</span></td>
+    </tr>
+    <tr>
         <td colspan="2" style="text-align: center; font-weight: bold; padding: 50px 80px;">
             Por lo tanto, se emite el concepto <br><span style="text-transform: uppercase;">{{$item->result}}</span>.
             <br>

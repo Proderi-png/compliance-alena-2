@@ -59,6 +59,7 @@ class NotificationResultMail extends Mailable
             'comment' => $this->comment,
             'observations' => $this->observations,
             'color' => $this->color,
+            'is_pep' => $this->item->is_pep,
         ]);
 
         // Configurar las opciones del PDF
@@ -98,6 +99,7 @@ class NotificationResultMail extends Mailable
                 'comment' => $this->comment,
                 'observations' => $this->observations,
                 'color' => $this->color,
+                'is_pep' => $this->item->is_pep,
             ])
             ->attachData($pdf->output(), 'Resultado_Solicitud.pdf', [
                 'mime' => 'application/pdf',

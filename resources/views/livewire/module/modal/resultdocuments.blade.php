@@ -136,7 +136,7 @@
         @if (!empty($record->is_pep))
             <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
                 <!-- Header con gradiente -->
-                <div class="bg-gradient-to-r from-info to-warning p-4">
+                <div class="bg-gradient-to-r from-info to-info p-4">
                     <div class="flex items-center gap-3">
                         <div class="bg-white/20 backdrop-blur-sm rounded-lg p-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -147,23 +147,7 @@
                             <h3 class="text-white font-bold text-lg">Estado PEP</h3>
                             <p class="text-white/80 text-xs">Persona Expuesta Políticamente</p>
                         </div>
-                        <div class="badge badge-lg font-semibold"
-                             @class(['badge-error' => $record->is_pep === 'Sí',
-                                     'badge-success' => $record->is_pep === 'No'])>
-                            {{ $record->is_pep }}
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contenido -->
-                <div class="card-body p-4 space-y-3">
-                    <div class="flex items-center justify-between p-3 bg-base-200 rounded-lg">
-                        <span class="font-semibold text-sm text-base-content">¿Es PEP?</span>
-                        <span class="text-sm font-bold"
-                              @class(['text-error' => $record->is_pep === 'Sí',
-                                      'text-success' => $record->is_pep === 'No'])>
-                            {{ $record->is_pep }}
-                        </span>
+                        <div class="text-white font-bold text-lg">{{ $record->is_pep }}</div>
                     </div>
                 </div>
             </div>
