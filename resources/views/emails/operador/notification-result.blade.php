@@ -66,11 +66,7 @@
                         style="color: {{ $color ?? '#000000' }}">{{$item->result}} <br><br></strong>
                     <br>
                 <p style="text-align: center; margin-top: 20px;">
-                    <a href="{{ route('ope.service-request.read-documents', ['base64' => base64_encode('code=' . $item->code)]) }}"
-                        target="_blank"
-                        style="display: inline-block; background-color: #007BFF; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 5px; font-weight: bold;">
-                        Descargar Informe
-                    </a>
+                   
                 </p>
                 <br>
                 </p>
