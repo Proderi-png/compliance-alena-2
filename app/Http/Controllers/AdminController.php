@@ -134,4 +134,9 @@ class AdminController extends Controller
     {
         return view('oficial.clients.users.create', compact('id'));
     }
+
+    public function oficial_segmentations()
+    {
+        return view('oficial.segmentation.index');
+    }
 }

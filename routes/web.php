@@ -305,6 +305,7 @@ Route::middleware(['auth'])
 | - Ver usuarios de clientes asignados
 | - Crear usuarios para sus clientes asignados
 | - Validación de seguridad: Solo puede acceder a sus clientes
+| - Segmentaciones de contrapartes de los clientes asignados al oficial de cumplimiento
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'can:Oficial de Cumplimiento'])
@@ -316,6 +317,8 @@ Route::middleware(['auth', 'can:Oficial de Cumplimiento'])
         Route::get('/clients/{id}', [AdminController::class, 'oficial_client_show'])->name('oficial.clients.show');
         // Crear usuario para un cliente asignado (con validación de asignación)
         Route::get('/clients/{id}/user/create', [AdminController::class, 'oficial_client_user_create'])->name('oficial.clients.user.create');
+        // Segmentaciones de contrapartes de los clientes asignados al oficial de cumplimiento
+        Route::get('/clients/segmentations', [AdminController::class, 'oficial_segmentations'])->name('oficial.clients.segmentations');
     });
 
 /*
