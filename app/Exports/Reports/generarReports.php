@@ -61,8 +61,6 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
             "Persona de contacto",
             "Cargo de la persona de contacto",
             "Correo de la persona de contacto",
-            "Estado",
-            "Fecha de finalizado el servicio",
             "Estado"
         ];
     }
