@@ -92,6 +92,29 @@ class ServiceRequests
         return $query->count();
     }
 
+    /**
+     * Métodos para contar TODAS las solicitudes sin filtro de usuario (para dashboard)
+     */
+    public static function countStatusAll($status)
+    {
+        return ServiceRequestModel::where('status', $status)->count();
+    }
+
+    public static function countStatusInAll($array)
+    {
+        return ServiceRequestModel::whereIn('status', $array)->count();
+    }
+
+    public static function countwhereNotInAll($array)
+    {
+        return ServiceRequestModel::whereNotIn('status', $array)->count();
+    }
+
+    public static function countAll()
+    {
+        return ServiceRequestModel::count();
+    }
+
 
     public static function uploadFile($arrayfile, $folderPath, $serviceStorage = "default")
     {
