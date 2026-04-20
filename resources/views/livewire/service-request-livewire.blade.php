@@ -2,7 +2,7 @@
     <div class="xl:px-10 2xl:px-20">
 
         {{-- Card header con gradiente --}}
-        <div class="card bg-gradient-to-r from-accent to-secondary text-accent-content shadow-xl mb-6">
+        <div class="card bg-success text-success-content shadow-xl mb-6">
             <div class="card-body">
                 <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
                     {{-- Título y descripción --}}

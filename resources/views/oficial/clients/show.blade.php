@@ -4,7 +4,7 @@
     <x-content.section class="space-y-6">
 
         {{-- Header Card --}}
-        <div class="card bg-gradient-to-r from-info to-primary text-primary-content shadow-xl">
+        <div class="card bg-success text-success-content shadow-xl">
             <div class="card-body">
                 <div class="flex items-start justify-between gap-4">
                     <div class="flex items-center gap-4 flex-1">

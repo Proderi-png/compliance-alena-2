@@ -61,21 +61,21 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <p class="text-base-content/70 text-sm font-semibold">Solicitudes Pendientes</p>
-                            <h2 class="card-title text-5xl font-bold text-orange-600">{{ $pendingRequests }}</h2>
+                            <h2 class="card-title text-5xl font-bold">{{ $pendingRequests }}</h2>
                         </div>
-                        <div class="bg-orange-100 p-4 rounded-full">
-                            <x-heroicon-o-inbox-stack class="h-10 w-10 text-orange-500" />
+                        <div class="p-4 rounded-full">
+                            <x-heroicon-o-inbox-stack class="h-10 w-10 text-gray-400" />
                         </div>
                     </div>
                     <div class="divider my-2"></div>
                     <div class="card-actions justify-end">
                         @if($isOperador)
-                            <a href="{{ route('operador.unattended') }}" class="btn btn-sm btn-warning gap-2">
+                            <a href="{{ route('operador.unattended') }}" class="btn btn-sm btn-success gap-2">
                                 <x-heroicon-o-arrow-right class="h-4 w-4" />
                                 Ver
                             </a>
                         @else
-                            <a href="{{ route('ope.service-request.index') }}" class="btn btn-sm btn-warning gap-2">
+                            <a href="{{ route('ope.service-request.index') }}" class="btn btn-sm btn-success gap-2">
                                 <x-heroicon-o-arrow-right class="h-4 w-4" />
                                 Ver
                             </a>
@@ -90,21 +90,21 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <p class="text-base-content/70 text-sm font-semibold">Solicitudes en Proceso</p>
-                            <h2 class="card-title text-5xl font-bold text-blue-600">{{ $inProcessRequests }}</h2>
+                            <h2 class="card-title text-5xl font-bold">{{ $inProcessRequests }}</h2>
                         </div>
-                        <div class="bg-blue-100 p-4 rounded-full">
-                            <x-heroicon-o-clock class="h-10 w-10 text-blue-500" />
+                        <div class="p-4 rounded-full">
+                            <x-heroicon-o-clock class="h-10 w-10 text-gray-400" />
                         </div>
                     </div>
                     <div class="divider my-2"></div>
                     <div class="card-actions justify-end">
                         @if($isOperador)
-                            <a href="{{ route('operador.assigned') }}" class="btn btn-sm btn-info gap-2">
+                            <a href="{{ route('operador.assigned') }}" class="btn btn-sm btn-success gap-2">
                                 <x-heroicon-o-arrow-right class="h-4 w-4" />
                                 Ver
                             </a>
                         @else
-                            <a href="{{ route('ope.service-request.index') }}" class="btn btn-sm btn-info gap-2">
+                            <a href="{{ route('ope.service-request.index') }}" class="btn btn-sm btn-success gap-2">
                                 <x-heroicon-o-arrow-right class="h-4 w-4" />
                                 Ver
                             </a>
@@ -123,9 +123,9 @@
                         <div class="flex items-center justify-between">
                             <div>
                                 <p class="text-base-content/70 text-sm">Solicitudes Completadas</p>
-                                <h3 class="text-3xl font-bold text-green-600">{{ $completedRequests }}</h3>
+                                <h3 class="text-3xl font-bold">{{ $completedRequests }}</h3>
                             </div>
-                            <x-heroicon-o-check-circle class="h-8 w-8 text-green-400" />
+                            <x-heroicon-o-check-circle class="h-8 w-8 text-gray-400" />
                         </div>
                     </div>
                 </div>
@@ -136,9 +136,9 @@
                         <div class="flex items-center justify-between">
                             <div>
                                 <p class="text-base-content/70 text-sm">DD Intensificadas</p>
-                                <h3 class="text-3xl font-bold text-yellow-600">{{ $intensifiedRequests }}</h3>
+                                <h3 class="text-3xl font-bold">{{ $intensifiedRequests }}</h3>
                             </div>
-                            <x-heroicon-o-exclamation-triangle class="h-8 w-8 text-yellow-400" />
+                            <x-heroicon-o-exclamation-triangle class="h-8 w-8 text-gray-400" />
                         </div>
                     </div>
                 </div>
@@ -149,9 +149,9 @@
                         <div class="flex items-center justify-between">
                             <div>
                                 <p class="text-base-content/70 text-sm">Solicitudes Rechazadas</p>
-                                <h3 class="text-3xl font-bold text-red-600">{{ $rejectedRequests }}</h3>
+                                <h3 class="text-3xl font-bold">{{ $rejectedRequests }}</h3>
                             </div>
-                            <x-heroicon-o-x-circle class="h-8 w-8 text-red-400" />
+                            <x-heroicon-o-x-circle class="h-8 w-8 text-gray-400" />
                         </div>
                     </div>
                 </div>
@@ -161,9 +161,9 @@
                         <div class="flex items-center justify-between">
                             <div>
                                 <p class="text-base-content/70 text-sm">Solicitudes Canceladas</p>
-                                <h3 class="text-3xl font-bold text-red-600">{{ $canceledRequests }}</h3>
+                                <h3 class="text-3xl font-bold">{{ $canceledRequests }}</h3>
                             </div>
-                            <x-heroicon-o-x-circle class="h-8 w-8 text-red-400" />
+                            <x-heroicon-o-x-circle class="h-8 w-8 text-gray-400" />
                         </div>
                     </div>
                 </div>
