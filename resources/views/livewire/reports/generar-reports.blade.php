@@ -99,10 +99,10 @@
                             <td>{{$item->type_service}}</td>
                             <td>{{$item->name_of_the_evaluated}}</td>
                             <td>{{$item->identification_number}}</td>
-                            <td>{{$item->status}}</td>
+                            <td><span class="badge">{{$item->status}}</span></td>
                             <td>{{$item->result}}</td>
-                            <td><span class="badge @if($item->is_pep === 'Sí') badge-error @else badge-success @endif">{{$item->is_pep ?? '-'}}</span></td>
-                            <td>{{$item->created_at}}</td>
+                            <td><span class="badge">{{$item->is_pep ?? '-'}}</span></td>
+                            <td>{{\Carbon\Carbon::parse($item->created_at)->format('d/m/y h:i:s A')}}</td>
                         </tr>
                     @endforeach
                 @else
