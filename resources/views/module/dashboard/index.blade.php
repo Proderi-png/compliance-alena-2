@@ -4,7 +4,7 @@
 
     <div class="grid grid-cols-1 gap-6">
         <!-- Sección de Bienvenida - Pequeña -->
-        <div class="col-span-full">
+        <div class="col-span-full grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="card bg-base-100 shadow">
                 <div class="card-body">
                     <div class="flex items-center justify-between">
@@ -36,6 +36,18 @@
                                     this.closest('form').submit();"
                                 class="link link-hover text-sm">Cerrar sesión</a>
                         </form>
+                    </div>
+                </div>
+            </div>
+            <!-- Total de Solicitudes -->
+            <div class="card bg-base-100 shadow">
+                <div class="card-body">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-base-content/70 text-sm">Total de Solicitudes</p>
+                            <h3 class="text-3xl font-bold">{{ $totalRequests }}</h3>
+                        </div>
+                        <x-heroicon-o-document-text class="h-8 w-8 text-gray-400" />
                     </div>
                 </div>
             </div>
@@ -105,19 +117,6 @@
         <!-- Tarjetas Adicionales de Estadísticas -->
         <div class="col-span-full">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <!-- Total de Solicitudes -->
-                <div class="card bg-base-100 shadow">
-                    <div class="card-body">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <p class="text-base-content/70 text-sm">Total de Solicitudes</p>
-                                <h3 class="text-3xl font-bold">{{ $totalRequests }}</h3>
-                            </div>
-                            <x-heroicon-o-document-text class="h-8 w-8 text-gray-400" />
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Solicitudes Completadas -->
                 <div class="card bg-base-100 shadow">
                     <div class="card-body">
@@ -151,6 +150,18 @@
                             <div>
                                 <p class="text-base-content/70 text-sm">Solicitudes Rechazadas</p>
                                 <h3 class="text-3xl font-bold text-red-600">{{ $rejectedRequests }}</h3>
+                            </div>
+                            <x-heroicon-o-x-circle class="h-8 w-8 text-red-400" />
+                        </div>
+                    </div>
+                </div>
+                <!-- Canceladas -->
+                 <div class="card bg-base-100 shadow">
+                    <div class="card-body">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-base-content/70 text-sm">Solicitudes Canceladas</p>
+                                <h3 class="text-3xl font-bold text-red-600">{{ $canceledRequests }}</h3>
                             </div>
                             <x-heroicon-o-x-circle class="h-8 w-8 text-red-400" />
                         </div>
