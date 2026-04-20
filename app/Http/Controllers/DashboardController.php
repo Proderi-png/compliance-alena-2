@@ -15,7 +15,7 @@ class DashboardController extends Controller
         $user = Auth::user();
 
         // Verificar si el usuario tiene el rol 'root'
-        $isRoot = $user->hasRole('root');
+        $isRoot = $user->hasRole('Root');
 
         if ($isRoot) {
             // Si es ROOT: mostrar TODAS las solicitudes del sistema
