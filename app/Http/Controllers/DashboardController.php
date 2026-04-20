@@ -14,14 +14,16 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
 
-        // Conteos de solicitudes por estado (SIN filtro de usuario - todas del sistema)
+        // Solicitudes Pendientes - TODAS del sistema (sin operador asignado)
         $pendingRequests = ServiceRequests::countStatusAll('Pendiente');
-        $inProcessRequests = ServiceRequests::countwhereNotInAll(['Pendiente', 'Rechazada', 'Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
-        $completedRequests = ServiceRequests::countStatusAll('Realizado');
-        $rejectedRequests = ServiceRequests::countStatusAll('Rechazada');
-        $intensifiedRequests = ServiceRequests::countStatusAll('Intensificada');
-        $canceledRequests = ServiceRequests::countStatusInAll(['Cancelada', 'Cancelada por el cliente']);
-        $totalRequests = ServiceRequests::countAll();
+        
+        // Las demás solicitudes - solo del usuario actual
+        $inProcessRequests = ServiceRequests::countwhereNotIn(['Pendiente', 'Rechazada', 'Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
+        $completedRequests = ServiceRequests::countStatus('Realizado');
+        $rejectedRequests = ServiceRequests::countStatus('Rechazada');
+        $intensifiedRequests = ServiceRequests::countStatus('Intensificada');
+        $canceledRequests = ServiceRequests::countStatusIn(['Cancelada', 'Cancelada por el cliente']);
+        $totalRequests = ServiceRequests::count();
 
         // Determinar si el usuario es operador
         $isOperador = $user->hasPermissionTo('operador.service');
