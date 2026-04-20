@@ -16,7 +16,7 @@ class DashboardController extends Controller
 
         // Solicitudes Pendientes - TODAS del sistema (sin operador asignado)
         $pendingRequests = ServiceRequests::countStatusAll('Pendiente');
-        
+
         // Las demás solicitudes - solo del usuario actual
         $inProcessRequests = ServiceRequests::countwhereNotIn(['Pendiente', 'Rechazada', 'Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
         $completedRequests = ServiceRequests::countStatus('Realizado');
