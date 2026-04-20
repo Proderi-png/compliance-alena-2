@@ -1,6 +1,6 @@
 <div class="space-y-3">
     {{-- Header con gradiente --}}
-    <div class="bg-gradient-to-r from-primary to-secondary text-primary-content rounded-lg p-4 shadow-lg">
+    <div class="bg-success text-success-content rounded-lg p-4 shadow-lg">
         <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div class="bg-base-100/20 backdrop-blur-sm rounded-xl p-2">

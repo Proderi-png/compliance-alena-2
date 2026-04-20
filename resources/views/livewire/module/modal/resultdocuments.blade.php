@@ -10,7 +10,7 @@
             <!-- Card con Header Gradiente -->
             <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
                 <!-- Header con gradiente -->
-                <div class="bg-gradient-to-r from-primary to-secondary p-4">
+                <div class="bg-success p-4">
                     <div class="flex items-center gap-3">
                         <div class="bg-white/20 backdrop-blur-sm rounded-lg p-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -95,7 +95,7 @@
         @if (!empty($record->result))
             <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
                 <!-- Header con gradiente -->
-                <div class="bg-gradient-to-r from-warning to-error p-4">
+                <div class="bg-warning p-4">
                     <div class="flex items-center gap-3">
                         <div class="bg-white/20 backdrop-blur-sm rounded-lg p-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -122,7 +122,7 @@
         @if (!empty($record->is_pep))
             <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
                 <!-- Header con gradiente -->
-                <div class="bg-gradient-to-r from-info to-info p-4">
+                <div class="bg-info p-4">
                     <div class="flex items-center gap-3">
                         <div class="bg-white/20 backdrop-blur-sm rounded-lg p-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
