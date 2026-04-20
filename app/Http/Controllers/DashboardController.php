@@ -14,16 +14,29 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
 
-        // Solicitudes Pendientes - TODAS del sistema (sin operador asignado)
-        $pendingRequests = ServiceRequests::countStatusAll('Pendiente');
+        // Verificar si el usuario tiene el rol 'root'
+        $isRoot = $user->hasRole('root');
 
-        // Las demás solicitudes - solo del usuario actual
-        $inProcessRequests = ServiceRequests::countwhereNotIn(['Pendiente', 'Rechazada', 'Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
-        $completedRequests = ServiceRequests::countStatus('Realizado');
-        $rejectedRequests = ServiceRequests::countStatus('Rechazada');
-        $intensifiedRequests = ServiceRequests::countStatus('Intensificada');
-        $canceledRequests = ServiceRequests::countStatusIn(['Cancelada', 'Cancelada por el cliente']);
-        $totalRequests = ServiceRequests::count();
+        if ($isRoot) {
+            // Si es ROOT: mostrar TODAS las solicitudes del sistema
+            $pendingRequests = ServiceRequests::countStatusAll('Pendiente');
+            $inProcessRequests = ServiceRequests::countwhereNotInAll(['Pendiente', 'Rechazada', 'Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
+            $completedRequests = ServiceRequests::countStatusAll('Realizado');
+            $rejectedRequests = ServiceRequests::countStatusAll('Rechazada');
+            $intensifiedRequests = ServiceRequests::countStatusAll('Intensificada');
+            $canceledRequests = ServiceRequests::countStatusInAll(['Cancelada', 'Cancelada por el cliente']);
+            $totalRequests = ServiceRequests::countAll();
+        } else {
+            // Si NO es ROOT: mostrar solo solicitudes del usuario conectado
+            // EXCEPTO Pendientes que siempre muestra todas (sin asignar)
+            $pendingRequests = ServiceRequests::countStatusAll('Pendiente');
+            $inProcessRequests = ServiceRequests::countwhereNotIn(['Pendiente', 'Rechazada', 'Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
+            $completedRequests = ServiceRequests::countStatus('Realizado');
+            $rejectedRequests = ServiceRequests::countStatus('Rechazada');
+            $intensifiedRequests = ServiceRequests::countStatus('Intensificada');
+            $canceledRequests = ServiceRequests::countStatusIn(['Cancelada', 'Cancelada por el cliente']);
+            $totalRequests = ServiceRequests::count();
+        }
 
         // Determinar si el usuario es operador
         $isOperador = $user->hasPermissionTo('operador.service');
@@ -36,7 +49,8 @@ class DashboardController extends Controller
             'intensifiedRequests',
             'canceledRequests',
             'totalRequests',
-            'isOperador'
+            'isOperador',
+            'isRoot'
         ));
     }
 }
