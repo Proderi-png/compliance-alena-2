@@ -30,6 +30,7 @@ use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Group;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 use Filament\Actions\StaticAction;
@@ -264,6 +265,25 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             return $get('status') === 'Realizado';
                         }),
 
+                    Group::make([
+                        TextInput::make('contact_person_name')
+                            ->label('Nombre de la persona de contacto')
+                            ->required(fn(Get $get) => $get('status') === 'Realizado'),
+
+                        TextInput::make('contact_person_position')
+                            ->label('Cargo de la persona de contacto')
+                            ->required(fn(Get $get) => $get('status') === 'Realizado'),
+
+                        TextInput::make('contact_person_email')
+                            ->label('Correo de la persona de contacto')
+                            ->email()
+                            ->required(fn(Get $get) => $get('status') === 'Realizado'),
+                    ])
+                        ->visible(function (Get $get) {
+                            return $get('status') === 'Realizado';
+                        })
+                        ->columns(3),
+
                     TextInput::make('url')
                         ->url()
                         ->label('Link del informe')
@@ -422,7 +442,10 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'operador_to_customer_comment'  => $data['comments'],
                             'result_document'               => $link,
                             'status_accounting'             => 'Por facturar',
-                            'date_end_service'              => now()
+                            'date_end_service'              => now(),
+                            'contact_person_name'           => $data['contact_person_name'],
+                            'contact_person_position'       => $data['contact_person_position'],
+                            'contact_person_email'          => $data['contact_person_email'],
                         ]);
 
                         $this->dispatch('alert', [
@@ -444,7 +467,10 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'result_document'               => $links,
                             'operador_to_customer_comment'  => $data['comments'],
                             'status_accounting'             => 'Por facturar',
-                            'date_end_service'              => now()
+                            'date_end_service'              => now(),
+                            'contact_person_name'           => $data['contact_person_name'],
+                            'contact_person_position'       => $data['contact_person_position'],
+                            'contact_person_email'          => $data['contact_person_email'],
                         ]);
                         $this->dispatch('alert', [
                             'title'=> 'Gracias!',
@@ -490,7 +516,11 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'operador_to_customer_comment' => $data['comments'],
                             'result_document'              => $link,
                             'status_accounting'            => 'Por facturar',
-                            'date_end_service'             => now()
+                            'date_end_service'             => now(),
+                            'contact_person_name'           => $data['contact_person_name'],
+                            'contact_person_position'       => $data['contact_person_position'],
+                            'contact_person_email'          => $data['contact_person_email']
+
                         ]);
 
                         $this->dispatch('alert', [
@@ -511,7 +541,11 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'result_document'              => $links,
                             'status_accounting'            => 'Por facturar',
                             'operador_to_customer_comment' => $data['comments'],
-                            'date_end_service'             => now()
+                            'date_end_service'             => now(),
+                            'contact_person_name'           => $data['contact_person_name'],
+                            'contact_person_position'       => $data['contact_person_position'],
+                            'contact_person_email'          => $data['contact_person_email']
+
                         ]);
                         $this->dispatch('alert', [
                             'title'=> 'Gracias!',

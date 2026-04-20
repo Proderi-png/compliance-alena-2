@@ -43,6 +43,9 @@ class ServiceRequestExport implements FromCollection, WithHeadings, WithMapping,
             'Estado',
             'Resultado',
             'Documento de resultado',
+            'Persona de contacto',
+            'Cargo de la persona de contacto',
+            'Correo de la persona de contacto',
             'Fecha de solicitud',
             'Tipo de prueba',
             'Centro de costo'
@@ -64,9 +67,13 @@ class ServiceRequestExport implements FromCollection, WithHeadings, WithMapping,
             $serviceRequests->status,
             $serviceRequests->result,
             route('ope.service-request.read-documents', ['base64' => base64_encode('code='.$serviceRequests->code)]),
+            $serviceRequests->contact_person_name ?? 'No aplica',
+            $serviceRequests->contact_person_position ?? 'No aplica',
+            $serviceRequests->contact_person_email ?? 'No aplica',
             $serviceRequests->created_at,
             $serviceRequests->polygraphRequest->type_of_test ?? 'No aplica',
-            $serviceRequests->vettingRequest->cost_center ?? 'No aplica'
+            $serviceRequests->vettingRequest->cost_center ?? 'No aplica',
+
         ];
     }
 }

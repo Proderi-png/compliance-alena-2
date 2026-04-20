@@ -55,6 +55,13 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
             "Formatos",
             "Concepto",
             "Informe",
+            "Resultado",
+            "Estado del proveedor",
+            "Fecha de finalizado el servicio",
+            "Persona de contacto",
+            "Cargo de la persona de contacto",
+            "Correo de la persona de contacto",
+            "Estado",
             "Fecha de finalizado el servicio",
             "Estado"
         ];
@@ -109,6 +116,9 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
             $row->result,
             $row->supplier_status,
             $row->date_end_service,
+            $row->contact_person_name,
+            $row->contact_person_position,
+            $row->contact_person_email,
             $row->status,
         ];
 
