@@ -50,12 +50,10 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
             "Cargo",
             "Ciudad",
             "Comentario del Cliente",
-            "Comentario del Operador",
-            "Comentario del Operador al Cliente",
             "Formatos",
-            "Concepto",
             "Informe",
-            "Resultado",
+            "Documento Proveedor",
+            "Concepto",
             "Estado del proveedor",
             "Fecha de finalizado el servicio",
             "Persona de contacto",
@@ -67,7 +65,7 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
 
     public function styles(Worksheet $sheet)
     {
-        $colum = 'R';
+        $colum = 'V';
         $sheet->getStyle('A1:' . $colum . '1')->applyFromArray([
             'font' => [
                 'bold' => true
