@@ -56,7 +56,7 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
             ->query($this->getTableQuery())
             ->poll('5s')
             ->heading('SOLICITUDES SIN ATENDER')
-            ->defaultSort('created_at', 'desc')
+            ->defaultSort('updated_at', 'desc')
             ->columns(
                 [
                     TextColumn::make('code')->label('Código')->sortable()->searchable()->toggleable(),
@@ -84,8 +84,8 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
                             'Rechazada'                         => 'danger',
                             'Cancelada por el cliente'          => 'danger',
                         }),
-                    TextColumn::make('created_at')->sortable()->dateTime()->label('Fecha de solicitud')->toggleable(isToggledHiddenByDefault: true),
-                    TextColumn::make('updated_at')->sortable()->dateTime()->label('Fecha de Actualización')->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('created_at')->sortable()->dateTime('d/m/y h:i A')->label('Fecha de solicitud'),
+                    TextColumn::make('updated_at')->sortable()->dateTime('d/m/y h:i:s A')->label('Fecha de Actualización'),
                 ]
             )
             ->filters([
