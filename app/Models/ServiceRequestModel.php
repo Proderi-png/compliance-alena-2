@@ -14,7 +14,52 @@ class ServiceRequestModel extends Model
 
 
     protected $table = 'service_requests';
-    protected $guarded = [];
+
+    protected $fillable = [
+        'user_operador_id',
+        'user_id',
+        'provider_visit_id',
+        'provider_polygraphy_id',
+        'code',
+        'type_service',
+        'name_of_the_evaluated',
+        'identification_number',
+        'type_document',
+        'person_type',
+        'counterparty',
+        'workstation',
+        'phone_1',
+        'phone_2',
+        'address',
+        'city',
+        'customer_comment',
+        'operador_comment',
+        'supplier_comment',
+        'operador_to_supplier_comment',
+        'operador_to_customer_comment',
+        'formats',
+        'members',
+        'result',
+        'result_document',
+        'supplier_result_document',
+        'supplier_status',
+        'date_of_polygraphy',
+        'date_of_polygraphy_finalized',
+        'date_of_visit',
+        'date_of_visit_finalized',
+        'num_fact_supplier',
+        'num_fact',
+        'date_modify_num_fact',
+        'num_siigo',
+        'date_modify_num_siigo',
+        'status_accounting',
+        'status_payment_supplier',
+        'status',
+        'date_end_service',
+        'contact_person_name',
+        'contact_person_position',
+        'contact_person_email',
+    ];
 
     const TYPE_SERVICE  = ['Debida Diligencia'];
     const RESULT        = ['Favorable','Desfavorable','Sin Definir', 'Para revisión'];
