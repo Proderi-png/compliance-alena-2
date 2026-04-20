@@ -118,9 +118,9 @@
                 </x-nav-link>
             </li>
 
-            <li class="menu-title mt-4">
+            {{-- <li class="menu-title mt-4">
                 <span>{{ __('Segmentacion') }}</span>
-            </li>
+            </li> --}}
 
             {{-- <li>
                 <x-nav-link :href="route('oficial.clients.segmentations')" :active="request()->routeIs('oficial.clients.segmentations*')" class="flex gap-4">
