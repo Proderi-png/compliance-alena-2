@@ -10,7 +10,7 @@
             <!-- Card con Header Gradiente -->
             <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
                 <!-- Header con gradiente -->
-                <div class="bg-success p-4">
+                <div class="bg-base-100 p-4">
                     <div class="flex items-center gap-3">
                         <div class="bg-white/20 backdrop-blur-sm rounded-lg p-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -34,7 +34,7 @@
                             @foreach ($informes as $informe)
                                 <a href="{{ route('ope.service-request.read-documents', ['base64' => base64_encode('code=' . $record->code . '&informe=' . $count)]) }}"
                                     class="group flex items-center gap-4 p-4 bg-gradient-to-br from-error/5 to-error/10 rounded-lg border-2 border-error/20 hover:border-error hover:shadow-lg transition-all duration-300 cursor-pointer">
-                                    <div class="flex-shrink-0 bg-error/10 group-hover:bg-error/20 rounded-full p-3 transition-colors duration-300">
+                                    <div class="flex-shrink-0 bg-gray-200 group-hover:bg-gray-300 rounded-full p-3 transition-colors duration-300">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-error" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                         </svg>
@@ -95,7 +95,7 @@
         @if (!empty($record->result))
             <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
                 <!-- Header con gradiente -->
-                <div class="bg-warning p-4">
+                <div class="bg-base-100 p-4">
                     <div class="flex items-center gap-3">
                         <div class="bg-white/20 backdrop-blur-sm rounded-lg p-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -122,7 +122,7 @@
         @if (!empty($record->is_pep))
             <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
                 <!-- Header con gradiente -->
-                <div class="bg-info p-4">
+                <div class="bg-base-100 p-4">
                     <div class="flex items-center gap-3">
                         <div class="bg-white/20 backdrop-blur-sm rounded-lg p-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -168,7 +168,7 @@
                     <a href="{{ route('ope.service-request.read-documents-concepts', ['base64' => base64_encode('code=' . $record->code)]) }}"
                         class="group flex items-center gap-4 p-4 bg-gradient-to-br from-success/5 to-success/10 rounded-lg border-2 border-success/20 hover:border-success hover:shadow-lg transition-all duration-300 cursor-pointer"
                         download>
-                        <div class="flex-shrink-0 bg-success/10 group-hover:bg-success/20 rounded-full p-3 transition-colors duration-300">
+                        <div class="flex-shrink-0 bg-gray-200 group-hover:bg-gray-300 rounded-full p-3 transition-colors duration-300">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>

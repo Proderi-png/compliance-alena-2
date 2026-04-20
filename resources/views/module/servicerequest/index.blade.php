@@ -5,7 +5,7 @@
     <x-content.section class="space-y-6">
 
         {{-- Card header con gradiente --}}
-        <div class="card bg-success text-success-content shadow-xl">
+        <div class="card bg-base-100 text-base-content shadow-xl">
             <div class="card-body">
                 <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
                     {{-- Título y estadística destacada --}}

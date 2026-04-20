@@ -1,6 +1,6 @@
 <div class="space-y-3">
     {{-- Header con gradiente --}}
-    <div class="bg-success text-success-content rounded-lg p-4 shadow-lg">
+    <div class="bg-base-100 text-base-content rounded-lg p-4 shadow-lg">
         <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div class="bg-base-100/20 backdrop-blur-sm rounded-xl p-2">
@@ -153,7 +153,7 @@
                                     href="{{ route('ope.documents.formats', ['base64' => base64_encode($file)]) }}"
                                     target="_blank" rel="noopener noreferrer">
                                     <div class="flex items-center gap-2 flex-1 min-w-0">
-                                        <div class="bg-error/10 p-1.5 rounded-lg group-hover:bg-error/20 transition-colors flex-shrink-0">
+                                        <div class="bg-gray-200 p-1.5 rounded-lg group-hover:bg-gray-300 transition-colors flex-shrink-0">
                                             <x-heroicon-o-document class="h-4 w-4 text-error" />
                                         </div>
                                         <span class="text-xs font-medium truncate">{{ $labels[$key] ?? ucfirst(str_replace('_', ' ', $key)) }}</span>
