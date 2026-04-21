@@ -157,6 +157,7 @@ Route::middleware(['auth', 'can:administrativo'])->group(function () {
 */
 Route::get('/operaciones/service-request/documents/{base64}', [ServiceRequestController::class, 'readDocuments'])->name('ope.service-request.read-documents');
 Route::get('/operaciones/service-request/documents/concepts/{base64}', [ServiceRequestController::class, 'readDocumentsConcepts'])->name('ope.service-request.read-documents-concepts');
+Route::get('/operaciones/service-request/download-concept/{base64}', [ServiceRequestController::class, 'downloadConceptPdf'])->name('ope.service-request.download-concept');
 Route::get('/operations/service-request/send-comments/{base64}', [ServiceRequestController::class, 'sendComments'])->name('ope.service-request.send-comments');
 Route::get('/documents/formats/{base64}', [ServiceRequestController::class, 'getformats'])->name('ope.documents.formats');
 Route::get('/documents/supplers/{base64}', [ServiceRequestController::class, 'getformats'])->name('ope.documents.supplier');

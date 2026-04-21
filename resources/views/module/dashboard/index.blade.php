@@ -18,10 +18,10 @@
                             </div>
                             <div>
                                 <h3 class="font-semibold">Bienvenido, {{ Auth::user()->name . ' ' . Auth::user()->lastname }}</h3>
-                                <p class="text-sm text-base-content/70">
+                                <p class="text-sm text-base-content/90">
                                     <b>Empresa:</b> {{ Auth::user()->company->name ?? 'Sin empresa' }}
                                 </p>
-                                <p class="text-sm text-base-content/70">
+                                <p class="text-sm text-base-content/90">
                                     <b>Roles:</b>
                                     @foreach (Auth::user()->roles as $role)
                                         <span class="badge badge-sm badge-neutral">{{ $role->name }}</span>
@@ -44,10 +44,10 @@
                 <div class="card-body">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-base-content/70 text-sm">Total de Solicitudes</p>
+                            <p class="text-base-content/90 text-sm">Total de Solicitudes</p>
                             <h3 class="text-3xl font-bold">{{ $totalRequests }}</h3>
                         </div>
-                        <x-heroicon-o-document-text class="h-8 w-8 text-gray-400" />
+                        <x-heroicon-o-document-text class="h-8 w-8 text-gray-600" />
                     </div>
                 </div>
             </div>
@@ -60,11 +60,11 @@
                 <div class="card-body">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-base-content/70 text-sm font-semibold">Solicitudes Pendientes</p>
+                            <p class="text-base-content/90 text-sm font-semibold">Solicitudes Pendientes</p>
                             <h2 class="card-title text-5xl font-bold">{{ $pendingRequests }}</h2>
                         </div>
                         <div class="p-4 rounded-full">
-                            <x-heroicon-o-inbox-stack class="h-10 w-10 text-gray-400" />
+                            <x-heroicon-o-inbox-stack class="h-10 w-10 text-gray-600" />
                         </div>
                     </div>
                     <div class="divider my-2"></div>
@@ -89,11 +89,11 @@
                 <div class="card-body">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-base-content/70 text-sm font-semibold">Solicitudes en Proceso</p>
+                            <p class="text-base-content/90 text-sm font-semibold">Solicitudes en Proceso</p>
                             <h2 class="card-title text-5xl font-bold">{{ $inProcessRequests }}</h2>
                         </div>
                         <div class="p-4 rounded-full">
-                            <x-heroicon-o-clock class="h-10 w-10 text-gray-400" />
+                            <x-heroicon-o-clock class="h-10 w-10 text-gray-600" />
                         </div>
                     </div>
                     <div class="divider my-2"></div>
@@ -122,10 +122,10 @@
                     <div class="card-body">
                         <div class="flex items-center justify-between">
                             <div>
-                                <p class="text-base-content/70 text-sm">Solicitudes Completadas</p>
+                                <p class="text-base-content/90 text-sm">Solicitudes Completadas</p>
                                 <h3 class="text-3xl font-bold">{{ $completedRequests }}</h3>
                             </div>
-                            <x-heroicon-o-check-circle class="h-8 w-8 text-gray-400" />
+                            <x-heroicon-o-check-circle class="h-8 w-8 text-gray-600" />
                         </div>
                     </div>
                 </div>
@@ -135,10 +135,10 @@
                     <div class="card-body">
                         <div class="flex items-center justify-between">
                             <div>
-                                <p class="text-base-content/70 text-sm">DD Intensificadas</p>
+                                <p class="text-base-content/90 text-sm">DD Intensificadas</p>
                                 <h3 class="text-3xl font-bold">{{ $intensifiedRequests }}</h3>
                             </div>
-                            <x-heroicon-o-exclamation-triangle class="h-8 w-8 text-gray-400" />
+                            <x-heroicon-o-exclamation-triangle class="h-8 w-8 text-gray-600" />
                         </div>
                     </div>
                 </div>
@@ -148,10 +148,10 @@
                     <div class="card-body">
                         <div class="flex items-center justify-between">
                             <div>
-                                <p class="text-base-content/70 text-sm">Solicitudes Rechazadas</p>
+                                <p class="text-base-content/90 text-sm">Solicitudes Rechazadas</p>
                                 <h3 class="text-3xl font-bold">{{ $rejectedRequests }}</h3>
                             </div>
-                            <x-heroicon-o-x-circle class="h-8 w-8 text-gray-400" />
+                            <x-heroicon-o-x-circle class="h-8 w-8 text-gray-600" />
                         </div>
                     </div>
                 </div>
@@ -160,10 +160,10 @@
                     <div class="card-body">
                         <div class="flex items-center justify-between">
                             <div>
-                                <p class="text-base-content/70 text-sm">Solicitudes Canceladas</p>
+                                <p class="text-base-content/90 text-sm">Solicitudes Canceladas</p>
                                 <h3 class="text-3xl font-bold">{{ $canceledRequests }}</h3>
                             </div>
-                            <x-heroicon-o-x-circle class="h-8 w-8 text-gray-400" />
+                            <x-heroicon-o-x-circle class="h-8 w-8 text-gray-600" />
                         </div>
                     </div>
                 </div>

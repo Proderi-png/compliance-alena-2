@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CompaniesModel;
 use Illuminate\Http\Request;
 use App\Services\ServiceRequests;
+use App\Services\ConceptPdfService;
 use App\Models\ServiceRequestModel;
 use Illuminate\Support\Facades\Auth;
 use App\Models\ReadDocumentsModel as ReadDocuments;
@@ -283,5 +284,48 @@ class ServiceRequestController extends Controller
         }
 
         return $arrayData;
+    }
+
+    /**
+     * Descargar el PDF del concepto emitido
+     * 
+     * @param string $base64
+     * @return \Symfony\Component\HttpFoundation\Response
+     */
+    public function downloadConceptPdf($base64)
+    {
+        try {
+            // Decodificar parámetros
+            $data = $this->getParamsBase64($base64);
+            
+            // Obtener la solicitud de servicio
+            $serviceRequest = ServiceRequests::findByCode($data['code']);
+            
+            if (!$serviceRequest || !$serviceRequest->result) {
+                return abort(404, 'No se encontró la solicitud de servicio o no tiene un concepto emitido');
+            }
+
+            // Registrar la lectura del documento
+            $ipAddress = request()->ip();
+            $device = \Browser::deviceType();
+            $browser = \Browser::browserName();
+
+            ReadDocuments::create([
+                'service_request_id' => $serviceRequest->id,
+                'ip_address' => $ipAddress,
+                'browser' => $browser,
+                'device' => $device,
+            ]);
+
+            // Generar el PDF usando el servicio
+            $pdf = ConceptPdfService::generateConceptPdf($serviceRequest);
+            $fileName = ConceptPdfService::getFileName($serviceRequest);
+
+            // Descargar el PDF
+            return $pdf->download($fileName);
+
+        } catch (\Throwable $th) {
+            return abort(500, 'Error al generar el PDF: ' . $th->getMessage());
+        }
     }
 }

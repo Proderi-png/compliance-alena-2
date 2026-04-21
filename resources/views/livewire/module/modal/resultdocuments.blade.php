@@ -10,7 +10,7 @@
             <!-- Card con Header Gradiente -->
             <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
                 <!-- Header con gradiente -->
-                <div class="bg-base-100 p-4">
+                <div class="bg-slate-800 p-4">
                     <div class="flex items-center gap-3">
                         <div class="bg-white/20 backdrop-blur-sm rounded-lg p-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -41,7 +41,7 @@
                                     </div>
                                     <div class="flex-1">
                                         <span class="text-sm font-bold text-error group-hover:text-error-focus">Informe {{ $count + 1 }}</span>
-                                        <p class="text-xs text-base-content/60">Documento PDF</p>
+                                        <p class="text-xs text-base-content/90 font-medium">Documento PDF</p>
                                     </div>
                                     <div class="flex-shrink-0">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-error group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -62,7 +62,7 @@
                             </div>
                             <div class="flex-1">
                                 <span class="text-sm font-bold text-error group-hover:text-error-focus">Descargar Informe</span>
-                                <p class="text-xs text-base-content/60">Documento PDF</p>
+                                <p class="text-xs text-base-content/90 font-medium">Documento PDF</p>
                             </div>
                             <div class="flex-shrink-0">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-error group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -82,8 +82,8 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                         </svg>
                     </div>
-                    <h3 class="text-base font-semibold text-base-content/70">Sin informes disponibles</h3>
-                    <p class="text-xs text-base-content/50">No hay documentos de consulta Vixor en este momento</p>
+                    <h3 class="text-base font-semibold text-base-content">Sin informes disponibles</h3>
+                    <p class="text-xs text-base-content/80">No hay documentos de consulta Vixor en este momento</p>
                 </div>
             </div>
         @endif
@@ -95,7 +95,7 @@
         @if (!empty($record->result))
             <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
                 <!-- Header con gradiente -->
-                <div class="bg-base-100 p-4">
+                <div class="bg-slate-800 p-4">
                     <div class="flex items-center gap-3">
                         <div class="bg-white/20 backdrop-blur-sm rounded-lg p-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -115,6 +115,28 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Contenido con botón de descarga -->
+                <div class="card-body p-4">
+                    <a href="{{ route('ope.service-request.download-concept', ['base64' => base64_encode('code=' . $record->code)]) }}"
+                        class="group flex items-center gap-4 p-4 bg-gradient-to-br from-success/5 to-success/10 rounded-lg border-2 border-success/20 hover:border-success hover:shadow-lg transition-all duration-300 cursor-pointer"
+                        download>
+                        <div class="flex-shrink-0 bg-gray-200 group-hover:bg-gray-300 rounded-full p-3 transition-colors duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <span class="text-sm font-bold text-success group-hover:text-success-focus">Descargar Concepto</span>
+                            <p class="text-xs text-base-content/90 font-medium">Documento PDF</p>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-success group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </div>
+                    </a>
+                </div>
             </div>
         @endif
 
@@ -122,7 +144,7 @@
         @if (!empty($record->is_pep))
             <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
                 <!-- Header con gradiente -->
-                <div class="bg-base-100 p-4">
+                <div class="bg-slate-800 p-4">
                     <div class="flex items-center gap-3">
                         <div class="bg-white/20 backdrop-blur-sm rounded-lg p-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -143,7 +165,7 @@
         @if (!empty($record->concept_document))
             <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
                 <!-- Header con gradiente -->
-                <div class="bg-gradient-to-r from-accent to-info p-4">
+                <div class="bg-slate-800 p-4">
                     <div class="flex items-center gap-3">
                         <div class="bg-white/20 backdrop-blur-sm rounded-lg p-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -165,7 +187,7 @@
 
                 <!-- Contenido -->
                 <div class="card-body p-4">
-                    <a href="{{ route('ope.service-request.read-documents-concepts', ['base64' => base64_encode('code=' . $record->code)]) }}"
+                    <a href="{{ route('ope.service-request.download-concept', ['base64' => base64_encode('code=' . $record->code)]) }}"
                         class="group flex items-center gap-4 p-4 bg-gradient-to-br from-success/5 to-success/10 rounded-lg border-2 border-success/20 hover:border-success hover:shadow-lg transition-all duration-300 cursor-pointer"
                         download>
                         <div class="flex-shrink-0 bg-gray-200 group-hover:bg-gray-300 rounded-full p-3 transition-colors duration-300">
@@ -175,7 +197,7 @@
                         </div>
                         <div class="flex-1">
                             <span class="text-sm font-bold text-success group-hover:text-success-focus">Descargar Concepto</span>
-                            <p class="text-xs text-base-content/60">Documento PDF</p>
+                            <p class="text-xs text-base-content/90 font-medium">Documento PDF</p>
                         </div>
                         <div class="flex-shrink-0">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-success group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
