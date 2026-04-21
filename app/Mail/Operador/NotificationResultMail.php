@@ -32,7 +32,7 @@ class NotificationResultMail extends Mailable
         $this->code = $code;
         $this->item = $item;
         $this->number_queries = $number_queries;
-        $this->is_pep = $item->is_pep;
+        $this->is_pep = $item->is_pep ?? 'No';
 
         setlocale(LC_TIME, 'es_ES.UTF-8');
         $this->date = Carbon::now()->translatedFormat('d \d\e F \d\e Y');
