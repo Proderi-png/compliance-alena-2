@@ -66,7 +66,7 @@
                         style="color: {{ $color ?? '#000000' }}">{{$item->result}} <br><br></strong>
                     <br>
                 <p style="text-align: center; margin-top: 20px;">
-                   
+
                 </p>
                 <br>
                 </p>
