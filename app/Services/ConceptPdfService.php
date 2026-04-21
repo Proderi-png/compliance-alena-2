@@ -35,6 +35,9 @@ class ConceptPdfService
 
         $observations = "Observaciones: "  . ($item->operador_to_customer_comment ? "Observaciones: " . $item->operador_to_customer_comment : '');
 
+        // Asegurar que is_pep tiene un valor válido
+        $is_pep = $item->is_pep ?? 'No';
+
         // Generar el PDF desde la vista Blade
         $pdf = Pdf::loadView('emails.operador.notification-pdf', [
             'item' => $item,
@@ -42,7 +45,7 @@ class ConceptPdfService
             'comment' => $comment,
             'observations' => $observations,
             'color' => $color,
-            'is_pep' => $item->is_pep,
+            'is_pep' => $is_pep,
             'number_queries' => 0, // Valor por defecto si no se proporciona
         ]);
 

@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use App\Services\ServiceRequests;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 
 class NotificationResultMail extends Mailable
 {
@@ -53,8 +54,16 @@ class NotificationResultMail extends Mailable
     }
     public function build()
     {
+        // Validación de integridad del objeto
+        if (!$this->item) {
+            Log::error('Item no disponible en NotificationResultMail::build()', [
+                'code' => $this->code
+            ]);
+            throw new \Exception('Item no disponible para generar el PDF');
+        }
+
         // Asegurar que is_pep tiene un valor válido
-        $is_pep = $this->is_pep ?? $this->item->is_pep ?? 'No';
+        $is_pep = $this->is_pep ?? $this->item?->is_pep ?? 'No';
 
         // Generar el PDF desde la vista Blade
         $pdf = Pdf::loadView('emails.operador.notification-pdf', [
