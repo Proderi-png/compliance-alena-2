@@ -117,15 +117,18 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
             ])
             ->actions([
 
-                Action::make('assing')
+                Action::make('assign')
                     ->label('Asignarme')
                     ->icon('heroicon-o-check')
                     ->button()
                     ->color('success')
                     ->requiresConfirmation()
+                    ->modalHeading('Confirmar Asignación')
+                    ->modalDescription('¿Desea asignarse esta solicitud?')
                     ->action(function ($record) {
                         $record->update(['status' => 'En proceso', 'user_operador_id' => Auth::user()->id]);
                         Mail::queue(new NotificationStatusProcessMail($record->code, $record));
+                        session()->flash('success', 'Solicitud asignada exitosamente.');
                     }),
 
                 ActionGroup::make([
