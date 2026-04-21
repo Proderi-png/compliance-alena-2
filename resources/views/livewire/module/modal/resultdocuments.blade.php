@@ -116,7 +116,7 @@
                     </div>
                 </div>
 
-                <!-- Contenido con botón de descarga -->
+                {{-- <!-- Contenido con botón de descarga -->
                 <div class="card-body p-4">
                     <a href="{{ route('ope.service-request.download-concept', ['base64' => base64_encode('code=' . $record->code)]) }}"
                         class="group flex items-center gap-4 p-4 bg-gradient-to-br from-success/5 to-success/10 rounded-lg border-2 border-success/20 hover:border-success hover:shadow-lg transition-all duration-300 cursor-pointer"
@@ -136,7 +136,7 @@
                             </svg>
                         </div>
                     </a>
-                </div>
+                </div> --}}
             </div>
         @endif
 
@@ -162,7 +162,7 @@
         @endif
 
         <!-- Card con Concepto Document -->
-        @if (!empty($record->concept_document))
+        @if (!empty($record->result))
             <div class="card bg-base-100 shadow-xl border border-base-300 overflow-hidden">
                 <!-- Header con gradiente -->
                 <div class="bg-slate-800 p-4">
