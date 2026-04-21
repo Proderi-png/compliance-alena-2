@@ -23,6 +23,7 @@ class NotificationResultMail extends Mailable
     public $comment;
     public $observations = '';
     public $color;
+    public $is_pep = 'No';
 
     /**
      * Create a new message instance.
@@ -52,6 +53,9 @@ class NotificationResultMail extends Mailable
     }
     public function build()
     {
+        // Asegurar que is_pep tiene un valor válido
+        $is_pep = $this->is_pep ?? $this->item->is_pep ?? 'No';
+        
         // Generar el PDF desde la vista Blade
         $pdf = Pdf::loadView('emails.operador.notification-pdf', [
             'item' => $this->item,
@@ -60,7 +64,7 @@ class NotificationResultMail extends Mailable
             'comment' => $this->comment,
             'observations' => $this->observations,
             'color' => $this->color,
-            'is_pep' => $this->is_pep,
+            'is_pep' => $is_pep,
         ]);
 
         // Configurar las opciones del PDF
@@ -100,7 +104,7 @@ class NotificationResultMail extends Mailable
                 'comment' => $this->comment,
                 'observations' => $this->observations,
                 'color' => $this->color,
-                'is_pep' => $this->is_pep,
+                'is_pep' => $is_pep,
             ])
             ->attachData($pdf->output(), 'Resultado_Solicitud.pdf', [
                 'mime' => 'application/pdf',
