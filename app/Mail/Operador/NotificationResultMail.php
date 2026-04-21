@@ -32,6 +32,7 @@ class NotificationResultMail extends Mailable
         $this->code = $code;
         $this->item = $item;
         $this->number_queries = $number_queries;
+        $this->is_pep = $item->is_pep;
 
         setlocale(LC_TIME, 'es_ES.UTF-8');
         $this->date = Carbon::now()->translatedFormat('d \d\e F \d\e Y');
@@ -59,7 +60,7 @@ class NotificationResultMail extends Mailable
             'comment' => $this->comment,
             'observations' => $this->observations,
             'color' => $this->color,
-            'is_pep' => $this->item->is_pep,
+            'is_pep' => $this->is_pep,
         ]);
 
         // Configurar las opciones del PDF
@@ -99,7 +100,7 @@ class NotificationResultMail extends Mailable
                 'comment' => $this->comment,
                 'observations' => $this->observations,
                 'color' => $this->color,
-                'is_pep' => $this->item->is_pep,
+                'is_pep' => $this->is_pep,
             ])
             ->attachData($pdf->output(), 'Resultado_Solicitud.pdf', [
                 'mime' => 'application/pdf',

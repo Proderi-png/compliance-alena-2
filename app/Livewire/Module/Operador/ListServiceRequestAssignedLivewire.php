@@ -448,6 +448,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'contact_person_name'           => $data['contact_person_name'],
                             'contact_person_position'       => $data['contact_person_position'],
                             'contact_person_email'          => $data['contact_person_email'],
+                            'num_consult'                   => $data['queries'],
                         ]);
 
                         $this->dispatch('alert', [
@@ -473,6 +474,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'contact_person_name'           => $data['contact_person_name'],
                             'contact_person_position'       => $data['contact_person_position'],
                             'contact_person_email'          => $data['contact_person_email'],
+                            'num_consult'                   => $data['queries'],
                         ]);
                         $this->dispatch('alert', [
                             'title'=> 'Gracias!',
@@ -480,7 +482,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'icon' => 'success'
                         ]);
                     }
-                    Mail::queue(new NotificationResultMail($record->code, $record, $data['queries']));
+                    Mail::queue(new NotificationResultMail($record->code, $record, $record->num_consult));
                 } elseif ($data['status'] == "Cancelada") {
                     $record->update([
                         'status'                       => 'Cancelada',
@@ -546,7 +548,8 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'date_end_service'             => now(),
                             'contact_person_name'           => $data['contact_person_name'],
                             'contact_person_position'       => $data['contact_person_position'],
-                            'contact_person_email'          => $data['contact_person_email']
+                            'contact_person_email'          => $data['contact_person_email'],
+                            'num_consult'                   => $data['queries'],
 
                         ]);
                         $this->dispatch('alert', [
@@ -555,7 +558,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'icon' => 'success'
                         ]);
                     }
-                    Mail::queue(new NotificationResultMail($record->code, $record, $data['queries']));
+                    Mail::queue(new NotificationResultMail($record->code, $record, $record->num_consult));
                 } elseif ($data['status'] == "Cancelada") {
                     $record->update([
                         'status'                       => 'Cancelada',
