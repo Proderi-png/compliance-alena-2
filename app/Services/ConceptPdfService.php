@@ -9,7 +9,7 @@ class ConceptPdfService
 {
     /**
      * Generar PDF del concepto emitido
-     * 
+     *
      * @param $item ServiceRequestModel
      * @return \Barryvdh\DomPDF\PDF
      */
@@ -21,7 +21,7 @@ class ConceptPdfService
         // Determinar el comentario según el resultado
         $comment = '';
         $color = '';
-        
+
         if ($item->result == "Desfavorable") {
             $color = "#FF0000";
             $comment = "presenta a la fecha investigaciones y/o condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, Corrupción y Soborno Transnacional.";
@@ -60,7 +60,7 @@ class ConceptPdfService
 
     /**
      * Obtener nombre del archivo PDF
-     * 
+     *
      * @param $item ServiceRequestModel
      * @return string
      */

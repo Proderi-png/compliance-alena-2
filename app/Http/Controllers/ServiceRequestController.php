@@ -288,7 +288,7 @@ class ServiceRequestController extends Controller
 
     /**
      * Descargar el PDF del concepto emitido
-     * 
+     *
      * @param string $base64
      * @return \Symfony\Component\HttpFoundation\Response
      */
@@ -297,10 +297,10 @@ class ServiceRequestController extends Controller
         try {
             // Decodificar parámetros
             $data = $this->getParamsBase64($base64);
-            
+
             // Obtener la solicitud de servicio
             $serviceRequest = ServiceRequests::findByCode($data['code']);
-            
+
             if (!$serviceRequest || !$serviceRequest->result) {
                 return abort(404, 'No se encontró la solicitud de servicio o no tiene un concepto emitido');
             }
