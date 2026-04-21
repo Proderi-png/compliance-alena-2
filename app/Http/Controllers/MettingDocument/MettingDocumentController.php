@@ -582,7 +582,7 @@ class MettingDocumentController extends Controller
             $pdf = Pdf::loadView('pdf.metting-document-signed', ['mettingDocument' => $mettingDocument]);
             $pdf->setPaper('a4', 'portrait');
 
-            // Guardar el PDF en storage/app/pdfs
+            // Guardar el PDF en storage/app/pdfs (opcional, solo para backup/registros)
             $pdfFileName = 'acta_' . $mettingDocument->code . '_' . time() . '.pdf';
             $pdfPath = storage_path('app/pdfs/' . $pdfFileName);
 
@@ -591,7 +591,7 @@ class MettingDocumentController extends Controller
                 mkdir(storage_path('app/pdfs'), 0755, true);
             }
 
-            // Guardar el PDF
+            // Guardar el PDF como backup
             $pdf->save($pdfPath);
 
             $emailsSent = 0;
@@ -600,10 +600,10 @@ class MettingDocumentController extends Controller
             $emailJobs = [];
             foreach ($mettingDocument->assistants as $assistant) {
                 if (!empty($assistant->email)) {
+                    // El PDF se genera on-the-fly en el Mailable, no necesitamos la ruta
                     $emailJobs[] = new SendSignedMettingDocumentPDF(
                         $mettingDocument,
-                        $assistant,
-                        $pdfPath
+                        $assistant
                     );
                     $emailsSent++;
                 }

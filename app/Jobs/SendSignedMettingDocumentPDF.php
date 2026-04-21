@@ -23,8 +23,7 @@ class SendSignedMettingDocumentPDF implements ShouldQueue
      */
     public function __construct(
         public MettingDocument $mettingDocument,
-        public Assistant $assistant,
-        public string $pdfPath
+        public Assistant $assistant
     ) {
         //
     }
@@ -36,16 +35,13 @@ class SendSignedMettingDocumentPDF implements ShouldQueue
     {
         try {
             // Enviar el correo con el PDF adjunto
+            // El PDF se genera on-the-fly en el Mailable::attachments()
             Mail::to($this->assistant->email)
-                ->send(new SignedMettingDocumentPDF(
-                    $this->mettingDocument,
-                    $this->pdfPath
-                ));
+                ->send(new SignedMettingDocumentPDF($this->mettingDocument));
 
             Log::info('Correo con PDF enviado exitosamente', [
                 'assistant' => $this->assistant->email,
-                'metting_document' => $this->mettingDocument->code,
-                'pdf_path' => $this->pdfPath
+                'metting_document' => $this->mettingDocument->code
             ]);
 
         } catch (\Throwable $e) {

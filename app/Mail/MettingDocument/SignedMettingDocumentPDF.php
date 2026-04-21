@@ -3,6 +3,7 @@
 namespace App\Mail\MettingDocument;
 
 use App\Models\MettingDocument\MettingDocument;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -17,12 +18,14 @@ class SignedMettingDocumentPDF extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
+    private $pdfContent = null;
+
     /**
      * Create a new message instance.
      */
     public function __construct(
         public MettingDocument $mettingDocument,
-        public string $pdfPath
+        public string $pdfPath = ''
     ) {
         //
     }
@@ -57,49 +60,29 @@ class SignedMettingDocumentPDF extends Mailable implements ShouldQueue
      */
     public function attachments(): array
     {
-        // Normalizar la ruta del PDF (convertir todas las barras a barras del sistema)
-        $normalizedPath = str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $this->pdfPath);
-
-        // Intentar 1: Buscar el archivo en el filesystem local
-        if (file_exists($normalizedPath)) {
-            return [
-                Attachment::fromPath($normalizedPath)
-                    ->as('Acta_' . $this->mettingDocument->code . '.pdf')
-                    ->withMime('application/pdf'),
-            ];
-        }
-
-        // Intentar 2: Buscar el archivo en S3 (si está configurado)
         try {
-            $s3Path = $this->mettingDocument->code . '/' . basename($normalizedPath);
-            if (Storage::disk('s3')->exists($s3Path)) {
-                Log::info('Obteniendo PDF desde S3 para adjunto', [
-                    's3_path' => $s3Path,
-                    'meeting_document_code' => $this->mettingDocument->code
-                ]);
-
-                return [
-                    Attachment::fromStorageDisk('s3', $s3Path)
-                        ->as('Acta_' . $this->mettingDocument->code . '.pdf')
-                        ->withMime('application/pdf'),
-                ];
-            }
-        } catch (\Throwable $e) {
-            Log::warning('No se pudo acceder a S3 para obtener el PDF', [
-                'error' => $e->getMessage(),
-                'meeting_document_id' => $this->mettingDocument->id
+            // Generar el PDF on-the-fly desde la vista
+            $pdf = Pdf::loadView('pdf.metting-document-signed', [
+                'mettingDocument' => $this->mettingDocument
             ]);
+            $pdf->setPaper('a4', 'portrait');
+
+            return [
+                Attachment::fromData(
+                    fn() => $pdf->output(),
+                    'Acta_' . $this->mettingDocument->code . '.pdf'
+                )->withMime('application/pdf'),
+            ];
+        } catch (\Throwable $e) {
+            Log::error('Error al generar PDF para adjunto', [
+                'error' => $e->getMessage(),
+                'meeting_document_id' => $this->mettingDocument->id,
+                'meeting_document_code' => $this->mettingDocument->code,
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            // Continuar sin adjunto si hay error
+            return [];
         }
-
-        // Si no encuentra el archivo en ningún lugar, registrar error y continuar sin adjunto
-        Log::warning('Archivo PDF no encontrado en local ni en S3', [
-            'original_path' => $this->pdfPath,
-            'normalized_path' => $normalizedPath,
-            'meeting_document_id' => $this->mettingDocument->id,
-            'meeting_document_code' => $this->mettingDocument->code
-        ]);
-
-        // Devolver array vacío para permitir que el email se envíe sin el adjunto
-        return [];
     }
 }
