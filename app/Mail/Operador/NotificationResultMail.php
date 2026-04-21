@@ -55,7 +55,7 @@ class NotificationResultMail extends Mailable
     {
         // Asegurar que is_pep tiene un valor válido
         $is_pep = $this->is_pep ?? $this->item->is_pep ?? 'No';
-        
+
         // Generar el PDF desde la vista Blade
         $pdf = Pdf::loadView('emails.operador.notification-pdf', [
             'item' => $this->item,
