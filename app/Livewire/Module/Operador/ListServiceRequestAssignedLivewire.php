@@ -523,7 +523,8 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'date_end_service'             => now(),
                             'contact_person_name'           => $data['contact_person_name'],
                             'contact_person_position'       => $data['contact_person_position'],
-                            'contact_person_email'          => $data['contact_person_email']
+                            'contact_person_email'          => $data['contact_person_email'],
+                            'num_consult'                   => $data['queries'],
 
                         ]);
 
