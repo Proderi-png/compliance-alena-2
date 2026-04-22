@@ -321,10 +321,33 @@ class ServiceRequestController extends Controller
             $pdf = ConceptPdfService::generateConceptPdf($serviceRequest);
             $fileName = ConceptPdfService::getFileName($serviceRequest);
 
-            // Descargar el PDF
-            return $pdf->download($fileName);
+            // Guardar en archivo temporal y descargar
+            $tempPath = storage_path('app/temp/' . $fileName);
+
+            // Crear directorio si no existe
+            if (!file_exists(storage_path('app/temp'))) {
+                mkdir(storage_path('app/temp'), 0755, true);
+            }
+
+            // Guardar el PDF en el archivo temporal
+            $pdf->save($tempPath);
+
+            // Descargar usando download() de Laravel
+            $response = response()->download($tempPath, $fileName, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'attachment; filename="' . $fileName . '"'
+            ]);
+
+            // Limpiar el archivo después de descargar
+            $response->deleteFileAfterSend();
+
+            return $response;
 
         } catch (\Throwable $th) {
+            \Log::error('Error en downloadConceptPdf', [
+                'message' => $th->getMessage(),
+                'trace' => $th->getTraceAsString()
+            ]);
             return abort(500, 'Error al generar el PDF: ' . $th->getMessage());
         }
     }
