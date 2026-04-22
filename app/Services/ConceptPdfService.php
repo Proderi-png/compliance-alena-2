@@ -46,7 +46,7 @@ class ConceptPdfService
             'observations' => $observations,
             'color' => $color,
             'is_pep' => $is_pep,
-            'number_queries' => 0, // Valor por defecto si no se proporciona
+            'number_queries' => $item->num_consult ?? 0, // Valor por defecto si no se proporciona
         ]);
 
         // Configurar las opciones del PDF
