@@ -270,15 +270,18 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                     Group::make([
                         TextInput::make('contact_person_name')
                             ->label('Nombre de la persona de contacto')
+                            ->helperText('Ejemplo: Juan Pérez')
                             ->required(fn(Get $get) => $get('status') === 'Realizado'),
 
                         TextInput::make('contact_person_position')
                             ->label('Cargo de la persona de contacto')
+                            ->helperText('Ejemplo: Gerente de Cumplimiento')
                             ->required(fn(Get $get) => $get('status') === 'Realizado'),
 
                         TextInput::make('contact_person_email')
                             ->label('Correo de la persona de contacto')
                             ->email()
+                            ->helperText('Ejemplo: juan.perez@empresa.com')
                             ->required(fn(Get $get) => $get('status') === 'Realizado'),
                     ])
                         ->visible(function (Get $get) {
@@ -320,6 +323,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
 
                     textarea::make('comments')
                         ->label('observaciones')
+                        ->helperText('Ejemplo: Las observaciones del informe')
                         ->visible(function (Get $get) {
                             return $get('vinculo') === 'archivo' || $get('vinculo') === 'url' && $get('status') === 'Realizado' || $get('status') === 'Intensificada';
                         })
@@ -330,6 +334,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                     //cancelacion
                     textarea::make('comments')
                         ->label('motivo de cancelación')
+                        ->helperText('Ejemplo: El informe no cumple con los requisitos')
                         ->required(fn(Get $get) => $get('status') === 'Cancelada')
                         ->visible(function (Get $get) {
                             return $get('status') === 'Cancelada';
