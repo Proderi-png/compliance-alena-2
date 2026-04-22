@@ -62,13 +62,13 @@ class NotificationResultMail extends Mailable
             throw new \Exception('Item no disponible para generar el PDF');
         }
 
-        // Asegurar que is_pep tiene un valor válido
-        $this->is_pep = $this->is_pep ?? $this->item->is_pep ?? 'No';
+        // // Asegurar que is_pep tiene un valor válido
+        // $this->is_pep = $this->is_pep ?? $this->item->is_pep ?? 'No';
 
-        // Garantizar que es_pep sea un string válido
-        if (empty($this->is_pep) || !in_array($this->is_pep, ['Sí', 'No'])) {
-            $this->is_pep = 'No';
-        }
+        // // Garantizar que es_pep sea un string válido
+        // if (empty($this->is_pep) || !in_array($this->is_pep, ['Sí', 'No'])) {
+        //     $this->is_pep = 'No';
+        // }
 
         // Generar el PDF desde la vista Blade
         $pdf = Pdf::loadView('emails.operador.notification-pdf', [
@@ -78,7 +78,7 @@ class NotificationResultMail extends Mailable
             'comment' => $this->comment,
             'observations' => $this->observations,
             'color' => $this->color,
-            'is_pep' => $this->is_pep,
+            'is_pep' => $this->is_pep ?? 'No', // Asegurar que is_pep tenga un valor por defecto
         ]);
 
         // Configurar las opciones del PDF
@@ -118,7 +118,7 @@ class NotificationResultMail extends Mailable
                 'comment' => $this->comment,
                 'observations' => $this->observations,
                 'color' => $this->color,
-                'is_pep' => $this->is_pep,
+                'is_pep' => $this->is_pep ?? 'No',
             ])
             ->attachData($pdf->output(), 'Resultado_Solicitud.pdf', [
                 'mime' => 'application/pdf',
