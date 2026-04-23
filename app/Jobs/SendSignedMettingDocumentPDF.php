@@ -18,7 +18,7 @@ class SendSignedMettingDocumentPDF implements ShouldQueue
 {
     use Batchable, Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public string $pdfPath = '';
+    public ?string $pdfPath = null;
 
     /**
      * Create a new job instance.
@@ -28,7 +28,7 @@ class SendSignedMettingDocumentPDF implements ShouldQueue
         public Assistant $assistant,
         ?string $pdfPath = null
     ) {
-        $this->pdfPath = $pdfPath ?? '';
+        $this->pdfPath = $pdfPath;
     }
 
     /**
