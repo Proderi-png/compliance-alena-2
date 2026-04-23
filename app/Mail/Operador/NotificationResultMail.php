@@ -71,10 +71,11 @@ class NotificationResultMail extends Mailable
         // }
 
         // Generar el PDF desde la vista Blade exclusiva para el correo
+        $consultNumber = $this->resolveConsultNumber($this->item);
+
         $pdf = Pdf::loadView('emails.operador.notification-pdf-email', [
             'item' => $this->item,
-            'number_queries' => $this->number_queries,
-            'num_consult' => $this->number_queries,
+            'consult_number' => $consultNumber,
             'date' => $this->date,
             'comment' => $this->comment,
             'observations' => $this->observations,
@@ -145,6 +146,19 @@ class NotificationResultMail extends Mailable
             "m" => $date->format('m'),
             "d" => $date->format('d'),
         );
+    }
+
+    private function resolveConsultNumber($item): string
+    {
+        foreach (['num_consult', 'queries', 'number_queries'] as $field) {
+            $value = data_get($item, $field);
+
+            if ($value !== null && trim((string) $value) !== '') {
+                return trim((string) $value);
+            }
+        }
+
+        return 'No definido';
     }
 
 

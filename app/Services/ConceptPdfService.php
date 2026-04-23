@@ -38,7 +38,7 @@ class ConceptPdfService
         // Asegurar que is_pep tiene un valor válido
         $is_pep = $item->is_pep ?? 'No';
 
-        $numberQueries = $item->num_consult ?? $item->number_queries ?? 0;
+        $consultNumber = self::resolveConsultNumber($item);
 
         // Generar el PDF desde la vista Blade
         $pdf = Pdf::loadView('emails.operador.notification-pdf', [
@@ -48,8 +48,7 @@ class ConceptPdfService
             'observations' => $observations,
             'color' => $color,
             'is_pep' => $is_pep,
-            'number_queries' => $numberQueries,
-            'num_consult' => $numberQueries,
+            'consult_number' => $consultNumber,
         ]);
 
         // Configurar las opciones del PDF
@@ -73,5 +72,18 @@ class ConceptPdfService
     public static function getFileName($item)
     {
         return 'Concepto_' . $item->code . '_' . date('Ymdhis') . '.pdf';
+    }
+
+    private static function resolveConsultNumber($item): string
+    {
+        foreach (['num_consult', 'queries', 'number_queries'] as $field) {
+            $value = data_get($item, $field);
+
+            if ($value !== null && trim((string) $value) !== '') {
+                return trim((string) $value);
+            }
+        }
+
+        return 'No definido';
     }
 }
