@@ -143,10 +143,27 @@ class ServiceRequestController extends Controller
     public function getformats($base64)
     {
         try {
-            $file = base64_decode($base64);
+            $file = base64_decode($base64, true);
+            
+            if (!$file) {
+                \Log::warning('Invalid base64 encoding in getformats', ['base64' => $base64]);
+                return abort(403, 'Los parámetros están mal codificados o no se encontró archivo.');
+            }
+            
+            // Verificar que el archivo no esté vacío
+            if (empty(trim($file))) {
+                \Log::warning('Empty file path in getformats');
+                return abort(403, 'La ruta del archivo está vacía.');
+            }
+            
             return StorageService::download(["file" => $file]);
         } catch (\Throwable $th) {
-            return abort(403, 'Los parametros están mal codificados o no se encontro archivo.');
+            \Log::error('Error in getformats', [
+                'error' => $th->getMessage(),
+                'file' => $file ?? 'unknown',
+                'trace' => $th->getTraceAsString()
+            ]);
+            return abort(403, 'Los parámetros están mal codificados o no se encontró archivo.');
         }
     }
 

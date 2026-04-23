@@ -148,19 +148,21 @@
                 @foreach ($record->formats as $key => $files)
                     @if (is_array($files) && !empty($files))
                         @foreach ($files as $file)
-                            <li>
-                                <a class="flex items-center justify-between p-2 rounded-lg hover:bg-base-200 transition-colors group"
-                                    href="{{ route('ope.documents.formats', ['base64' => base64_encode($file)]) }}"
-                                    target="_blank" rel="noopener noreferrer">
-                                    <div class="flex items-center gap-2 flex-1 min-w-0">
-                                        <div class="bg-gray-200 p-1.5 rounded-lg group-hover:bg-gray-300 transition-colors flex-shrink-0">
-                                            <x-heroicon-o-document class="h-4 w-4 text-error" />
+                            @if (!empty($file) && is_string($file))
+                                <li>
+                                    <a class="flex items-center justify-between p-2 rounded-lg hover:bg-base-200 transition-colors group"
+                                        href="{{ route('ope.documents.formats', ['base64' => base64_encode($file)]) }}"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <div class="flex items-center gap-2 flex-1 min-w-0">
+                                            <div class="bg-gray-200 p-1.5 rounded-lg group-hover:bg-gray-300 transition-colors flex-shrink-0">
+                                                <x-heroicon-o-document class="h-4 w-4 text-error" />
+                                            </div>
+                                            <span class="text-xs font-medium truncate">{{ $labels[$key] ?? ucfirst(str_replace('_', ' ', $key)) }}</span>
                                         </div>
-                                        <span class="text-xs font-medium truncate">{{ $labels[$key] ?? ucfirst(str_replace('_', ' ', $key)) }}</span>
-                                    </div>
-                                    <x-heroicon-o-arrow-top-right-on-square class="h-3 w-3 text-base-content/40 group-hover:text-primary transition-colors flex-shrink-0" />
-                                </a>
-                            </li>
+                                        <x-heroicon-o-arrow-top-right-on-square class="h-3 w-3 text-base-content/40 group-hover:text-primary transition-colors flex-shrink-0" />
+                                    </a>
+                                </li>
+                            @endif
                         @endforeach
                     @endif
                 @endforeach
