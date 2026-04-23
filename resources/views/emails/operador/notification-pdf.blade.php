@@ -51,7 +51,7 @@
         <td colspan="2" style="padding: 18px 80px;">
             <strong>¿Es PEP? (Persona Expuesta Políticamente):</strong>
             <span style="font-weight: bold; color: {{ ($is_pep ?? 'No') === 'Sí' ? '#FF0000' : '#008000' }};">
-                {{ $is_pep }}
+                {{ $is_pep ?? 'No' }}
             </span>
         </td>
     </tr>
