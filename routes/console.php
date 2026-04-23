@@ -3,6 +3,5 @@
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote')->hourly();
+Schedule::command('backup:run --only-db')->dailyAt('20:00');
+Schedule::command('backup:clear')->dailyAt('20:05');
