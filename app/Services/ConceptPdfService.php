@@ -38,6 +38,8 @@ class ConceptPdfService
         // Asegurar que is_pep tiene un valor válido
         $is_pep = $item->is_pep ?? 'No';
 
+        $numberQueries = $item->num_consult ?? $item->number_queries ?? 0;
+
         // Generar el PDF desde la vista Blade
         $pdf = Pdf::loadView('emails.operador.notification-pdf', [
             'item' => $item,
@@ -46,7 +48,8 @@ class ConceptPdfService
             'observations' => $observations,
             'color' => $color,
             'is_pep' => $is_pep,
-            'number_queries' => $item->num_consult ?? 0, // Valor por defecto si no se proporciona
+            'number_queries' => $numberQueries,
+            'num_consult' => $numberQueries,
         ]);
 
         // Configurar las opciones del PDF

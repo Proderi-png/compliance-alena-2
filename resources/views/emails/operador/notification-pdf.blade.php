@@ -45,7 +45,7 @@
         </td>
     </tr>
     <tr>
-        <td colspan="2" style="padding: 18px 80px;"><strong>No. Consulta:</strong> #C{{$number_queries}}.</td>
+        <td colspan="2" style="padding: 18px 80px;"><strong>No. Consulta:</strong> #C{{ $num_consult ?? $number_queries ?? 'No definido' }}.</td>
     </tr>
     <tr>
         <td colspan="2" style="padding: 18px 80px;">

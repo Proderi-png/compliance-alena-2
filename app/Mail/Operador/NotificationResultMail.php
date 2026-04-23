@@ -70,10 +70,11 @@ class NotificationResultMail extends Mailable
         //     $this->is_pep = 'No';
         // }
 
-        // Generar el PDF desde la vista Blade
-        $pdf = Pdf::loadView('emails.operador.notification-pdf', [
+        // Generar el PDF desde la vista Blade exclusiva para el correo
+        $pdf = Pdf::loadView('emails.operador.notification-pdf-email', [
             'item' => $this->item,
             'number_queries' => $this->number_queries,
+            'num_consult' => $this->number_queries,
             'date' => $this->date,
             'comment' => $this->comment,
             'observations' => $this->observations,
@@ -114,6 +115,7 @@ class NotificationResultMail extends Mailable
             ->view('emails.operador.notification-result', [
                 'item' => $this->item,
                 'number_queries' => $this->number_queries,
+                'num_consult' => $this->number_queries,
                 'date' => $this->date,
                 'comment' => $this->comment,
                 'observations' => $this->observations,
