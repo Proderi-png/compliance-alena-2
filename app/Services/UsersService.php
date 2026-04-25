@@ -56,8 +56,12 @@ class UsersService
 
     public static function updateprofile($id, array $data)
     {
-        $profile = ProfileModel::where('user_id',$id)->first();
-        $profile->update($data);
+        // $profile = ProfileModel::where('user_id',$id)->first();
+        // $profile->update($data);
+        $profile = ProfileModel::updateOrCreate(
+            ['user_id' => $id],
+            $data
+        );
         return $profile;
     }
 
