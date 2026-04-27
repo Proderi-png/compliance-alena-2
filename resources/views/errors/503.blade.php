@@ -72,28 +72,31 @@
             margin-right: auto;
         }
 
-        /* Línea de progreso decorativa similar a la de tu web */
-        .progress-bar-container {
-            width: 150px;
-            height: 4px;
-            background: rgba(255,255,255,0.1);
+        .countdown-container {
             margin: 0 auto 2rem;
-            position: relative;
-            border-radius: 2px;
-            overflow: hidden;
+            padding: 1rem 1.25rem;
+            max-width: 360px;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            backdrop-filter: blur(6px);
         }
 
-        .progress-line {
-            position: absolute;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(to right, #fbbf24, #ef4444); /* Colores de tu línea en la web */
-            animation: moveProgress 2s linear infinite;
+        .countdown-label {
+            display: block;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #cbd5e1;
+            margin-bottom: 0.6rem;
         }
 
-        @keyframes moveProgress {
-            0% { left: -50%; }
-            100% { left: 100%; }
+        .countdown-timer {
+            font-size: clamp(1.6rem, 5vw, 2.4rem);
+            font-weight: 800;
+            color: #fbbf24;
+            letter-spacing: 2px;
+            font-variant-numeric: tabular-nums;
         }
 
         .footer {
@@ -133,8 +136,9 @@
 
         <h1>Estamos Optimizando Nuestra Plataforma</h1>
 
-        <div class="progress-bar-container">
-            <div class="progress-line"></div>
+        <div class="countdown-container" aria-live="polite">
+            <span class="countdown-label">Regresamos en</span>
+            <div class="countdown-timer" id="countdown">24:00:00</div>
         </div>
 
         <p>
@@ -147,6 +151,49 @@
     <div class="footer">
         &copy; {{ date('Y') }} <a href="https://proderi.com" target="_blank" rel="noopener noreferrer" class="text-link">Proderi SAS</a> - Prospectiva de Riesgos. Todos los derechos reservados.
     </div>
+
+    @php
+        $cacheKey = 'maintenance_countdown_end_time';
+        $maintenanceEndTime = cache()->get($cacheKey);
+
+        if (!is_numeric($maintenanceEndTime) || $maintenanceEndTime <= now()->valueOf()) {
+            $maintenanceEndTime = now()->addDay()->valueOf();
+            cache()->forever($cacheKey, $maintenanceEndTime);
+        }
+    @endphp
+
+    <script>
+        (() => {
+            const countdownElement = document.getElementById('countdown');
+            if (!countdownElement) return;
+
+            const endTime = Number(@json($maintenanceEndTime));
+
+            const formatTime = (value) => String(value).padStart(2, '0');
+
+            let intervalId;
+
+            const updateCountdown = () => {
+                const remaining = Math.max(0, endTime - Date.now());
+                const totalSeconds = Math.floor(remaining / 1000);
+
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                countdownElement.textContent = `${formatTime(hours)}:${formatTime(minutes)}:${formatTime(seconds)}`;
+
+                if (remaining <= 0) {
+                    if (intervalId) {
+                        clearInterval(intervalId);
+                    }
+                }
+            };
+
+            updateCountdown();
+            intervalId = setInterval(updateCountdown, 1000);
+        })();
+    </script>
 
 </body>
 </html>
