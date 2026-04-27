@@ -81,10 +81,10 @@ class ResetPasswordNotification extends Notification
     {
         return (new MailMessage)
             ->subject(Lang::get('auth.mail_reset.subject'))
-            ->line(Lang::get('auth.mail_reset.line1'))
-            ->action(Lang::get('auth.mail_reset.Reset Password'), $url)
-            ->line(Lang::get('auth.mail_reset.line2', ['count' => config('auth.passwords.'.config('auth.defaults.passwords').'.expire')]))
-            ->line(Lang::get('auth.mail_reset.line3'));
+            ->markdown('emails.password_reset', [
+                'url' => $url,
+                'count' => config('auth.passwords.'.config('auth.defaults.passwords').'.expire'),
+            ]);
     }
 
     /**
