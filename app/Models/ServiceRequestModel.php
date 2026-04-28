@@ -61,6 +61,8 @@ class ServiceRequestModel extends Model
         'contact_person_email',
         'num_consult',
         'is_pep',
+        'created_at',
+        'updated_at',
     ];
 
     const TYPE_SERVICE  = ['Debida Diligencia'];
