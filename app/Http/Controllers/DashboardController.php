@@ -13,6 +13,12 @@ class DashboardController extends Controller
     public function index()
     {
         $user = Auth::user();
+        $showSecurityPopup = false;
+
+        if (! session()->has('dashboard_security_popup_seen')) {
+            session()->put('dashboard_security_popup_seen', true);
+            $showSecurityPopup = true;
+        }
 
         // Verificar si el usuario tiene el rol 'root'
         $isRoot = $user->hasRole('Root');
@@ -65,7 +71,8 @@ class DashboardController extends Controller
             'canceledRequests',
             'totalRequests',
             'isOperador',
-            'isRoot'
+            'isRoot',
+            'showSecurityPopup'
         ));
     }
 }

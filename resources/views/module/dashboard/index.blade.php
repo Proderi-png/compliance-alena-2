@@ -1,4 +1,40 @@
 <x-app-layout>
+    @if ($showSecurityPopup)
+        <x-security-alert-popup
+            :auto-close-duration="5000"
+            title="Consejo de seguridad"
+            subtitle="Protege tu cuenta con hábitos simples"
+            :link-href="route('profile.index')"
+            link-text="Ir al perfil"
+            timer-label="El mensaje se cerrará en"
+        >
+            <div class="flex items-start space-x-3 p-3 bg-blue-50 rounded-lg border border-blue-100 hover:border-blue-200 transition-colors">
+                <svg class="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                </svg>
+                <div class="flex-1">
+                    <p class="font-semibold text-gray-900 text-sm">Revisa tu contraseña con regularidad</p>
+                    <p class="text-gray-600 text-xs mt-1">
+                        Si no la has cambiado recientemente, hazlo desde tu perfil para mantener tu cuenta protegida.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-3 p-3 bg-green-50 rounded-lg border border-green-100 hover:border-green-200 transition-colors">
+                <svg class="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707a1 1 0 00-1.414-1.414L9 11.172 7.707 9.879a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                </svg>
+                <div class="flex-1">
+                    <p class="font-semibold text-gray-900 text-sm">Actualiza tus datos desde el perfil</p>
+                    <p class="text-gray-600 text-xs mt-1">
+                        <a href="{{ route('profile.index') }}" class="text-blue-600 hover:text-blue-700 font-semibold underline">Abre tu perfil</a>
+                        para revisar y actualizar tu información de acceso.
+                    </p>
+                </div>
+            </div>
+        </x-security-alert-popup>
+    @endif
+
     <!-- Success message -->
     <x-message-success />
 
