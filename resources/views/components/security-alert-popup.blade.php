@@ -8,9 +8,11 @@
     'linkText' => __('aquí'),
     'closeLabel' => __('Cerrar'),
     'timerLabel' => __('Se cerrará en'),
+    'showOncePerBrowser' => false,
+    'browserStorageKey' => 'security_alert_popup_seen',
 ])
 
-<div x-data="timedPopup(@js($autoCloseDuration))"
+<div x-data="timedPopup(@js($autoCloseDuration), @js($showOncePerBrowser), @js($browserStorageKey))"
      x-init="init()"
      x-show="visible"
      x-transition:enter="transition ease-out duration-300"
@@ -109,7 +111,7 @@
 </div>
 
 <script>
-    function timedPopup(duration) {
+    function timedPopup(duration, showOncePerBrowser, browserStorageKey) {
         return {
             visible: false,
             autoCloseDuration: duration,
@@ -117,14 +119,20 @@
             startTime: null,
             timerInterval: null,
             isPaused: false,
+            showOncePerBrowser: showOncePerBrowser,
+            browserStorageKey: browserStorageKey,
 
             init() {
-                // Mostrar el popup automáticamente
+                if (this.showOncePerBrowser && this.hasBeenShownInBrowser()) {
+                    return;
+                }
+
                 this.show();
             },
 
             show() {
                 this.visible = true;
+                this.markAsShownInBrowser();
                 this.remainingTime = this.autoCloseDuration;
                 this.startTime = Date.now();
                 this.startTimer();
@@ -164,6 +172,30 @@
                 if (this.visible) {
                     this.isPaused = false;
                     this.startTime = Date.now() - (this.autoCloseDuration - this.remainingTime);
+                }
+            },
+
+            hasBeenShownInBrowser() {
+                if (! this.showOncePerBrowser) {
+                    return false;
+                }
+
+                try {
+                    return window.localStorage.getItem(this.browserStorageKey) === '1';
+                } catch (error) {
+                    return false;
+                }
+            },
+
+            markAsShownInBrowser() {
+                if (! this.showOncePerBrowser) {
+                    return;
+                }
+
+                try {
+                    window.localStorage.setItem(this.browserStorageKey, '1');
+                } catch (error) {
+                    // Ignorar bloqueo de storage por navegador/políticas.
                 }
             },
 

@@ -1,6 +1,11 @@
 <x-guest-layout>
    <!-- Security Alert Popup -->
-    {{-- <x-security-alert-popup :auto-close-duration="4000" :link-href="route('password.request')" /> --}}
+    <x-security-alert-popup
+        :auto-close-duration="4000"
+        :link-href="route('password.request')"
+        :show-once-per-browser="true"
+        browser-storage-key="login_security_alert_popup_seen"
+    />
 
     <div class="2xl:container h-screen m-auto">
         <div hidden class="fixed inset-0 w-7/12 lg:block">
