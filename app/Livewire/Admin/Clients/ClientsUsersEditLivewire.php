@@ -27,6 +27,7 @@ class ClientsUsersEditLivewire extends Component implements Forms\Contracts\HasF
     public $departament;
     public $workstation;
     public $mobile;
+    public $counterparties = [];
 
     public function mount($id,$user_id): void
     {
@@ -41,6 +42,7 @@ class ClientsUsersEditLivewire extends Component implements Forms\Contracts\HasF
             'workstation'   => $this->user->profile->workstation,
             'mobile'        => $this->user->profile->mobile,
             'status'        => $this->user->status,
+            'counterparties' => $this->user->getCounterpartiesValues(),
         ]);
     }
 
@@ -128,6 +130,34 @@ class ClientsUsersEditLivewire extends Component implements Forms\Contracts\HasF
                                 ->required()
                         ]),
                 ]),
+
+            Card::make('Asignación de Contrapartes')
+                ->columns(1)
+                ->extraAttributes(['class' => 'bg-white'])
+                ->visible(fn() => $this->Rol === 'Admin')
+                ->schema([
+                    Select::make('counterparties')
+                        ->label('Contrapartes asignadas')
+                        ->helperText('Selecciona las contrapartes que este usuario podrá visualizar. Si no seleccionas ninguna, verá todas las contrapartes de su compañía.')
+                        ->multiple()
+                        ->options([
+                            'Cliente' => 'Cliente',
+                            'Cliente DDI' => 'Cliente DDI',
+                            'Proveedor' => 'Proveedor',
+                            'Proveedor Financiero' => 'Proveedor Financiero',
+                            'Empleado' => 'Empleado',
+                            'Accionista' => 'Accionista',
+                            'Contratista' => 'Contratista',
+                            'beneficiario' => 'Beneficiario',
+                            'Saneamiento' => 'Saneamiento / Compra de Cartera',
+                            'prepago de obligacion' => 'Prepago de Obligación',
+                            'Proveedor no Recurrente' => 'Proveedor no Recurrente',
+                            'Aliado Comercial' => 'Aliado Comercial',
+                            'Asesor Externo' => 'Asesor Externo',
+                            'Otros' => 'Otros'
+                        ])
+                        ->searchable(),
+                ]),
         ];
     }
 
@@ -165,6 +195,30 @@ class ClientsUsersEditLivewire extends Component implements Forms\Contracts\HasF
 
         // Sincroniza el rol
         $this->user->syncRoles([$this->Rol]);
+
+        // Actualizar contrapartes si el usuario es Admin
+        if ($this->Rol === 'Admin') {
+            // Eliminar contrapartes antiguas
+            \App\Models\UserCounterparty::where('user_id', $this->user->id)->delete();
+
+            // Crear nuevas contrapartes asignadas
+            if (!empty($this->counterparties)) {
+                $counterpartiesData = array_map(function ($counterparty) {
+                    return [
+                        'id' => \Illuminate\Support\Str::uuid(),
+                        'user_id' => $this->user->id,
+                        'counterparty' => $counterparty,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ];
+                }, $this->counterparties);
+
+                \App\Models\UserCounterparty::insert($counterpartiesData);
+            }
+        } else {
+            // Si el usuario no es Admin, eliminar cualquier contraparte asignada
+            \App\Models\UserCounterparty::where('user_id', $this->user->id)->delete();
+        }
     }
 
     public function placeholder()

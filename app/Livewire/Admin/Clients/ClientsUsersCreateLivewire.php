@@ -33,6 +33,7 @@ class ClientsUsersCreateLivewire extends Component implements Forms\Contracts\Ha
     public $workstation;
     public $city;
     public $mobile;
+    public $counterparties = [];
 
     public $array = [];
 
@@ -48,6 +49,7 @@ class ClientsUsersCreateLivewire extends Component implements Forms\Contracts\Ha
             'departament'   => $this->departament,
             'workstation'   => $this->workstation,
             'mobile'        => $this->mobile,
+            'counterparties' => $this->counterparties,
         ]);
     }
 
@@ -96,7 +98,6 @@ class ClientsUsersCreateLivewire extends Component implements Forms\Contracts\Ha
                             ->options([
                                 "Standard" => "Estandar",
                                 "Admin" => "Administrador",
-                                "lider" => "lider"
                             ]),
                         Select::make('status')
                             ->label('Estado')
@@ -141,6 +142,34 @@ class ClientsUsersCreateLivewire extends Component implements Forms\Contracts\Ha
                             ->tel()
                             ->required()
                         ]),
+                ]),
+
+            Card::make('Asignación de Contrapartes')
+                ->columns(1)
+                ->extraAttributes(['class' => 'bg-white'])
+                ->visible(fn() => $this->Rol === 'Admin')
+                ->schema([
+                    Select::make('counterparties')
+                        ->label('Contrapartes asignadas')
+                        ->helperText('Selecciona las contrapartes que este usuario podrá visualizar. Si no seleccionas ninguna, verá todas las contrapartes de su compañía.')
+                        ->multiple()
+                        ->options([
+                            'Cliente' => 'Cliente',
+                            'Cliente DDI' => 'Cliente DDI',
+                            'Proveedor' => 'Proveedor',
+                            'Proveedor Financiero' => 'Proveedor Financiero',
+                            'Empleado' => 'Empleado',
+                            'Accionista' => 'Accionista',
+                            'Contratista' => 'Contratista',
+                            'beneficiario' => 'Beneficiario',
+                            'Saneamiento' => 'Saneamiento / Compra de Cartera',
+                            'prepago de obligacion' => 'Prepago de Obligación',
+                            'Proveedor no Recurrente' => 'Proveedor no Recurrente',
+                            'Aliado Comercial' => 'Aliado Comercial',
+                            'Asesor Externo' => 'Asesor Externo',
+                            'Otros' => 'Otros'
+                        ])
+                        ->searchable(),
                 ]),
 
         ];
@@ -210,6 +239,21 @@ class ClientsUsersCreateLivewire extends Component implements Forms\Contracts\Ha
         ])
         ->assignRoleTo($this->Rol)
         ->get();
+
+        // Guardar contrapartes asignadas si el usuario es Admin
+        if ($this->Rol === 'Admin' && !empty($this->counterparties)) {
+            $counterpartiesData = array_map(function ($counterparty) use ($user) {
+                return [
+                    'id' => \Illuminate\Support\Str::uuid(),
+                    'user_id' => $user->id,
+                    'counterparty' => $counterparty,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+            }, $this->counterparties);
+
+            \App\Models\UserCounterparty::insert($counterpartiesData);
+        }
     }
 
     public function placeholder()
