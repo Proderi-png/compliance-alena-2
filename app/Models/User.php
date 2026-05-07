@@ -138,4 +138,14 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Company::class,'companies_model_user', 'user_id', 'company_id');
     }
+
+    public function counterparties()
+    {
+        return $this->hasMany(\App\Models\UserCounterparty::class, 'user_id');
+    }
+
+    public function getCounterpartiesValues()
+    {
+        return $this->counterparties()->pluck('counterparty')->toArray();
+    }
 }

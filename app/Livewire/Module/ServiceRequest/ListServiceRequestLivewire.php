@@ -43,31 +43,36 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
      */
     protected function getTableQuery(): Builder
     {
-        $user_operator = ["9dbd1a4f-92bc-4307-b0c4-b66f5cea5790", "9dbd197c-1d3c-4486-bff5-f1ef217fa630", "9dbd1c11-1074-460f-8f8d-8d8513685259"];
+        // $user_operator = ["9dbd1a4f-92bc-4307-b0c4-b66f5cea5790", "9dbd197c-1d3c-4486-bff5-f1ef217fa630", "9dbd1c11-1074-460f-8f8d-8d8513685259"];
         $query = ServiceRequest::query()->whereIn('status', ['Pendiente', 'En proceso', 'Realizada', 'Realizado', 'Cancelada', 'Cancelado', 'Cancelada por el cliente', 'Intensificada', 'Rechazada']);
 
 
         $activeCompanyId = session('active_company_id');
 
         if ($activeCompanyId and Auth::user()->hasRole('Oficial de Cumplimiento')) {
+
             $usersInCompany = User::whereHas('company', function ($q) use ($activeCompanyId) {
                 $q->where('companies.id', $activeCompanyId);
             })->pluck('id');
+
             $query->whereIn('user_id', $usersInCompany);
+
         } elseif (Auth::user()->hasRole('Admin')) {
             $usersInCompany = User::whereHas('company', function ($q) {
                 $q->where('companies.id', Auth::user()->company_id);
             })->pluck('id');
             $query->whereIn('user_id', $usersInCompany);
-        }elseif (Auth::user()->hasRole('lider')) {
-            $usersInCompany = User::whereHas('company', function ($q) {
-                $q->where('companies.id', Auth::user()->company_id);
-            })->pluck('id');
-            $query->whereIn('user_id', $usersInCompany);
-            $query->where('counterparty', 'Cliente Ddi');
+
+            // Filtrar por contrapartes asignadas si existen
+            $assignedCounterparties = Auth::user()->getCounterpartiesValues();
+            if (!empty($assignedCounterparties)) {
+                $query->whereIn('counterparty', $assignedCounterparties);
+            }
         } else {
-            if (in_array(Auth::user()->id, $user_operator)) {
-                $query->whereIn('user_operador_id', $user_operator);
+            // Para Operadores: ven solo sus propias solicitudes
+            // Para otros roles: ven solo sus propias solicitudes
+            if (Auth::user()->hasRole('Operador')) {
+                $query->where('user_operador_id', Auth::user()->id);
             } else {
                 $query->where('user_id', Auth::user()->id);
             }

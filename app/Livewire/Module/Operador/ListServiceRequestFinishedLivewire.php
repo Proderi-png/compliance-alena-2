@@ -56,6 +56,12 @@ class ListServiceRequestFinishedLivewire extends Component implements HasForms, 
             ->where('user_operador_id', Auth::user()->id)
             ->whereIn('status', ['Realizado','Cancelada','Cancelada por el cliente','No se presento']);
 
+        // Filtrar por contrapartes asignadas si existen
+        $assignedCounterparties = Auth::user()->getCounterpartiesValues();
+        if (!empty($assignedCounterparties)) {
+            $query->whereIn('counterparty', $assignedCounterparties);
+        }
+
         return $query;
     }
 

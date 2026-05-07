@@ -88,6 +88,7 @@ return new class extends Migration
                 'Cancelada',
                 'Intensificada',
                 'Cancelada por el cliente',
+                'Rechazada'
                 ])->nullable()->default('Pendiente')->comment('Estado');
             $table->dateTime('date_end_service')->nullable()->comment('Fecha finalizado del servicio');
             $table->timestamps();
