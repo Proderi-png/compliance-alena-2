@@ -39,7 +39,8 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
         "Admin"             => 2,
         "Management"        => 5,
         "Oficial de Cumplimiento" => 6,
-        "Empleados"         => 7
+        "Empleados"         => 7,
+        "acoficum"            => 8
     ];
 
     public function mount($user): void
@@ -103,7 +104,8 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
                                     'Admin'             => 'Administrador',
                                     'Management'        => "Gerencia",
                                     'Oficial de Cumplimiento' => "Oficial de Cumplimiento",
-                                    'Empleados' => 'Empleados'
+                                    'Empleados' => 'Empleados',
+                                    'acoficum' => 'Acoficum'
                                 ]),
                             Select::make('status')
                                 ->label('Estado')
