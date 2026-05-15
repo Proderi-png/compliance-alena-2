@@ -50,6 +50,7 @@ class SignedMettingDocumentPDF extends Mailable implements ShouldQueue
             view: 'emails.metting-document.signed-document',
             with: [
                 'mettingDocument' => $this->mettingDocument,
+                'isAcoficum' => $this->isAcoficum,
             ]
         );
     }

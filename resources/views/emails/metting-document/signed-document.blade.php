@@ -69,7 +69,7 @@
     </div>
 
     <div style="text-align: center; color: #9ca3af; font-size: 12px; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
-        <p>© {{ date('Y') }} PRODERI S.A.S. - Sistema de Gestión de Actas</p>
+        <p>© {{ date('Y') }} {{ $isAcoficum ? 'ACOFICUM' : 'PRODERI S.A.S.' }} - Sistema de Gestión de Actas</p>
         <p>Este es un correo automático, por favor no responder.</p>
     </div>
 </body>
