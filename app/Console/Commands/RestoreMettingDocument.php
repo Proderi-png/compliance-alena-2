@@ -6,6 +6,7 @@ use Illuminate\Console\Command;
 use App\Models\MettingDocument\Assistant;
 use App\Models\MettingDocument\MettingDocument;
 use App\Models\CompaniesModel;
+use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -91,10 +92,10 @@ class RestoreMettingDocument extends Command
                 continue;
             }
 
-            DB::transaction(function () use ($acta, $company, &$restored) {
+            DB::transaction(function () use ($acta, $company, &$restored, &$omitted) {
                 $code = (string) data_get($acta, 'codigo');
                 $metting = MettingDocument::query()->where('code', $code)->first();
-                if($metting) {
+                if ($metting) {
                     $omitted[] = [
                         'codigo' => $code,
                         'motivo' => 'Acta ya existe al iniciar la transacción',
@@ -102,26 +103,53 @@ class RestoreMettingDocument extends Command
                     ];
                     return;
                 }
-                $mettingDocument = MettingDocument::Create(
-                    // ['code' => $code],
-                    [
-                        'code' => $code,
-                        'name' => (string) data_get($acta, 'nombre_acta', ''),
-                        'date' => $this->parseDate(data_get($acta, 'informacion_general.fecha_reunion')),
-                        'date_start' => $this->parseTime(data_get($acta, 'informacion_general.hora_inicio')),
-                        'date_end' => $this->parseTime(data_get($acta, 'informacion_general.hora_finalizacion')),
-                        'modality' => (string) data_get($acta, 'informacion_general.modalidad', ''),
-                        'objective' => (string) data_get($acta, 'objetivo', ''),
-                        'work_schedule' => (string) data_get($acta, 'agenda_cronograma_trabajo', ''),
-                        'performed_activities' => (string) data_get($acta, 'actividades_realizadas', ''),
-                        'conclusions_and_commitments' => (string) data_get($acta, 'conclusiones_compromisos', ''),
-                        'company_id' => $company->id,
-                        'user_id' => self::FIXED_USER_ID,
-                        'status_id' => 1,
-                    ]
-                );
 
+                // Obtener participantes y determinar organizador (primer participante con correo)
                 $participants = data_get($acta, 'participantes_firmas', []);
+                $organizerEmail = '';
+                foreach ($participants as $p) {
+                    $e = trim((string) data_get($p, 'correo', ''));
+                    if ($e !== '') {
+                        $organizerEmail = $e;
+                        break;
+                    }
+                }
+
+                // Buscar usuario en tabla users por email del organizador
+                $user = null;
+                if ($organizerEmail !== '') {
+                    $user = User::query()->where('email', $organizerEmail)->first();
+                }
+
+                $mettingData = [
+                    'code' => $code,
+                    'name' => (string) data_get($acta, 'nombre_acta', ''),
+                    'date' => $this->parseDate(data_get($acta, 'informacion_general.fecha_reunion')),
+                    'date_start' => $this->parseTime(data_get($acta, 'informacion_general.hora_inicio')),
+                    'date_end' => $this->parseTime(data_get($acta, 'informacion_general.hora_finalizacion')),
+                    'modality' => (string) data_get($acta, 'informacion_general.modalidad', ''),
+                    'objective' => (string) data_get($acta, 'objetivo', ''),
+                    'work_schedule' => (string) data_get($acta, 'agenda_cronograma_trabajo', ''),
+                    'performed_activities' => (string) data_get($acta, 'actividades_realizadas', ''),
+                    'conclusions_and_commitments' => (string) data_get($acta, 'conclusiones_compromisos', ''),
+                    'company_id' => $company->id,
+                    'status_id' => 1,
+                ];
+
+                if ($user) {
+                    $mettingData['user_id'] = $user->id;
+                }else
+                {
+                    $omitted[] = [
+                        'codigo' => $code,
+                        'motivo' => 'Usuario no encontrado',
+                        'acta' => $acta,
+                    ];
+                    return;
+                }
+
+                $mettingDocument = MettingDocument::create($mettingData);
+
                 foreach ($participants as $participant) {
                     $email = trim((string) data_get($participant, 'correo', ''));
                     if ($email === '') {
@@ -145,8 +173,10 @@ class RestoreMettingDocument extends Command
 
                     $signatureDate = $this->parseDateTime(data_get($participant, 'fecha_firma'));
 
+                    $isOrganizer = ($organizerEmail !== '' && strcasecmp($email, $organizerEmail) === 0);
+
                     $pivotData = [
-                        'type' => (string) data_get($participant, 'participante', 'Participante'),
+                        'type' => $isOrganizer ? 'Organizador' : (string) data_get($participant, 'participante', 'Participante'),
                         'approved' => $signatureDate ? 1 : null,
                         'approval_date' => $signatureDate,
                         'ip_address' => data_get($participant, 'ip'),
