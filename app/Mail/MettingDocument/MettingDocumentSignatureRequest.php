@@ -6,6 +6,7 @@ use App\Models\MettingDocument\MettingDocument;
 use App\Models\MettingDocument\Assistant;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -22,7 +23,8 @@ class MettingDocumentSignatureRequest extends Mailable
         public MettingDocument $mettingDocument,
         public Assistant $assistant,
         public string $signatureToken,
-        public ?string $previewPdfPath = null
+        public ?string $previewPdfPath = null,
+        public string $fromEmail = 'notificacion@proderi.com'
     ) {
         //
     }
@@ -33,6 +35,7 @@ class MettingDocumentSignatureRequest extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
+            from: new Address($this->fromEmail),
             subject: 'Solicitud de Firma - Acta de Reunión ' . $this->mettingDocument->name,
         );
     }
@@ -48,6 +51,7 @@ class MettingDocumentSignatureRequest extends Mailable
                 'mettingDocument' => $this->mettingDocument,
                 'assistant' => $this->assistant,
                 'signatureToken' => $this->signatureToken,
+                'isAcoficum' => $this->fromEmail === 'notificacion@acoficum.org',
                 'acceptUrl' => route('metting-documents.signature.process', ['token' => base64_encode($this->signatureToken . '|approve')]),
                 'rejectUrl' => route('metting-documents.signature.process', ['token' => base64_encode($this->signatureToken . '|reject')]),
             ]

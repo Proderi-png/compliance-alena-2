@@ -240,7 +240,11 @@
     {{-- Header fijo --}}
     <div class="header">
         <div class="header-logo">
-            <img src="{{ public_path('img/LOGO PRODERI CON SLOGAN.png') }}" alt="PRODERI Logo">
+            @if($isAcoficum)
+                <img src="{{ public_path('img/Logo_acoficum.png') }}" alt="ACOFICUM Logo">
+            @else
+                <img src="{{ public_path('img/LOGO PRODERI CON SLOGAN.png') }}" alt="PRODERI Logo">
+            @endif
         </div>
         <div class="header-title">
             <h1>VISTA PREVIA - ACTA DE REUNIÓN</h1>
@@ -258,7 +262,7 @@
     <div class="footer">
         <div class="footer-content">
             <div class="footer-line">Documento de Vista Previa - Sistema de Gestión de Actas</div>
-            <div>© {{ date('Y') }} PRODERI S.A.S. - Este documento es solo para revisión</div>
+            <div>© {{ date('Y') }} {{ $isAcoficum ? 'ACOFICUM' : 'PRODERI S.A.S.' }} - Este documento es solo para revisión</div>
             <div style="color: #f59e0b;">IMPORTANTE: Este NO es el documento oficial. El acta final incluirá todas las firmas digitales.</div>
         </div>
     </div>
@@ -389,7 +393,7 @@
                 </div>
                 <div class="info-row">
                     <div class="info-label">Generado por:</div>
-                    <div class="info-value">Sistema de Gestión de Actas - PRODERI S.A.S</div>
+                    <div class="info-value">Sistema de Gestión de Actas - {{ $isAcoficum ? 'ACOFICUM' : 'PRODERI S.A.S' }}</div>
                 </div>
                 <div class="info-row">
                     <div class="info-label">Próximos Pasos:</div>

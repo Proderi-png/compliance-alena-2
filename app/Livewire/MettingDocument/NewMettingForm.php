@@ -245,11 +245,16 @@ class NewMettingForm extends Component
         // NUEVO SISTEMA: Enviar correos de firma automáticamente
         // ============================================================
         $mettingDocument = MettingDocument::where('code', $this->uniqid)->first();
+        
         if ($mettingDocument) {
+            $fromEmail = auth()->user()->hasRole('acoficum')
+                ? 'notificacion@acoficum.org'
+                : 'notificacion@proderi.com';
+
             // Enviar correo a cada asistente
             foreach ($mettingDocument->assistants as $assistant) {
                 if ($assistant->email) {
-                    SendMettingDocumentSignatureEmail::dispatch($mettingDocument, $assistant);
+                    SendMettingDocumentSignatureEmail::dispatch($mettingDocument, $assistant, $fromEmail);
                 }
             }
         }

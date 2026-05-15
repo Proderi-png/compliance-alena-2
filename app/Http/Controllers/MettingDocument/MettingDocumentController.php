@@ -379,12 +379,15 @@ class MettingDocumentController extends Controller
             }
 
             $emailsSent = 0;
+            $fromEmail = auth()->user()->hasRole('acoficum')
+                ? 'notificacion@acoficum.org'
+                : 'notificacion@proderi.com';
 
             // Enviar correo a cada asistente
             foreach ($assistants as $assistant) {
                 // Solo enviar si tiene email
                 if ($assistant->email) {
-                    SendMettingDocumentSignatureEmail::dispatch($mettingDocument, $assistant);
+                    SendMettingDocumentSignatureEmail::dispatch($mettingDocument, $assistant, $fromEmail);
                     $emailsSent++;
                 }
             }
@@ -426,11 +429,14 @@ class MettingDocumentController extends Controller
             }
 
             $emailsSent = 0;
+            $fromEmail = auth()->user()->hasRole('acoficum')
+                ? 'notificacion@acoficum.org'
+                : 'notificacion@proderi.com';
 
             // Reenviar correo SOLO a asistentes pendientes
             foreach ($pendingAssistants as $assistant) {
                 if ($assistant->email) {
-                    SendMettingDocumentSignatureEmail::dispatch($mettingDocument, $assistant);
+                    SendMettingDocumentSignatureEmail::dispatch($mettingDocument, $assistant, $fromEmail);
                     $emailsSent++;
                 }
             }
@@ -579,7 +585,10 @@ class MettingDocumentController extends Controller
             }
 
             // Generar el PDF
-            $pdf = Pdf::loadView('pdf.metting-document-signed', ['mettingDocument' => $mettingDocument]);
+            $pdf = Pdf::loadView('pdf.metting-document-signed', [
+                'mettingDocument' => $mettingDocument,
+                'isAcoficum' => auth()->user()->hasRole('acoficum'),
+            ]);
             $pdf->setPaper('a4', 'portrait');
 
             // Guardar el PDF en storage/app/pdfs (opcional, solo para backup/registros)
@@ -598,12 +607,14 @@ class MettingDocumentController extends Controller
 
             // Crear array de jobs para enviar correos
             $emailJobs = [];
+            $isAcoficum = auth()->user()->hasRole('acoficum');
             foreach ($mettingDocument->assistants as $assistant) {
                 if (!empty($assistant->email)) {
                     // El PDF se genera on-the-fly en el Mailable, no necesitamos la ruta
                     $emailJobs[] = new SendSignedMettingDocumentPDF(
                         $mettingDocument,
-                        $assistant
+                        $assistant,
+                        isAcoficum: $isAcoficum
                     );
                     $emailsSent++;
                 }

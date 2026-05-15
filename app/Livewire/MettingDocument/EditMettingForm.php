@@ -185,10 +185,14 @@ class EditMettingForm extends Component
         // Recargar el modelo para obtener los asistentes actualizados
         $this->record->refresh();
 
+        $fromEmail = auth()->user()->hasRole('acoficum')
+            ? 'notificacion@acoficum.org'
+            : 'notificacion@proderi.com';
+
         // Enviar correo a cada asistente
         foreach ($this->record->assistants as $assistant) {
             if ($assistant->email) {
-                SendMettingDocumentSignatureEmail::dispatch($this->record, $assistant);
+                SendMettingDocumentSignatureEmail::dispatch($this->record, $assistant, $fromEmail);
             }
         }
 

@@ -25,7 +25,8 @@ class SignedMettingDocumentPDF extends Mailable implements ShouldQueue
      */
     public function __construct(
         public MettingDocument $mettingDocument,
-        public string $pdfPath = ''
+        public string $pdfPath = '',
+        public bool $isAcoficum = false
     ) {
         //
     }
@@ -63,7 +64,8 @@ class SignedMettingDocumentPDF extends Mailable implements ShouldQueue
         try {
             // Generar el PDF on-the-fly desde la vista
             $pdf = Pdf::loadView('pdf.metting-document-signed', [
-                'mettingDocument' => $this->mettingDocument
+                'mettingDocument' => $this->mettingDocument,
+                'isAcoficum' => $this->isAcoficum,
             ]);
             $pdf->setPaper('a4', 'portrait');
 

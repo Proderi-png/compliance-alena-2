@@ -26,7 +26,8 @@ class SendSignedMettingDocumentPDF implements ShouldQueue
     public function __construct(
         public MettingDocument $mettingDocument,
         public Assistant $assistant,
-        ?string $pdfPath = null
+        ?string $pdfPath = null,
+        public bool $isAcoficum = false
     ) {
         $this->pdfPath = $pdfPath;
     }
@@ -40,7 +41,7 @@ class SendSignedMettingDocumentPDF implements ShouldQueue
             // Enviar el correo con el PDF adjunto
             // El PDF se genera on-the-fly en el Mailable::attachments()
             Mail::to($this->assistant->email)
-                ->send(new SignedMettingDocumentPDF($this->mettingDocument));
+                ->send(new SignedMettingDocumentPDF($this->mettingDocument, isAcoficum: $this->isAcoficum));
 
             Log::info('Correo con PDF enviado exitosamente', [
                 'assistant' => $this->assistant->email,

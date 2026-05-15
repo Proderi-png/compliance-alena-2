@@ -44,7 +44,11 @@
                                                         <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
                                                             <tr>
                                                                 <td align="center" style="padding:0;Margin:0;padding-bottom:20px;font-size:0px">
-                                                                    <img src="{{ asset('img/Logo Alena - 1.svg') }}" alt="Logo Compliance Alena" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;font-size:12px" width="200" title="Logo Compliance Alena">
+                                                                    @if($isAcoficum)
+                                                                        <img src="{{ asset('img/Logo_acoficum.png') }}" alt="Logo ACOFICUM" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;font-size:12px" width="200" title="Logo ACOFICUM">
+                                                                    @else
+                                                                        <img src="{{ asset('img/Logo Alena - 1.svg') }}" alt="Logo Compliance Alena" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;font-size:12px" width="200" title="Logo Compliance Alena">
+                                                                    @endif
                                                                 </td>
                                                             </tr>
                                                         </table>
@@ -85,7 +89,7 @@
                                                             <tr>
                                                                 <td align="center" style="padding:0;Margin:0">
                                                                     <p style="Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;line-height:23px;color:#6c7083;font-size:15px">
-                                                                        Hola <strong>{{ $assistant->name }}</strong>, PRODERI S.A.S le está haciendo llegar el documento anexo para su respectivo trámite sobre la reunión realizada.
+                                                                        Hola <strong>{{ $assistant->name }}</strong>, {{ $isAcoficum ? 'ACOFICUM' : 'AlenaCompliance' }} le está haciendo llegar el documento anexo para su respectivo trámite sobre la reunión realizada.
                                                                     </p>
                                                                 </td>
                                                             </tr>
