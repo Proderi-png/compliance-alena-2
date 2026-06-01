@@ -64,16 +64,11 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
                         ->description(fn($record): string => $record->user->name . " " . $record->user->lastname)
                         ->label('Cliente')->sortable()->searchable()->toggleable(),
                     TextColumn::make('type_service')->label('Tipo de servicio')->sortable()->searchable()->toggleable(),
-                    TextColumn::make('type_document')->label('Tipo de documento')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('name_of_the_evaluated')->label('Nombre del evaluado')->sortable()->searchable()->toggleable(),
                     TextColumn::make('identification_number')->label('Num. de identificación')->sortable()->searchable()->toggleable(),
                     TextColumn::make('counterparty')->label('Contraparte')->sortable()->searchable(),
                     TextColumn::make('person_type')->label('Tipo de Persona')->sortable()->searchable(),
                     TextColumn::make('workstation')->label('Cargo')->sortable()->searchable(),
-                    TextColumn::make('phone_1')->label('Celular 1')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
-                    TextColumn::make('phone_2')->label('Celular 2')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
-                    TextColumn::make('address')->label('Dirección')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
-                    TextColumn::make('city')->label('Ciudad')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('status')->label('Estado')->badge()->sortable()->searchable()->toggleable()
                         ->color(fn(string $state): string => match ($state) {
                             'Pendiente'                         => 'info',
