@@ -51,7 +51,7 @@
                 </div>
                 <div class="flex flex-col">
                     <span class="text-xs text-base-content/60 uppercase font-semibold">Cargo</span>
-                    <span class="text-sm font-medium">{{ $record->worstation ?? 'N/A' }}</span>
+                    <span class="text-sm font-medium">{{ $record->workstation ?? 'N/A' }}</span>
                 </div>
                 <div class="flex flex-col">
                     <span class="text-xs text-base-content/60 uppercase font-semibold">Ciudad</span>
