@@ -45,7 +45,7 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
     {
         return ServiceRequest::query()
             ->where(function (Builder $query) {
-                $query->whereIn('status', ['Pendiente', 'Rechazada'])
+                $query->whereIn('status', ['Pendiente'])
                     ->whereNull('user_operador_id');
             });
     }

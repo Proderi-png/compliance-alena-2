@@ -13,13 +13,13 @@
                     <div class="stat-value text-3xl">{{ $awaitingRequests }}</div>
                 </div>
 
-                <div class="stat">
+                {{-- <div class="stat">
                     <div class="stat-figure text-secondary">
                         <x-heroicon-o-clock class="h-8 w-8 text-red-500" />
                     </div>
                     <div class="stat-title">Solicitudes Rechazadas</div>
                     <div class="stat-value text-3xl">{{ $requestsRech }}</div>
-                </div>
+                </div> --}}
 
             </div>
         </div>
