@@ -69,7 +69,7 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
                     TextColumn::make('identification_number')->label('Num. de identificación')->sortable()->searchable()->toggleable(),
                     TextColumn::make('counterparty')->label('Contraparte')->sortable()->searchable(),
                     TextColumn::make('person_type')->label('Tipo de Persona')->sortable()->searchable(),
-                    TextColumn::make('workstation')->label('Cargo')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('workstation')->label('Cargo')->sortable()->searchable(),
                     TextColumn::make('phone_1')->label('Celular 1')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('phone_2')->label('Celular 2')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('address')->label('Dirección')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
