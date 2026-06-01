@@ -50,6 +50,10 @@
                     <span class="text-sm font-medium">{{ $record->counterparty ?? 'N/A' }}</span>
                 </div>
                 <div class="flex flex-col">
+                    <span class="text-xs text-base-content/60 uppercase font-semibold">Cargo</span>
+                    <span class="text-sm font-medium">{{ $record->worstation ?? 'N/A' }}</span>
+                </div>
+                <div class="flex flex-col">
                     <span class="text-xs text-base-content/60 uppercase font-semibold">Ciudad</span>
                     <span class="text-sm font-medium">{{ $record->city ?? 'N/A' }}</span>
                 </div>
