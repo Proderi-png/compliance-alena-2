@@ -178,4 +178,40 @@ class ConceptPdfServiceTest extends TestCase
 
         $this->assertStringNotContainsString('data:image', $html);
     }
+
+    public function test_blade_renders_name_and_line_when_operator_has_no_signature_file(): void
+    {
+        $operator = User::factory()->create(['name' => 'Carlos', 'lastname' => 'Ruiz']);
+        ProfileModel::create([
+            'user_id'        => $operator->id,
+            'workstation'    => 'Gerente de Cumplimiento',
+            'signature_path' => null,
+        ]);
+        $operator->load('profile');
+
+        $fakeItem = (object) [
+            'name_of_the_evaluated'        => 'Pedro López',
+            'type_document'                => 'CC',
+            'identification_number'        => '987654321',
+            'result'                       => 'Favorable',
+            'operador_to_customer_comment' => null,
+        ];
+
+        $html = view('emails.operador.notification-pdf', [
+            'item'            => $fakeItem,
+            'date'            => '13 de junio de 2026',
+            'comment'         => '',
+            'observations'    => '',
+            'color'           => '#008000',
+            'is_pep'          => 'No',
+            'consult_number'  => '001',
+            'operator'        => $operator,
+            'signatureBase64' => null,
+            'signatureMime'   => null,
+        ])->render();
+
+        $this->assertStringContainsString('Carlos Ruiz', $html);
+        $this->assertStringContainsString('Gerente de Cumplimiento', $html);
+        $this->assertStringNotContainsString('data:image', $html);
+    }
 }
