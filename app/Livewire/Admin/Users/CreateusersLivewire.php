@@ -171,10 +171,9 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
                         ->label('Empresas Asignadas')
                         ->searchable()
                         ->multiple()
-                        ->options(CompaniesModel::where('id', '!=', auth()->user()->company_id)
-                            ->pluck('name', 'id'))
+                        ->options(CompaniesModel::pluck('name', 'id'))
                 ])
-                ->visible(fn(Get $get) => $get('Rol') == 'Oficial de Cumplimiento'),
+                ->visible(fn(Get $get) => $get('Rol') == 'Operador'  || $get('Rol') == 'Oficial de Cumplimiento'),
 
         ];
     }
@@ -243,9 +242,13 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
             ->assignRoleTo($this->Rol)
             ->get();
 
-        $companies = $this->assigned_company;
-        array_push($companies, Auth::user()->company->id);
-        $user->companies()->sync($companies);
+        $companies = array_values(array_filter($this->assigned_company ?? []));
+
+        if ($this->Rol === 'Operador' || $this->Rol === 'Oficial de Cumplimiento') {
+            $user->companies()->sync($companies);
+        } else {
+            $user->companies()->sync([]);
+        }
     }
 
     public function placeholder()

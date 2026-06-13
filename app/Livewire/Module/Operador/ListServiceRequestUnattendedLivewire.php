@@ -43,11 +43,21 @@ class ListServiceRequestUnattendedLivewire extends Component implements HasForms
 
     protected function getTableQuery(): Builder
     {
-        return ServiceRequest::query()
+        $query = ServiceRequest::query()
             ->where(function (Builder $query) {
                 $query->whereIn('status', ['Pendiente'])
                     ->whereNull('user_operador_id');
             });
+
+        $assignedCompanyIds = Auth::user()?->companies()->pluck('companies.id');
+
+        if ($assignedCompanyIds?->isNotEmpty()) {
+            $query->whereHas('user', function (Builder $userQuery) use ($assignedCompanyIds) {
+                $userQuery->whereIn('company_id', $assignedCompanyIds);
+            });
+        }
+
+        return $query;
     }
 
     public function table(Table $table): Table

@@ -53,13 +53,29 @@ class GenerarReports extends Component
         $this->optionsStatusService     = ServiceRequestModel::STATUS;
         $this->optionsResult            = ServiceRequestModel::RESULT;
 
-        if(Auth::user()->operador == 1)
-            $this->filters['user_id'] = (Auth::user()->roles[0]->name =="Admin") ? '' : Auth::user()->id;
-            $this->filters['company'] = (Auth::user()->roles[0]->name =="Admin") ? Auth::user()->company_id : '';
-        if(Auth::user()->operador == 2)
+        if (Auth::user()->operador == 1) {
+            $this->filters['user_id'] = (Auth::user()->roles[0]->name == "Admin") ? '' : Auth::user()->id;
+            $this->filters['company'] = (Auth::user()->roles[0]->name == "Admin") ? Auth::user()->company_id : '';
+        }
+
+        if (Auth::user()->operador == 2) {
             $this->filters['operador'] = Auth::user()->id;
-            $this->companies                = CompaniesModel::select('id','name')->whereNotIn('id', [Auth::user()->company_id] )->get()->pluck('name','id')->toArray();
-            $this->optionsOperador          = (Auth::user()->roles[0]->name == 'Operador') ? [Auth::user()->id => Auth::user()->full_name] : User::select('id','name','lastname')->where('operador', 2)->get()->pluck('full_name','id')->toArray();
+
+            // Obtener compañías asignadas al operador mediante la pivote
+            $assignedCompanyIds = Auth::user()->companies()->pluck('companies.id')->toArray();
+
+            if (!empty($assignedCompanyIds)) {
+                $this->companies = CompaniesModel::whereIn('id', $assignedCompanyIds)->select('id','name')->get()->pluck('name','id')->toArray();
+                // Setear filtro para que el reporte muestre SOLO las compañías asignadas
+                $this->filters['company'] = $assignedCompanyIds;
+            } else {
+                // Si no tiene compañías asignadas, mostrar todas
+                $this->companies = CompaniesModel::select('id','name')->get()->pluck('name','id')->toArray();
+                $this->filters['company'] = '';
+            }
+
+            $this->optionsOperador = (Auth::user()->roles[0]->name == 'Operador') ? [Auth::user()->id => Auth::user()->full_name] : User::select('id','name','lastname')->where('operador', 2)->get()->pluck('full_name','id')->toArray();
+        }
     }
 
     public function generateReports()

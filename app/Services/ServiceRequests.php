@@ -276,7 +276,11 @@ class ServiceRequests
                 $query->where('service_requests.result', $result);
             })
             ->when($filters['company'] ?? null, function ($query, $companies) {
-                $query->where('companies.id', $companies);
+                if (is_array($companies)) {
+                    $query->whereIn('companies.id', $companies);
+                } else {
+                    $query->where('companies.id', $companies);
+                }
             })
             ->when($filters['provider_visit'] ?? null, function ($query, $companies) {
                 $query->where('provider_visit.id', $companies);
@@ -382,7 +386,11 @@ class ServiceRequests
                 $query->where('service_requests.status_payment_supplier', $payment_supplier);
             })
             ->when($filters['company'] ?? null, function ($query, $companies) {
-                $query->where('companies.id', $companies);
+                if (is_array($companies)) {
+                    $query->whereIn('companies.id', $companies);
+                } else {
+                    $query->where('companies.id', $companies);
+                }
             })
             ->paginate($paginate);
     }

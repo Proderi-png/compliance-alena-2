@@ -73,60 +73,64 @@ class DueDiligences extends Component
 
     public function render()
     {
-        // Obtener solo los registros del servicio "DueDiligences"
-        $DueDiligences = ServiceRequestModel::when($this->estado ?? null, function ($query) {
-            $query->where('status', $this->estado);
-        })
-            ->when($this->Concepto ?? null, function ($query) {
-                $query->where('result', $this->Concepto);
-            })
-            ->when($this->desde ?? null, function ($query) {
-                $query->whereDate('created_at', '>=', $this->desde);
-            })
-            ->when($this->hasta ?? null, function ($query) {
-                $query->whereDate('created_at', '<=', $this->hasta);
-            })
-            ->when(Auth::user()->hasRole('Admin'), function ($query) {
-                $usersInCompany = User::whereHas('company', function ($q) {
-                    $q->where('companies.id', Auth::user()->company_id);
-                })->pluck('id');
-                $query->whereIn('user_id', $usersInCompany);
-            })
-            ->when(Auth::user()->hasRole('Standard'), function ($query) {
-                $query->where('user_id', Auth::id());
-            })
-            ->when(Auth::user()->hasRole('Oficial de Cumplimiento'), function ($query) {
-                // Obtener IDs de clientes asignados al Oficial de Cumplimiento
-                $assignedCompanyIds = Auth::user()->companies->pluck('id');
+        // Obtener los registros del servicio "DueDiligences" según el rol o el usuario logueado
+        $DueDiligences = ServiceRequestModel::where('type_service', 'Debida Diligencia')
+    ->when($this->estado ?? null, function ($query) {
+        $query->where('status', $this->estado);
+    })
+    ->when($this->Concepto ?? null, function ($query) {
+        $query->where('result', $this->Concepto);
+    })
+    ->when($this->desde ?? null, function ($query) {
+        $query->whereDate('created_at', '>=', $this->desde);
+    })
+    ->when($this->hasta ?? null, function ($query) {
+        $query->whereDate('created_at', '<=', $this->hasta);
+    })
+    // --- FILTROS DE SEGURIDAD POR ROL / USUARIO ---
+    ->where(function ($query) {
+        if (Auth::user()->hasRole('Admin')) {
+            $usersInCompany = User::whereHas('company', function ($q) {
+                $q->where('companies.id', Auth::user()->company_id);
+            })->pluck('id');
 
-                // Filtrar por usuarios que pertenecen a esas compañías
-                $usersInAssignedCompanies = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
-                $query->whereIn('user_id', $usersInAssignedCompanies);
-            })
-            ->where('type_service', 'Debida Diligencia')
-            ->get();
+            $query->whereIn('user_id', $usersInCompany);
+        }
+        elseif (Auth::user()->hasRole('Oficial de Cumplimiento')) {
+            $assignedCompanyIds = Auth::user()->companies->pluck('id');
+            $usersInAssignedCompanies = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
+            $query->whereIn('user_id', $usersInAssignedCompanies);
+        }
+        else {
+            // Si es 'Standard' o cualquier otro rol, solo ve lo suyo
+            $assignedCompanyIds = Auth::user()->companies->pluck('id');
+            $usersInAssignedCompanies = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
+            $query->whereIn('user_id', $usersInAssignedCompanies);
+        }
+    })
+    ->get();
 
-        // Agrupar los registros de Vetting por año y Mes
+        // Agrupar los registros de Debidas Diligencias por año y Mes
         $Mes = $DueDiligences->groupBy(function ($item) {
             return $item->created_at->format('Y-M');
         });
 
-        // Agrupar los registros de Vetting por Mes y Dia
+        // Agrupar los registros de Debidas Diligencias por Mes y Dia
         $Grouped = $DueDiligences->groupBy(function ($item) {
             return $item->created_at->format('M-d');
         });
 
-        // Agrupar los registros de Vetting por Concepto
+        // Agrupar los registros de Debidas Diligencias  por Concepto
         $Concept = $DueDiligences->groupBy(function ($item) {
             return $item->result;
         });
 
-        // Agrupar los registros de Vetting por Cliente
+        // Agrupar los registros de Debidas Diligencias por Cliente
         $Cliente = $DueDiligences->groupBy(function ($item) {
             return $item->user->company->name;
         });
 
-        // Agrupar los registros de Vetting por Estado
+        // Agrupar los registros de Debidas Diligencias por Estado
         $Status = $DueDiligences->groupBy(function ($item) {
             return $item->status;
         });
@@ -134,7 +138,7 @@ class DueDiligences extends Component
         // Generar gráfico 1
         $columnChartModel = $Mes->reduce(
             function ($columnChartModel, $data, $date) {
-                $value = $data->count(); // Contar la cantidad de vettings en esa fecha
+                $value = $data->count(); // Contar la cantidad de Debidas Diligencias en esa fecha
 
                 return $columnChartModel->addColumn($date, $value, '#f6ad55'); // Agregar la fecha y cantidad al gráfico
             },
@@ -148,7 +152,7 @@ class DueDiligences extends Component
         // Generar gráfico 2
         $lineChartModel = $Grouped->reduce(
             function ($lineChartModel, $data, $date) {
-                $value = $data->count(); // Contar la cantidad de vettings en esa fecha
+                $value = $data->count(); // Contar la cantidad de Debidas Diligencias en esa fecha
 
                 return $lineChartModel->addPoint($date, $value); // Agregar la fecha y cantidad al gráfico
             },
@@ -162,7 +166,7 @@ class DueDiligences extends Component
         // Generar gráfico 3
         $pieChartModel = $Concept->reduce(
             function ($pieChartModel, $data, $date) {
-                $value = $data->count(); // Contar la cantidad de vettings
+                $value = $data->count(); // Contar la cantidad de Debidas Diligencias
 
                 return $pieChartModel->addSlice($date, $value, '#fc8181'); // Agregar la fecha y cantidad al gráfico como una porción
             },
@@ -177,7 +181,7 @@ class DueDiligences extends Component
         // Generar gráfico 4
         $columnChartModel2 = $Cliente->reduce(
             function ($columnChartModel2, $data, $date) {
-                $value = $data->count(); // Contar la cantidad de vettings en esa fecha
+                $value = $data->count(); // Contar la cantidad de Debidas Diligencias en esa fecha
 
                 return $columnChartModel2->addColumn($date, $value, '#f6ad55'); // Agregar la fecha y cantidad al gráfico
             },
@@ -191,7 +195,7 @@ class DueDiligences extends Component
         // Generar gráfico 5
         $columnChartModel3 = $Status->reduce(
             function ($columnChartModel3, $data, $date) {
-                $value = $data->count(); // Contar la cantidad de vettings en esa fecha
+                $value = $data->count(); // Contar la cantidad de Debidas Diligencias en esa fecha
 
                 return $columnChartModel3->addColumn($date, $value, '#fc8181'); // Agregar la fecha y cantidad al gráfico
             },
@@ -200,6 +204,7 @@ class DueDiligences extends Component
                 ->setAnimated($this->firstRun)
                 ->setLegendVisibility(false)
                 ->setDataLabelsEnabled($this->showDataLabels)
+                ->setColors(['#fc8181', '#ffed4a', '#6b7280']) // Colores de las porciones
         );
 
 

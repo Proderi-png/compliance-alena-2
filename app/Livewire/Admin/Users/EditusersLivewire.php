@@ -158,7 +158,7 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
                     ->multiple()
                     ->options(CompaniesModel::pluck('name', 'id'))
                 ])
-                ->visible(fn(Get $get) => $get('Rol') == 'Oficial de Cumplimiento'),
+                ->visible(fn(Get $get) => $get('Rol') == 'Operador' || $get('Rol') == 'Oficial de Cumplimiento'),
         ];
     }
 
@@ -198,9 +198,13 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
         // Sincroniza el rol
         $this->user->syncRoles([$this->Rol]);
         // Actualiza las empresas asignadas
-        $companies = $this->assigned_company;
-        array_push($companies, Auth::user()->company->id);
-        $this->user->companies()->sync($companies);
+        $companies = array_values(array_filter($this->assigned_company ?? []));
+
+        if ($this->Rol === 'Operador') {
+            $this->user->companies()->sync($companies);
+        } else {
+            $this->user->companies()->sync([]);
+        }
     }
 
     public function placeholder()
