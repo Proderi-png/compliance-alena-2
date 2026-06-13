@@ -82,7 +82,8 @@ class ProfileController extends Controller
         }
 
         if ($request->hasFile('signature')) {
-            $ext     = $request->file('signature')->getClientOriginalExtension();
+            $mimeToExt = ['image/png' => 'png', 'image/jpeg' => 'jpg'];
+            $ext       = $mimeToExt[$request->file('signature')->getMimeType()] ?? 'jpg';
             $newPath = 'signatures/' . Auth::id() . '/signature.' . $ext;
 
             // Delete old file if it exists at a different path (e.g. extension changed)
