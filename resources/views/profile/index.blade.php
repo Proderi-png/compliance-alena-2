@@ -30,7 +30,7 @@
 
                         <!-- Formulario de actualización -->
                         <div class="md:col-span-2">
-                            <form action="{{ route('profile.update') }}" method="post">
+                            <form action="{{ route('profile.update') }}" method="post" enctype="multipart/form-data">
                                 {{-- Metodo oculto para hacer update --}}
                                 @method('PUT')
                                 @csrf
@@ -76,6 +76,43 @@
                                                 <x-input id="password_confirmation" class="block mt-1 w-full" type="password"
                                                     name="password_confirmation"></x-input>
                                                 <p class="text-sm text-gray-500 mt-1">Confirma tu nueva contraseña.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Firma Digital -->
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Firma Digital</h3>
+                                        <div class="space-y-4">
+                                            @php use Illuminate\Support\Facades\Storage; @endphp
+                                            @if(Auth::user()->profile?->signature_path)
+                                                <div>
+                                                    <p class="text-sm text-gray-600 mb-2">Firma actual:</p>
+                                                    <img src="{{ Storage::url(Auth::user()->profile->signature_path) }}"
+                                                         alt="Firma actual"
+                                                         class="max-h-20 border border-gray-200 rounded p-2 bg-white">
+                                                </div>
+                                                <div>
+                                                    <input type="hidden" name="remove_signature" value="0" id="remove_signature_input">
+                                                    <button type="button"
+                                                            onclick="document.getElementById('remove_signature_input').value='1'; this.closest('form').submit();"
+                                                            class="text-sm text-red-600 hover:underline">
+                                                        Eliminar firma actual
+                                                    </button>
+                                                </div>
+                                            @endif
+                                            <div>
+                                                <x-label for="signature" value="Subir firma (PNG o JPG, máx. 2MB)" />
+                                                <input id="signature" type="file" name="signature" accept=".png,.jpg,.jpeg"
+                                                       class="block mt-1 w-full text-sm text-gray-500
+                                                              file:mr-4 file:py-2 file:px-4 file:rounded file:border-0
+                                                              file:text-sm file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200">
+                                                <p class="text-sm text-gray-500 mt-1">
+                                                    Sube tu imagen de firma. Si ya tienes una, será reemplazada.
+                                                </p>
+                                                @error('signature')
+                                                    <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                         </div>
                                     </div>
