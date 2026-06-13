@@ -65,4 +65,17 @@
             <br>
         </td>
     </tr>
+    @if(!empty($operator) && $operator->profile)
+    <tr>
+        <td colspan="2" style="padding: 40px 80px 30px 80px; text-align: center;">
+            @if($signatureBase64)
+                <img src="data:{{ $signatureMime }};base64,{{ $signatureBase64 }}"
+                     style="max-height: 80px; max-width: 220px; display: block; margin: 0 auto 10px auto;">
+            @endif
+            <div style="border-top: 1px solid #000; width: 220px; margin: 0 auto 8px auto;"></div>
+            <strong>{{ $operator->name }} {{ $operator->lastname }}</strong><br>
+            <span>{{ $operator->profile->workstation ?? '' }}</span>
+        </td>
+    </tr>
+    @endif
 </table>

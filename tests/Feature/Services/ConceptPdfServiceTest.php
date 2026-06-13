@@ -116,4 +116,66 @@ class ConceptPdfServiceTest extends TestCase
         $this->assertNull($result['signatureMime']);
         $this->assertNotNull($result['operator']);
     }
+
+    public function test_blade_renders_signature_block_when_operator_has_profile(): void
+    {
+        $operator = User::factory()->create(['name' => 'María', 'lastname' => 'López']);
+        ProfileModel::create([
+            'user_id'        => $operator->id,
+            'workstation'    => 'Oficial de Cumplimiento',
+            'signature_path' => 'signatures/test/firma.png',
+        ]);
+        $operator->load('profile');
+
+        $fakeItem = (object) [
+            'name_of_the_evaluated'        => 'Juan Pérez',
+            'type_document'                => 'CC',
+            'identification_number'        => '123456789',
+            'result'                       => 'Favorable',
+            'operador_to_customer_comment' => null,
+        ];
+
+        $html = view('emails.operador.notification-pdf', [
+            'item'            => $fakeItem,
+            'date'            => '13 de junio de 2026',
+            'comment'         => '',
+            'observations'    => '',
+            'color'           => '#008000',
+            'is_pep'          => 'No',
+            'consult_number'  => '001',
+            'operator'        => $operator,
+            'signatureBase64' => 'base64TestData==',
+            'signatureMime'   => 'image/png',
+        ])->render();
+
+        $this->assertStringContainsString('María López', $html);
+        $this->assertStringContainsString('Oficial de Cumplimiento', $html);
+        $this->assertStringContainsString('base64TestData==', $html);
+    }
+
+    public function test_blade_hides_signature_block_when_no_operator(): void
+    {
+        $fakeItem = (object) [
+            'name_of_the_evaluated'        => 'Juan Pérez',
+            'type_document'                => 'CC',
+            'identification_number'        => '123456789',
+            'result'                       => 'Favorable',
+            'operador_to_customer_comment' => null,
+        ];
+
+        $html = view('emails.operador.notification-pdf', [
+            'item'            => $fakeItem,
+            'date'            => '13 de junio de 2026',
+            'comment'         => '',
+            'observations'    => '',
+            'color'           => '#008000',
+            'is_pep'          => 'No',
+            'consult_number'  => '001',
+            'operator'        => null,
+            'signatureBase64' => null,
+            'signatureMime'   => null,
+        ])->render();
+
+        $this->assertStringNotContainsString('data:image', $html);
+    }
 }
