@@ -36,7 +36,7 @@ class ConceptPdfServiceTest extends TestCase
 
         $this->assertSame($operator->id, $result['operator']->id);
         $this->assertEquals(base64_encode('fake-png-bytes'), $result['signatureBase64']);
-        $this->assertNotNull($result['signatureMime']);
+        $this->assertEquals('image/png', $result['signatureMime']);
     }
 
     public function test_resolve_operator_data_returns_null_signature_when_no_file(): void
@@ -94,5 +94,26 @@ class ConceptPdfServiceTest extends TestCase
         $pdf = ConceptPdfService::generateConceptPdf($serviceRequest);
 
         $this->assertNotNull($pdf);
+    }
+
+    public function test_resolve_operator_data_returns_null_when_signature_path_set_but_file_missing(): void
+    {
+        Storage::fake('public');
+        $operator = User::factory()->create();
+        ProfileModel::create([
+            'user_id'        => $operator->id,
+            'workstation'    => 'Analista',
+            'signature_path' => 'signatures/' . $operator->id . '/signature.png',
+        ]);
+        $operator->loadMissing('profile');
+
+        // File is NOT put on disk — simulating a missing file scenario
+        $fakeItem = (object) ['userOperator' => $operator];
+
+        $result = ConceptPdfService::resolveOperatorData($fakeItem);
+
+        $this->assertNull($result['signatureBase64']);
+        $this->assertNull($result['signatureMime']);
+        $this->assertNotNull($result['operator']);
     }
 }

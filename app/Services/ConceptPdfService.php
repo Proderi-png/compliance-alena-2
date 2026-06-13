@@ -75,7 +75,7 @@ class ConceptPdfService
     public static function resolveOperatorData($item): array
     {
         $operator = $item->userOperator ?? null;
-        $operator?->load('profile');
+        $operator?->loadMissing('profile');
 
         $signatureBase64 = null;
         $signatureMime   = null;
