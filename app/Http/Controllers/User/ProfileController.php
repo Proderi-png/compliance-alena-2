@@ -5,8 +5,10 @@ namespace App\Http\Controllers\User;
 use App\Http\Requests\Profile\ProfileUpdateRequest;
 
 use App\Http\Controllers\Controller;
+use App\Models\ProfileModel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
@@ -78,6 +80,25 @@ class ProfileController extends Controller
             Auth::user()->update([
                 'password' => bcrypt($request->input('password'))
             ]);
+        }
+
+        if ($request->hasFile('signature')) {
+            $ext  = $request->file('signature')->getClientOriginalExtension();
+            $path = $request->file('signature')->storeAs(
+                'signatures/' . Auth::id(),
+                'signature.' . $ext,
+                'public'
+            );
+            ProfileModel::updateOrCreate(
+                ['user_id' => Auth::id()],
+                ['signature_path' => $path]
+            );
+        } elseif ($request->input('remove_signature') == '1') {
+            $profile = ProfileModel::where('user_id', Auth::id())->first();
+            if ($profile && $profile->signature_path) {
+                Storage::disk('public')->delete($profile->signature_path);
+                $profile->update(['signature_path' => null]);
+            }
         }
 
         return redirect()->route('profile.index')->with('success', 'Perfil actualizado.');

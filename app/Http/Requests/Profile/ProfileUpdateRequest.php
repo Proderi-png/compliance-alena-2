@@ -24,9 +24,10 @@ class ProfileUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required',
-            // 'email' => 'required|email',
-            'password' => 'min:5|confirmed',
+            'name'             => 'required',
+            'password'         => 'nullable|min:5|confirmed',
+            'signature'        => 'nullable|image|mimes:png,jpg,jpeg|max:2048',
+            'remove_signature' => 'nullable|in:0,1',
         ];
     }
 }
