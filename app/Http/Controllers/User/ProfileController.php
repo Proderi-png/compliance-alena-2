@@ -76,38 +76,33 @@ class ProfileController extends Controller
         Auth::user()->update($request->only('name', 'lastname'));
 
         if ($request->input('password')) {
-            Auth::user()->update([
-                'password' => bcrypt($request->input('password'))
-            ]);
+            Auth::user()->update(['password' => bcrypt($request->input('password'))]);
         }
+
+        $profileData = $request->only('workstation', 'department', 'mobile');
 
         if ($request->hasFile('signature')) {
             $mimeToExt = ['image/png' => 'png', 'image/jpeg' => 'jpg'];
             $ext       = $mimeToExt[$request->file('signature')->getMimeType()] ?? 'jpg';
-            $newPath = 'signatures/' . Auth::id() . '/signature.' . $ext;
+            $newPath   = 'signatures/' . Auth::id() . '/signature.' . $ext;
 
-            // Delete old file if it exists at a different path (e.g. extension changed)
             $existing = ProfileModel::where('user_id', Auth::id())->value('signature_path');
             if ($existing && $existing !== $newPath) {
                 Storage::disk('public')->delete($existing);
             }
 
-            $path = $request->file('signature')->storeAs(
-                'signatures/' . Auth::id(),
-                'signature.' . $ext,
-                'public'
-            );
-            ProfileModel::updateOrCreate(
-                ['user_id' => Auth::id()],
-                ['signature_path' => $path]
+            $profileData['signature_path'] = $request->file('signature')->storeAs(
+                'signatures/' . Auth::id(), 'signature.' . $ext, 'public'
             );
         } elseif ($request->boolean('remove_signature')) {
-            $profile = ProfileModel::where('user_id', Auth::id())->first();
-            if ($profile && $profile->signature_path) {
-                Storage::disk('public')->delete($profile->signature_path);
-                $profile->update(['signature_path' => null]);
+            $existing = ProfileModel::where('user_id', Auth::id())->value('signature_path');
+            if ($existing) {
+                Storage::disk('public')->delete($existing);
             }
+            $profileData['signature_path'] = null;
         }
+
+        ProfileModel::updateOrCreate(['user_id' => Auth::id()], $profileData);
 
         return redirect()->route('profile.index')->with('success', 'Perfil actualizado.');
     }
