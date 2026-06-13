@@ -74,6 +74,22 @@ class SignatureUploadTest extends TestCase
         $this->assertNull($profile->signature_path);
     }
 
+    public function test_non_image_file_is_rejected(): void
+    {
+        Storage::fake('public');
+        $user = User::factory()->create();
+        $file = UploadedFile::fake()->create('document.pdf', 100, 'application/pdf');
+
+        $this->actingAs($user)
+            ->put(route('profile.update'), [
+                'name'      => $user->name,
+                'signature' => $file,
+            ])
+            ->assertSessionHasErrors('signature');
+
+        Storage::disk('public')->assertMissing('signatures/' . $user->id . '/signature.pdf');
+    }
+
     public function test_existing_signature_unchanged_when_no_file_submitted(): void
     {
         Storage::fake('public');

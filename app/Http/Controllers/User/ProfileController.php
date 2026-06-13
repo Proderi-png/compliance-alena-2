@@ -6,7 +6,6 @@ use App\Http\Requests\Profile\ProfileUpdateRequest;
 
 use App\Http\Controllers\Controller;
 use App\Models\ProfileModel;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -38,7 +37,7 @@ class ProfileController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store()
     {
         //
     }
@@ -83,7 +82,15 @@ class ProfileController extends Controller
         }
 
         if ($request->hasFile('signature')) {
-            $ext  = $request->file('signature')->getClientOriginalExtension();
+            $ext     = $request->file('signature')->getClientOriginalExtension();
+            $newPath = 'signatures/' . Auth::id() . '/signature.' . $ext;
+
+            // Delete old file if it exists at a different path (e.g. extension changed)
+            $existing = ProfileModel::where('user_id', Auth::id())->value('signature_path');
+            if ($existing && $existing !== $newPath) {
+                Storage::disk('public')->delete($existing);
+            }
+
             $path = $request->file('signature')->storeAs(
                 'signatures/' . Auth::id(),
                 'signature.' . $ext,
@@ -93,7 +100,7 @@ class ProfileController extends Controller
                 ['user_id' => Auth::id()],
                 ['signature_path' => $path]
             );
-        } elseif ($request->input('remove_signature') == '1') {
+        } elseif ($request->boolean('remove_signature')) {
             $profile = ProfileModel::where('user_id', Auth::id())->first();
             if ($profile && $profile->signature_path) {
                 Storage::disk('public')->delete($profile->signature_path);
