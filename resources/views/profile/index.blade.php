@@ -1,3 +1,4 @@
+@php use Illuminate\Support\Facades\Storage; @endphp
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -84,7 +85,6 @@
                                     <div>
                                         <h3 class="text-lg font-semibold text-gray-800 mb-4">Firma Digital</h3>
                                         <div class="space-y-4">
-                                            @php use Illuminate\Support\Facades\Storage; @endphp
                                             @if(Auth::user()->profile?->signature_path)
                                                 <div>
                                                     <p class="text-sm text-gray-600 mb-2">Firma actual:</p>
