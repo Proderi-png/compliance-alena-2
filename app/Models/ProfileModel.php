@@ -23,7 +23,8 @@ class ProfileModel extends Model
         'user_id',
         'workstation',
         'department',
-        'mobile'
+        'mobile',
+        'signature_path',
     ];
 
     public function getActivitylogOptions(): LogOptions
