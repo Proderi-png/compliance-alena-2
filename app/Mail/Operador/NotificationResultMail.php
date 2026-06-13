@@ -6,6 +6,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 use Carbon\Carbon;
+use App\Services\ConceptPdfService;
 use App\Services\ServiceRequests;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Storage;
@@ -71,26 +72,29 @@ class NotificationResultMail extends Mailable
         // }
 
         // Generar el PDF desde la vista Blade exclusiva para el correo
-        $consultNumber = $this->resolveConsultNumber($this->item);
+        $consultNumber  = $this->resolveConsultNumber($this->item);
+        $operatorData   = ConceptPdfService::resolveOperatorData($this->item);
 
         $pdf = Pdf::loadView('emails.operador.notification-pdf-email', [
-            'item' => $this->item,
-            'consult_number' => $consultNumber,
-            'date' => $this->date,
-            'comment' => $this->comment,
-            'observations' => $this->observations,
-            'color' => $this->color,
-            'is_pep' => $this->is_pep ?? 'No', // Asegurar que is_pep tenga un valor por defecto
+            'item'            => $this->item,
+            'consult_number'  => $consultNumber,
+            'date'            => $this->date,
+            'comment'         => $this->comment,
+            'observations'    => $this->observations,
+            'color'           => $this->color,
+            'is_pep'          => $this->is_pep ?? 'No',
+            'operator'        => $operatorData['operator'],
+            'signatureBase64' => $operatorData['signatureBase64'],
+            'signatureMime'   => $operatorData['signatureMime'],
         ]);
 
-        // Configurar las opciones del PDF
         $pdf->setPaper('A4', 'portrait');
-        $pdf->setOption('isHtml5ParserEnabled', true);
-        $pdf->setOption('isRemoteEnabled', true);
-        $pdf->setOption('isFontSubsettingEnabled', true);
-        $pdf->setOption('encoding', 'UTF-8');
-        $pdf->setOption('dpi', 96);
-        $pdf->setOption('defaultFont', 'Arial');
+        $pdf->setOptions([
+            'enable_html5_parser' => true,
+            'enable_remote'       => true,
+            'defaultFont'         => 'dejavu sans',
+            'dpi'                 => 96,
+        ]);
 
         // Construir el folderPath en S3
         $date = $this->dateSeparate($this->item->created_at);

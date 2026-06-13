@@ -68,8 +68,15 @@ class ServiceRequestController extends Controller
      */
     public function operador_unattended()
     {
-        $requestsRech = ServiceRequestModel::where('status','Rechazada')->count();
-        $awaitingRequests = ServiceRequestModel::where('status','Pendiente')->count();
+        $assignedCompanyIds = Auth::user()?->companies()->pluck('companies.id');
+
+        $baseQuery = fn(string $status) => ServiceRequestModel::where('status', $status)
+            ->when($assignedCompanyIds?->isNotEmpty(), function ($q) use ($assignedCompanyIds) {
+                $q->whereHas('user', fn($uq) => $uq->whereIn('company_id', $assignedCompanyIds));
+            });
+
+        $requestsRech     = $baseQuery('Rechazada')->count();
+        $awaitingRequests = $baseQuery('Pendiente')->count();
 
         return view('module.operador.unattended', compact('requestsRech', 'awaitingRequests'));
     }

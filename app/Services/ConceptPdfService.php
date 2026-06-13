@@ -34,7 +34,9 @@ class ConceptPdfService
             $comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
         }
 
-        $observations = "Observaciones: "  . ($item->operador_to_customer_comment ? "Observaciones: " . $item->operador_to_customer_comment : '');
+        $observations = $item->operador_to_customer_comment
+            ? "Observaciones: " . $item->operador_to_customer_comment
+            : '';
 
         // Asegurar que is_pep tiene un valor válido
         $is_pep = $item->is_pep ?? 'No';
@@ -59,12 +61,12 @@ class ConceptPdfService
 
         // Configurar las opciones del PDF
         $pdf->setPaper('A4', 'portrait');
-        $pdf->setOption('isHtml5ParserEnabled', true);
-        $pdf->setOption('isRemoteEnabled', true);
-        $pdf->setOption('isFontSubsettingEnabled', true);
-        $pdf->setOption('encoding', 'UTF-8');
-        $pdf->setOption('dpi', 96);
-        $pdf->setOption('defaultFont', 'Arial');
+        $pdf->setOptions([
+            'enable_html5_parser' => true,
+            'enable_remote'       => true,
+            'defaultFont'         => 'dejavu sans',
+            'dpi'                 => 96,
+        ]);
 
         return $pdf;
     }
