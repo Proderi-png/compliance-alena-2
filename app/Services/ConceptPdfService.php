@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 class ConceptPdfService
 {
@@ -40,15 +41,20 @@ class ConceptPdfService
 
         $consultNumber = self::resolveConsultNumber($item);
 
+        $operatorData = self::resolveOperatorData($item);
+
         // Generar el PDF desde la vista Blade
         $pdf = Pdf::loadView('emails.operador.notification-pdf', [
-            'item' => $item,
-            'date' => $date,
-            'comment' => $comment,
-            'observations' => $observations,
-            'color' => $color,
-            'is_pep' => $is_pep,
-            'consult_number' => $consultNumber,
+            'item'            => $item,
+            'date'            => $date,
+            'comment'         => $comment,
+            'observations'    => $observations,
+            'color'           => $color,
+            'is_pep'          => $is_pep,
+            'consult_number'  => $consultNumber,
+            'operator'        => $operatorData['operator'],
+            'signatureBase64' => $operatorData['signatureBase64'],
+            'signatureMime'   => $operatorData['signatureMime'],
         ]);
 
         // Configurar las opciones del PDF
@@ -61,6 +67,34 @@ class ConceptPdfService
         $pdf->setOption('defaultFont', 'Arial');
 
         return $pdf;
+    }
+
+    /**
+     * Resolver datos del operador asignado para el PDF (nombre, cargo, firma en base64).
+     */
+    public static function resolveOperatorData($item): array
+    {
+        $operator = $item->userOperator ?? null;
+        $operator?->load('profile');
+
+        $signatureBase64 = null;
+        $signatureMime   = null;
+
+        if (
+            $operator?->profile?->signature_path &&
+            Storage::disk('public')->exists($operator->profile->signature_path)
+        ) {
+            $signatureBase64 = base64_encode(
+                Storage::disk('public')->get($operator->profile->signature_path)
+            );
+            $signatureMime = Storage::disk('public')->mimeType($operator->profile->signature_path);
+        }
+
+        return [
+            'operator'        => $operator,
+            'signatureBase64' => $signatureBase64,
+            'signatureMime'   => $signatureMime,
+        ];
     }
 
     /**
