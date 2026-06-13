@@ -5,8 +5,6 @@ namespace Tests\Feature\Profile;
 use App\Models\ProfileModel;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class SignatureUploadTest extends TestCase
@@ -21,6 +19,8 @@ class SignatureUploadTest extends TestCase
             'user_id'        => $user->id,
             'signature_path' => 'signatures/' . $user->id . '/signature.png',
         ]);
+
+        $this->assertSame('signatures/' . $user->id . '/signature.png', $profile->signature_path);
 
         $this->assertDatabaseHas('profiles', [
             'user_id'        => $user->id,
