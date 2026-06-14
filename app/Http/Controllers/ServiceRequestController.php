@@ -28,17 +28,29 @@ class ServiceRequestController extends Controller
     }
 
     /**
-     * MODULO CLIENTE
+     * MODULO OFICIAL DE CUMPLIMIENTO / CLIENTE
      */
     public function index()
     {
-        $totalRequests = ServiceRequests::count();
-        $requestsdbi = ServiceRequests::countStatus('Intensificada');
-        $awaitingRequests = ServiceRequests::countStatus('Pendiente');
-        $requestsInProcess = ServiceRequests::countwhereNotIn(['Pendiente', 'Rechazada', 'Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
-        $requestsMade = ServiceRequests::countStatus('Realizado');
-        $requestsRech = ServiceRequests::countStatus('Rechazada');
-        $canceledRequests = ServiceRequests::countStatusIn(['Cancelada', 'Cancelada por el cliente']);
+        $activeCompanyId = session('active_company_id');
+        $isOficial = Auth::user()->hasRole('Oficial de Cumplimiento');
+
+        $scopeQuery = function ($query) use ($activeCompanyId, $isOficial) {
+            if ($isOficial && $activeCompanyId) {
+                $usersInCompany = User::whereHas('company', fn($q) => $q->where('companies.id', $activeCompanyId))->pluck('id');
+                $query->whereIn('user_id', $usersInCompany);
+            } elseif (!$isOficial) {
+                $query->where('user_id', Auth::id());
+            }
+        };
+
+        $totalRequests     = ServiceRequestModel::tap($scopeQuery)->count();
+        $requestsdbi       = ServiceRequestModel::where('status', 'Intensificada')->tap($scopeQuery)->count();
+        $awaitingRequests  = ServiceRequestModel::where('status', 'Pendiente')->tap($scopeQuery)->count();
+        $requestsInProcess = ServiceRequestModel::whereNotIn('status', ['Pendiente', 'Rechazada', 'Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento'])->tap($scopeQuery)->count();
+        $requestsMade      = ServiceRequestModel::where('status', 'Realizado')->tap($scopeQuery)->count();
+        $requestsRech      = ServiceRequestModel::where('status', 'Rechazada')->tap($scopeQuery)->count();
+        $canceledRequests  = ServiceRequestModel::whereIn('status', ['Cancelada', 'Cancelada por el cliente'])->tap($scopeQuery)->count();
         $columnChartSeriesModel = 0;
 
         return view('module.servicerequest.index', compact('requestsdbi', 'totalRequests', 'awaitingRequests', 'requestsRech', 'requestsInProcess', 'requestsMade', 'canceledRequests', 'columnChartSeriesModel'));
