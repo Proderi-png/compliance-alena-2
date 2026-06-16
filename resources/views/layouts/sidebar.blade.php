@@ -80,7 +80,8 @@
                 </x-nav-link>
             </li>
             @endcanany
-        @endcanany --}}
+            --}}
+        @endcanany
 
         @can('Oficial de Cumplimiento')
             <li class="menu-title">
