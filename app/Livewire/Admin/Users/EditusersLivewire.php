@@ -200,7 +200,7 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
         // Actualiza las empresas asignadas
         $companies = array_values(array_filter($this->assigned_company ?? []));
 
-        if ($this->Rol === 'Operador') {
+        if ($this->Rol === 'Operador' || $this->Rol === 'Oficial de Cumplimiento') {
             $this->user->companies()->sync($companies);
         } else {
             $this->user->companies()->sync([]);
