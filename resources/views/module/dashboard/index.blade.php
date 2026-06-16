@@ -54,9 +54,9 @@
                             </div>
                             <div>
                                 <h3 class="font-semibold">Bienvenido, {{ Auth::user()->name . ' ' . Auth::user()->lastname }}</h3>
-                                <p class="text-sm text-base-content/90">
+                                {{-- <p class="text-sm text-base-content/90">
                                     <b>Empresa:</b> {{ Auth::user()->company->name ?? 'Sin empresa' }}
-                                </p>
+                                </p> --}}
                                 <p class="text-sm text-base-content/90">
                                     <b>Roles:</b>
                                     @foreach (Auth::user()->roles as $role)
