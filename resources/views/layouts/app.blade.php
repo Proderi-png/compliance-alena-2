@@ -25,6 +25,18 @@
                 <input id="my-drawer-3" type="checkbox" class="drawer-toggle">
                 <div class="drawer-content flex flex-col">
                     <!-- Navbar -->
+                    @auth
+                        @can('Oficial de Cumplimiento')
+                            @php
+                                if (!session('active_company_id')) {
+                                    $assignedCompanies = Auth::user()->companies;
+                                    $defaultCompany = $assignedCompanies->firstWhere('id', Auth::user()->company_id)
+                                                    ?? $assignedCompanies->first();
+                                    session(['active_company_id' => $defaultCompany?->id ?? Auth::user()->company_id]);
+                                }
+                            @endphp
+                        @endcan
+                    @endauth
                     @include('layouts.navbar-app')
                     <!-- Content main -->
                     <main class="px-4 md:px-6 lg:px-8 py-4 md:py-6 lg:py-8">

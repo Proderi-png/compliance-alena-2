@@ -36,14 +36,14 @@
                     <!-- Select -->
                     <select id="my-select" class="select select-success select-md w-full max-w-md" onchange="handleCompanyChange(this)">
                         @if (Auth::user()->companies->isNotEmpty())
-                            <option disabled selected>Elige una empresa</option>
-                            @foreach (Auth::user()->companies as $company )
-                                <option value="{{$company->id}}"  {{ session('active_company_id') == $company->id ? 'selected' : '' }}>{{$company->name}} {{Auth::user()->company_id == $company->id ? '(default)': ''}}</option>
+                            @foreach (Auth::user()->companies as $company)
+                                <option value="{{ $company->id }}" {{ session('active_company_id') == $company->id ? 'selected' : '' }}>
+                                    {{ $company->name }}{{ Auth::user()->company_id == $company->id ? ' (default)' : '' }}
+                                </option>
                             @endforeach
                         @else
-                            <option disabled selected>{{Auth::user()->company->name}} (default) </option>
+                            <option value="{{ Auth::user()->company_id }}" selected>{{ Auth::user()->company->name }} (default)</option>
                         @endif
-                    
                     </select>
                 </div>
             </div>
