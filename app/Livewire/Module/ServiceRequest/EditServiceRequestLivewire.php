@@ -1756,7 +1756,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 })
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
-                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'identification_document_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'identification_document_file')['visible']),
                             FileUpload::make('rut_file')
                                 ->label('RUT')
@@ -1769,7 +1768,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 })
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
-                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'rut_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'rut_file')['visible']),
                             FileUpload::make('chamber_commerce_file')
                                 ->label('Archivo de cámara de comercio')
@@ -1783,7 +1781,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->reactive()
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
-                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'chamber_commerce_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'chamber_commerce_file')['visible']),
                             FileUpload::make('financial_state_file')
                                 ->label('Archivo de estado financiero')
@@ -1797,7 +1794,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->reactive()
                                 ->maxSize(20000)
-                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'financial_state_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'financial_state_file')['visible']),
                             FileUpload::make('shareholding_composition_file')
                                 ->label('Certificado de composición accionaria')
@@ -1811,7 +1807,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
                                 ->reactive()
-                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'shareholding_composition_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'shareholding_composition_file')['visible']),
                             FileUpload::make('statement_income_file')
                                 ->label('Archivo de declaración de renta(ultimo año)')
@@ -1825,7 +1820,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
                                 ->reactive()
-                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'statement_income_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'statement_income_file')['visible']),
                             FileUpload::make('commercial_references_file')
                                 ->label('Archivo de referencias comerciales')
@@ -1839,7 +1833,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
                                 ->reactive()
-                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'commercial_references_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'commercial_references_file')['visible']),
                             FileUpload::make('bank_certification_file')
                                 ->label('Archivo de certificación bancaria')
@@ -1853,7 +1846,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
                                 ->reactive()
-                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'bank_certification_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'bank_certification_file')['visible']),
                             FileUpload::make('knowledge_format_file')
                                 ->label('Archivo de formato de conocimiento')
@@ -1868,7 +1860,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 })
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
-                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'knowledge_format_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'knowledge_format_file')['visible']),
                             FileUpload::make('credit_application_file')
                                 ->label('Solicitud de Crédito')
@@ -1883,7 +1874,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 })
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
-                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'credit_application_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'credit_application_file')['visible']),
                             FileUpload::make('payment_slip_file')
                                 ->label('Volante de pago')
@@ -1898,7 +1888,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 })
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
-                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'payment_slip_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'payment_slip_file')['visible']),
                             FileUpload::make('vixor_file')
                                 ->label('Archivo Vixor')
@@ -1911,7 +1900,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 })
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
-                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'vixor_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'vixor_file')['visible']),
                             FileUpload::make('other_file')
                                 ->label('Otros Archivos')
@@ -1924,7 +1912,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
                                 })
                                 ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                                 ->maxSize(20000)
-                                ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'other_file')['required'])
                                 ->hidden(fn(Get $get) => !$this->getFileUploadOptions($get, 'other_file')['visible']),
                         ]),
                     Fieldset::make('Comentarios')
@@ -1953,39 +1940,33 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
 
     public function createjson()
     {
-        $array = [];
-        if ($this->chamber_commerce_file != "") {
-            $array['chamber_commerce_file'] = $this->savefile($this->chamber_commerce_file);
-        }
-        if ($this->financial_state_file != "") {
-            $array['financial_state_file'] = $this->savefile($this->financial_state_file);
-        }
-        if ($this->shareholding_composition_file != "") {
-            $array['shareholding_composition_file'] = $this->savefile($this->shareholding_composition_file);
-        }
-        if ($this->statement_income_file != "") {
-            $array['statement_income_file'] = $this->savefile($this->statement_income_file);
-        }
-        if ($this->identification_document_file != "") {
-            $array['identification_document_file'] = $this->savefile($this->identification_document_file);
-        }
-        if ($this->rut_file != "") {
-            $array['rut_file'] = $this->savefile($this->rut_file);
-        }
-        if ($this->commercial_references_file != "") {
-            $array['commercial_references_file'] = $this->savefile($this->commercial_references_file);
-        }
-        if ($this->bank_certification_file != "") {
-            $array['bank_certification_file'] = $this->savefile($this->bank_certification_file);
-        }
-        if ($this->knowledge_format_file != "") {
-            $array['knowledge_format_file'] = $this->savefile($this->knowledge_format_file);
-        }
-        if ($this->inspektor_file != "") {
-            $array['inspektor_file'] = $this->savefile($this->inspektor_file);
-        }
-        if ($this->other_file != "") {
-            $array['other_file'] = $this->savefile($this->other_file);
+        // Preserve all existing formats so that unchanged files are not lost
+        $array = is_array($this->serviceRequest->formats) ? $this->serviceRequest->formats : [];
+
+        $fileFields = [
+            'chamber_commerce_file'         => $this->chamber_commerce_file,
+            'financial_state_file'          => $this->financial_state_file,
+            'shareholding_composition_file' => $this->shareholding_composition_file,
+            'statement_income_file'         => $this->statement_income_file,
+            'identification_document_file'  => $this->identification_document_file,
+            'rut_file'                      => $this->rut_file,
+            'commercial_references_file'    => $this->commercial_references_file,
+            'bank_certification_file'       => $this->bank_certification_file,
+            'knowledge_format_file'         => $this->knowledge_format_file,
+            'inspektor_file'                => $this->inspektor_file,
+            'other_file'                    => $this->other_file,
+            'credit_application_file'       => $this->credit_application_file,
+            'payment_slip_file'             => $this->payment_slip_file,
+            'vixor_file'                    => $this->vixor_file,
+        ];
+
+        foreach ($fileFields as $key => $file) {
+            // Only save when there is a new temp file on local disk (new upload).
+            // Existing stored values (arrays or remote paths) will not pass Storage::exists(),
+            // so they are skipped and the original entry in $array is kept intact.
+            if (is_string($file) && $file !== '' && Storage::exists($file)) {
+                $array[$key] = $this->savefile($file);
+            }
         }
 
         return $array;
