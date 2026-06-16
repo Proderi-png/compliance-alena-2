@@ -46,12 +46,13 @@ class GenerarReports extends Component
 
     public function mount()
     {
-
         $this->optionsTypeService       = ServiceRequestModel::TYPE_SERVICE;
         $this->optionsStatusAccounting  = ServiceRequestModel::STATUS_ACCOUNTING;
         $this->optionsPaymentSupplier   = ServiceRequestModel::PAYMENT_SUPPLIER;
         $this->optionsStatusService     = ServiceRequestModel::STATUS;
         $this->optionsResult            = ServiceRequestModel::RESULT;
+        $this->companies                = [];
+        $this->optionsOperador          = [];
 
         if (Auth::user()->operador == 1) {
             $this->filters['user_id'] = (Auth::user()->roles[0]->name == "Admin") ? '' : Auth::user()->id;
@@ -61,20 +62,33 @@ class GenerarReports extends Component
         if (Auth::user()->operador == 2) {
             $this->filters['operador'] = Auth::user()->id;
 
-            // Obtener compañías asignadas al operador mediante la pivote
             $assignedCompanyIds = Auth::user()->companies()->pluck('companies.id')->toArray();
 
             if (!empty($assignedCompanyIds)) {
                 $this->companies = CompaniesModel::whereIn('id', $assignedCompanyIds)->select('id','name')->get()->pluck('name','id')->toArray();
-                // Setear filtro para que el reporte muestre SOLO las compañías asignadas
                 $this->filters['company'] = $assignedCompanyIds;
             } else {
-                // Si no tiene compañías asignadas, mostrar todas
                 $this->companies = CompaniesModel::select('id','name')->get()->pluck('name','id')->toArray();
                 $this->filters['company'] = '';
             }
 
-            $this->optionsOperador = (Auth::user()->roles[0]->name == 'Operador') ? [Auth::user()->id => Auth::user()->full_name] : User::select('id','name','lastname')->where('operador', 2)->get()->pluck('full_name','id')->toArray();
+            $this->optionsOperador = (Auth::user()->roles[0]->name == 'Operador')
+                ? [Auth::user()->id => Auth::user()->full_name]
+                : User::select('id','name','lastname')->where('operador', 2)->get()->pluck('full_name','id')->toArray();
+        }
+
+        if (Auth::user()->operador == 6) {
+            $assignedCompanyIds = Auth::user()->companies()->pluck('companies.id')->toArray();
+
+            if (!empty($assignedCompanyIds)) {
+                $this->companies = CompaniesModel::whereIn('id', $assignedCompanyIds)->select('id','name')->get()->pluck('name','id')->toArray();
+                $this->filters['company'] = $assignedCompanyIds;
+            } else {
+                $this->companies = CompaniesModel::select('id','name')->get()->pluck('name','id')->toArray();
+                $this->filters['company'] = '';
+            }
+
+            $this->optionsOperador = User::select('id','name','lastname')->where('operador', 2)->get()->pluck('full_name','id')->toArray();
         }
     }
 
