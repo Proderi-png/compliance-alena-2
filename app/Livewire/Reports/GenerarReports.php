@@ -83,12 +83,17 @@ class GenerarReports extends Component
             if (!empty($assignedCompanyIds)) {
                 $this->companies = CompaniesModel::whereIn('id', $assignedCompanyIds)->select('id','name')->get()->pluck('name','id')->toArray();
                 $this->filters['company'] = $assignedCompanyIds;
+
+                $this->optionsOperador = User::select('id','name','lastname')
+                    ->where('operador', 2)
+                    ->whereHas('companies', fn($q) => $q->whereIn('companies.id', $assignedCompanyIds))
+                    ->get()->pluck('full_name','id')->toArray();
             } else {
                 $this->companies = CompaniesModel::select('id','name')->get()->pluck('name','id')->toArray();
                 $this->filters['company'] = '';
-            }
 
-            $this->optionsOperador = User::select('id','name','lastname')->where('operador', 2)->get()->pluck('full_name','id')->toArray();
+                $this->optionsOperador = User::select('id','name','lastname')->where('operador', 2)->get()->pluck('full_name','id')->toArray();
+            }
         }
     }
 

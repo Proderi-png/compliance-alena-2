@@ -289,7 +289,7 @@
                 </li>
             @endcan
 
-            @can('operador.provider.index')
+            {{-- @can('operador.provider.index')
                 <li>
                     <x-nav-link :href="route('admin.suppliers.index')" :active="request()->routeIs('admin.suppliers.*')" class="flex gap-4">
                         <span class="flex-none">
@@ -300,7 +300,7 @@
                         <span class="flex-1">{{ __('Proveedores') }}</span>
                     </x-nav-link>
                 </li>
-            @endcan
+            @endcan --}}
 
             @can('root')
                 <li>
