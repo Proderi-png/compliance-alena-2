@@ -39,15 +39,27 @@ class DashboardController extends Controller
 
         }
         else if ($isOperador) {
-            // Si es Operador: mostrar solo solicitudes del usuario conectado
-            // EXCEPTO Pendientes que siempre muestra todas (sin asignar)
-            $pendingRequests = ServiceRequests::countStatusAll('Pendiente');
-            $inProcessRequests = ServiceRequests::countwhereNotIn(['Pendiente', 'Rechazada', 'Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
-            $completedRequests = ServiceRequests::countStatus('Realizado');
-            $rejectedRequests = ServiceRequests::countStatus('Rechazada');
-            $intensifiedRequests = ServiceRequests::countType_service('Debida Diligencia Intensificada');
-            $canceledRequests = ServiceRequests::countStatusIn(['Cancelada', 'Cancelada por el cliente']);
-            $totalRequests = ServiceRequests::count();
+            $assignedCompanyIds = $user->companies()->pluck('id');
+
+            if ($assignedCompanyIds->isNotEmpty()) {
+                // Operador con compañías asignadas: mostrar solicitudes de esas compañías
+                $pendingRequests     = ServiceRequests::countStatusByCompanies('Pendiente', $assignedCompanyIds);
+                $inProcessRequests   = ServiceRequests::countWhereNotInByCompanies(['Pendiente', 'Rechazada', 'Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento'], $assignedCompanyIds);
+                $completedRequests   = ServiceRequests::countStatusByCompanies('Realizado', $assignedCompanyIds);
+                $rejectedRequests    = ServiceRequests::countStatusByCompanies('Rechazada', $assignedCompanyIds);
+                $intensifiedRequests = ServiceRequests::countType_serviceByCompanies('Debida Diligencia Intensificada', $assignedCompanyIds);
+                $canceledRequests    = ServiceRequests::countStatusInByCompanies(['Cancelada', 'Cancelada por el cliente'], $assignedCompanyIds);
+                $totalRequests       = ServiceRequests::countByCompanies($assignedCompanyIds);
+            } else {
+                // Operador sin compañías asignadas: comportamiento original
+                $pendingRequests     = ServiceRequests::countStatusAll('Pendiente');
+                $inProcessRequests   = ServiceRequests::countwhereNotIn(['Pendiente', 'Rechazada', 'Intensificada', 'Realizado', 'Cancelada', 'Cancelada por el cliente', 'No se presento']);
+                $completedRequests   = ServiceRequests::countStatus('Realizado');
+                $rejectedRequests    = ServiceRequests::countStatus('Rechazada');
+                $intensifiedRequests = ServiceRequests::countType_service('Debida Diligencia Intensificada');
+                $canceledRequests    = ServiceRequests::countStatusIn(['Cancelada', 'Cancelada por el cliente']);
+                $totalRequests       = ServiceRequests::count();
+            }
         }
         else {
             $pendingRequests = ServiceRequests::countStatus('Pendiente');

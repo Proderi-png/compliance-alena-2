@@ -127,6 +127,45 @@ class ServiceRequests
         return ServiceRequestModel::where('type_service', $type_service)->count();
     }
 
+    // -------------------------------------------------------------------------
+    // Métodos filtrados por compañías asignadas al operador
+    // Usan la relación service_requests.user_id → users.company_id
+    // -------------------------------------------------------------------------
+
+    public static function countStatusByCompanies($status, $companyIds)
+    {
+        return ServiceRequestModel::where('status', $status)
+            ->whereHas('user', fn($q) => $q->whereIn('company_id', $companyIds))
+            ->count();
+    }
+
+    public static function countStatusInByCompanies(array $statuses, $companyIds)
+    {
+        return ServiceRequestModel::whereIn('status', $statuses)
+            ->whereHas('user', fn($q) => $q->whereIn('company_id', $companyIds))
+            ->count();
+    }
+
+    public static function countWhereNotInByCompanies(array $excludedStatuses, $companyIds)
+    {
+        return ServiceRequestModel::whereNotIn('status', $excludedStatuses)
+            ->whereHas('user', fn($q) => $q->whereIn('company_id', $companyIds))
+            ->count();
+    }
+
+    public static function countType_serviceByCompanies($type_service, $companyIds)
+    {
+        return ServiceRequestModel::where('type_service', $type_service)
+            ->whereHas('user', fn($q) => $q->whereIn('company_id', $companyIds))
+            ->count();
+    }
+
+    public static function countByCompanies($companyIds)
+    {
+        return ServiceRequestModel::whereHas('user', fn($q) => $q->whereIn('company_id', $companyIds))
+            ->count();
+    }
+
 
     public static function uploadFile($arrayfile, $folderPath, $serviceStorage = "default")
     {
