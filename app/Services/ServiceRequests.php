@@ -115,6 +115,18 @@ class ServiceRequests
         return ServiceRequestModel::count();
     }
 
+    public static function countType_service($type_service)
+    {
+        return ServiceRequestModel::where('type_service', $type_service)
+            ->where('user_id', Auth::user()->id)
+            ->count();
+    }
+
+    public static function countType_serviceAll($type_service)
+    {
+        return ServiceRequestModel::where('type_service', $type_service)->count();
+    }
+
 
     public static function uploadFile($arrayfile, $folderPath, $serviceStorage = "default")
     {
