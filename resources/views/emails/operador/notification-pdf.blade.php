@@ -54,11 +54,13 @@
             @endif
         </td>
     </tr>
+    @if(!empty($observations))
     <tr>
         <td colspan="2" style="padding: 10px 80px; text-align: justify; line-height: 1.6;">
-            {{ $observations }}
+            {{ $observations ?? 'No hay observaciones adicionales.' }}
         </td>
     </tr>
+    @endif
     <tr>
         <td colspan="2" style="padding: 10px 80px;"><strong>No. Consulta:</strong> #C{{ $consult_number ?? 'No definido' }}.</td>
     </tr>

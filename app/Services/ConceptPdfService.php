@@ -34,9 +34,7 @@ class ConceptPdfService
             $comment = "no presenta a la fecha investigaciones ni condenas relacionadas con delitos fuentes del Lavado de Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas de Destrucción Masiva, ni Corrupción y Soborno Transnacional.";
         }
 
-        $observations = $item->operador_to_customer_comment
-            ? "Observaciones: " . $item->operador_to_customer_comment
-            : '';
+        $observations = $item->observacion;
 
         // Asegurar que is_pep tiene un valor válido
         $is_pep = $item->is_pep ?? 'No';

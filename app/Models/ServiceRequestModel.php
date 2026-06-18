@@ -61,6 +61,7 @@ class ServiceRequestModel extends Model
         'contact_person_email',
         'num_consult',
         'is_pep',
+        'observacion',
         'created_at',
         'updated_at',
     ];
