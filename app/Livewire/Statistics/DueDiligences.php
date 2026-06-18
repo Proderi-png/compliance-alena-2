@@ -89,21 +89,33 @@ class DueDiligences extends Component
     })
     // --- FILTROS DE SEGURIDAD POR ROL / USUARIO ---
     ->where(function ($query) {
-        if (Auth::user()->hasRole('Admin')) {
-            $usersInCompany = User::whereHas('company', function ($q) {
-                $q->where('companies.id', Auth::user()->company_id);
+        $user = Auth::user();
+
+        if ($user->hasRole('Root')) {
+            // Root ve todas las solicitudes
+        }
+        elseif ($user->hasRole('Operador')) {
+            $assignedCompanyIds = $user->companies->pluck('id');
+            if ($assignedCompanyIds->isNotEmpty()) {
+                $usersInAssignedCompanies = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
+                $query->whereIn('user_id', $usersInAssignedCompanies);
+            }
+            // Si no tiene compañías asignadas, ve todo (sin filtro)
+        }
+        elseif ($user->hasRole('Admin')) {
+            $usersInCompany = User::whereHas('company', function ($q) use ($user) {
+                $q->where('companies.id', $user->company_id);
             })->pluck('id');
 
             $query->whereIn('user_id', $usersInCompany);
         }
-        elseif (Auth::user()->hasRole('Oficial de Cumplimiento')) {
-            $assignedCompanyIds = Auth::user()->companies->pluck('id');
+        elseif ($user->hasRole('Oficial de Cumplimiento')) {
+            $assignedCompanyIds = $user->companies->pluck('id');
             $usersInAssignedCompanies = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
             $query->whereIn('user_id', $usersInAssignedCompanies);
         }
         else {
-            // Si es 'Standard' o cualquier otro rol, solo ve lo suyo
-            $assignedCompanyIds = Auth::user()->companies->pluck('id');
+            $assignedCompanyIds = $user->companies->pluck('id');
             $usersInAssignedCompanies = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
             $query->whereIn('user_id', $usersInAssignedCompanies);
         }
