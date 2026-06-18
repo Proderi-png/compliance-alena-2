@@ -35,6 +35,7 @@ class ConceptPdfService
         }
 
         $observations = $item->observacion;
+        $comentarios = $item->operador_to_customer_comment ; // Puedes usar $comentarios en la vista si lo deseas
 
         // Asegurar que is_pep tiene un valor válido
         $is_pep = $item->is_pep ?? 'No';
@@ -49,6 +50,7 @@ class ConceptPdfService
             'date'            => $date,
             'comment'         => $comment,
             'observations'    => $observations,
+            'comentarios'     => $comentarios,
             'color'           => $color,
             'is_pep'          => $is_pep,
             'consult_number'  => $consultNumber,
