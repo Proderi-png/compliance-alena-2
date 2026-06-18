@@ -20,6 +20,8 @@
                 <option value="En proceso">En proceso</option>
                 <option value="Realizado">Realizado</option>
                 <option value="Cancelada">Cancelada</option>
+                <option value="Rechazada">Rechazada</option>
+                <option value="Intensificada">Intensificada</option>
             </select>
         </div>
         <div class="">

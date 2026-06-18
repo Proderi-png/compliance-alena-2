@@ -147,18 +147,29 @@ class DueDiligences extends Component
             return $item->status;
         });
 
+        $dataLabelsConfig = [
+            'dataLabels' => [
+                'enabled'  => true,
+                'offsetY'  => -20,
+                'style'    => ['colors' => ['#000000'], 'fontSize' => '12px'],
+            ],
+            'plotOptions' => [
+                'bar' => ['dataLabels' => ['position' => 'top']],
+            ],
+        ];
+
         // Generar gráfico 1
         $columnChartModel = $Mes->reduce(
             function ($columnChartModel, $data, $date) {
-                $value = $data->count(); // Contar la cantidad de Debidas Diligencias en esa fecha
-
-                return $columnChartModel->addColumn($date, $value, '#f6ad55'); // Agregar la fecha y cantidad al gráfico
+                $value = $data->count();
+                return $columnChartModel->addColumn($date, $value, '#f6ad55');
             },
             LivewireCharts::columnChartModel()
                 ->setTitle('Cantidad de Debidas Diligencias por Mes')
                 ->setAnimated($this->firstRun)
                 ->setLegendVisibility(false)
                 ->setDataLabelsEnabled($this->showDataLabels)
+                ->setJsonConfig($dataLabelsConfig)
         );
 
         // Generar gráfico 2
@@ -202,6 +213,7 @@ class DueDiligences extends Component
                 ->setAnimated($this->firstRun)
                 ->setLegendVisibility(false)
                 ->setDataLabelsEnabled($this->showDataLabels)
+                ->setJsonConfig($dataLabelsConfig)
         );
 
         // Generar gráfico 5
@@ -216,7 +228,8 @@ class DueDiligences extends Component
                 ->setAnimated($this->firstRun)
                 ->setLegendVisibility(false)
                 ->setDataLabelsEnabled($this->showDataLabels)
-                ->setColors(['#fc8181', '#ffed4a', '#6b7280']) // Colores de las porciones
+                ->setColors(['#fc8181', '#ffed4a', '#6b7280'])
+                ->setJsonConfig($dataLabelsConfig)
         );
 
 
