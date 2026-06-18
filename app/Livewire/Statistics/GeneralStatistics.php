@@ -63,8 +63,40 @@ class GeneralStatistics extends Component
             ->when($this->type_service ?? null, fn($q) => $q->where('type_service', $this->type_service))
             ->when($this->estado ?? null,        fn($q) => $q->where('status', $this->estado))
             ->when($this->concepto ?? null,      fn($q) => $q->where('result', $this->concepto))
-            ->when($this->desde ?? null,         fn($q) => $q->whereDate('created_at', '>=', $this->desde))
-            ->when($this->hasta ?? null,         fn($q) => $q->whereDate('created_at', '<=', $this->hasta))
+            ->when($this->desde ?? null, fn($q) => $q->whereDate('created_at', '>=', $this->desde))
+            ->when($this->hasta ?? null,  fn($q) => $q->whereDate('created_at', '<=', $this->hasta))
+            ->where(function ($query) {
+                $user = Auth::user();
+
+                if ($user->hasRole('Root')) {
+                    // Ve todo
+                } elseif ($user->hasRole('Operador')) {
+                    $assignedCompanyIds = $user->companies->pluck('id');
+                    if ($assignedCompanyIds->isNotEmpty()) {
+                        $usersIn = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
+                        $query->whereIn('user_id', $usersIn);
+                    }
+                } elseif ($user->hasRole('Admin')) {
+                    $usersIn = User::whereHas('company', fn($q) => $q->where('companies.id', $user->company_id))->pluck('id');
+                    $query->whereIn('user_id', $usersIn);
+                } elseif ($user->hasRole('Oficial de Cumplimiento')) {
+                    $assignedCompanyIds = $user->companies->pluck('id');
+                    if ($assignedCompanyIds->isNotEmpty()) {
+                        $usersIn = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
+                        $query->whereIn('user_id', $usersIn);
+                    }
+                    // Sin compañías asignadas → ve todo
+                } else {
+                    $assignedCompanyIds = $user->companies->pluck('id');
+                    if ($assignedCompanyIds->isNotEmpty()) {
+                        $usersIn = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
+                        $query->whereIn('user_id', $usersIn);
+                    } elseif ($user->company_id) {
+                        $usersIn = User::where('company_id', $user->company_id)->pluck('id');
+                        $query->whereIn('user_id', $usersIn);
+                    }
+                }
+            })
             ->with(['user.company', 'userOperator'])
             ->get();
 

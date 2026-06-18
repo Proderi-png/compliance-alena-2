@@ -63,10 +63,22 @@ class DueDiligences extends Component
                 } elseif ($user->hasRole('Admin')) {
                     $usersIn = User::whereHas('company', fn($q) => $q->where('companies.id', $user->company_id))->pluck('id');
                     $query->whereIn('user_id', $usersIn);
+                } elseif ($user->hasRole('Oficial de Cumplimiento')) {
+                    $assignedCompanyIds = $user->companies->pluck('id');
+                    if ($assignedCompanyIds->isNotEmpty()) {
+                        $usersIn = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
+                        $query->whereIn('user_id', $usersIn);
+                    }
+                    // Sin compañías asignadas → ve todo
                 } else {
                     $assignedCompanyIds = $user->companies->pluck('id');
-                    $usersIn = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
-                    $query->whereIn('user_id', $usersIn);
+                    if ($assignedCompanyIds->isNotEmpty()) {
+                        $usersIn = User::whereIn('company_id', $assignedCompanyIds)->pluck('id');
+                        $query->whereIn('user_id', $usersIn);
+                    } elseif ($user->company_id) {
+                        $usersIn = User::where('company_id', $user->company_id)->pluck('id');
+                        $query->whereIn('user_id', $usersIn);
+                    }
                 }
             })
             ->with(['user.company', 'userOperator'])
