@@ -213,7 +213,19 @@ class DueDiligences extends Component
                 ->setAnimated($this->firstRun)
                 ->setLegendVisibility(false)
                 ->setDataLabelsEnabled($this->showDataLabels)
-                ->setJsonConfig($dataLabelsConfig)
+                ->setJsonConfig([
+                    'dataLabels' => [
+                        'enabled' => true,
+                        'offsetX' => 20,
+                        'style'   => ['colors' => ['#000000'], 'fontSize' => '12px'],
+                    ],
+                    'plotOptions' => [
+                        'bar' => [
+                            'horizontal'  => true,
+                            'dataLabels'  => ['position' => 'top'],
+                        ],
+                    ],
+                ])
         );
 
         // Generar gráfico 5
