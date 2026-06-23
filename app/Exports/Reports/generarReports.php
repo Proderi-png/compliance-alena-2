@@ -60,13 +60,15 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
             "Persona de contacto",
             "Cargo de la persona de contacto",
             "Correo de la persona de contacto",
-            "Estado"
+            "Estado",
+            "Comentario del Operador",
+            "Observación"
         ];
     }
 
     public function styles(Worksheet $sheet)
     {
-        $colum = 'W';
+        $colum = 'Y';
         $sheet->getStyle('A1:' . $colum . '1')->applyFromArray([
             'font' => [
                 'bold' => true
@@ -118,6 +120,8 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
             $row->contact_person_position,
             $row->contact_person_email,
             $row->status,
+            $row->operador_to_customer_comment ?? '',
+            $row->observacion ?? '',
         ];
 
     }
