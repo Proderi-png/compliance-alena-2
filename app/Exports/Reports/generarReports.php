@@ -54,6 +54,7 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
             "Informe",
             "Documento Proveedor",
             "Concepto",
+            "¿Es PEP?",
             "Estado del proveedor",
             "Fecha de finalizado el servicio",
             "Persona de contacto",
@@ -65,7 +66,7 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
 
     public function styles(Worksheet $sheet)
     {
-        $colum = 'V';
+        $colum = 'W';
         $sheet->getStyle('A1:' . $colum . '1')->applyFromArray([
             'font' => [
                 'bold' => true
@@ -110,6 +111,7 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
             $this->reportsUrl($row->code),
             $this->supplierUrl($row->supplier_result_document),
             $row->result,
+            $row->is_pep ?? 'No',
             $row->supplier_status,
             $row->date_end_service,
             $row->contact_person_name,
