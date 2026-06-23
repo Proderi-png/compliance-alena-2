@@ -420,9 +420,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         ->visible(function (Get $get) {
                             return $get('vinculo') === 'archivo' || $get('vinculo') === 'url' && $get('status') === 'Realizado' || $get('status') === 'Intensificada';
                         })
-                        ->required(function(Get $get){
-                            return $get('concepto') == "Desfavorable";
-                        }),
+                        ->required(),
 
                     //cancelacion
                     textarea::make('comments')
