@@ -19,7 +19,7 @@ El objetivo es habilitarles el acceso a ese módulo con datos automáticamente f
 
 ### 1. `resources/views/layouts/sidebar.blade.php`
 
-Agregar sección "Reportes" para el admin cliente dentro del bloque `@canany(['service.requests','audit.request'])` existente, usando `@can('admin')`:
+Agregar sección "Reportes" para el admin cliente **después** del bloque `@canany(['service.requests','audit.request'])` existente (no anidada dentro), usando `@can('admin')`. El bloque de servicios existente no se modifica.
 
 ```blade
 @can('admin')
