@@ -56,9 +56,10 @@ class GenerarReports extends Component
         $this->optionsOperador          = [];
 
         if (Auth::user()->operador == 1) {
-            $this->filters['user_id'] = (Auth::user()->roles[0]->name == "Admin") ? '' : Auth::user()->id;
-            $this->filters['company'] = (Auth::user()->roles[0]->name == "Admin") ? Auth::user()->company_id : '';
-            $this->isClientAdmin     = (Auth::user()->roles[0]->name == "Admin");
+            $isAdmin = Auth::user()->roles->isNotEmpty() && Auth::user()->roles[0]->name === "Admin";
+            $this->filters['user_id'] = $isAdmin ? '' : Auth::user()->id;
+            $this->filters['company'] = $isAdmin ? Auth::user()->company_id : '';
+            $this->isClientAdmin     = $isAdmin;
         }
 
         if (Auth::user()->operador == 2) {
