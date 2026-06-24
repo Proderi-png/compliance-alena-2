@@ -16,11 +16,12 @@ ini_set('memory_limit', '-1');
 class generarReports implements FromCollection, WithCustomStartCell, WithHeadings, ShouldAutoSize, WithStyles, WithMapping
 {
     public $filters;
+    public $isClientAdmin;
 
-
-    public function __construct($filters)
+    public function __construct($filters, $isClientAdmin = false)
     {
-        $this->filters = $filters;
+        $this->filters      = $filters;
+        $this->isClientAdmin = $isClientAdmin;
     }
     /**
      * @return \Illuminate\Support\Collection
@@ -37,6 +38,33 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
 
     public function headings(): array
     {
+        if ($this->isClientAdmin) {
+            return [
+                "Code",
+                "Fecha de solicitud",
+                "Empresa",
+                "Usuario",
+                "Tipo de servicio",
+                "Evaluado",
+                "Identificación",
+                "Contraparte",
+                "Cargo",
+                "Ciudad",
+                "Comentario del Cliente",
+                "Formatos",
+                "Informe",
+                "Concepto",
+                "¿Es PEP?",
+                "Fecha de finalizado el servicio",
+                "Persona de contacto",
+                "Cargo de la persona de contacto",
+                "Correo de la persona de contacto",
+                "Estado",
+                "Comentario del Operador",
+                "Observación",
+            ];
+        }
+
         return [
             "Code",
             "Fecha de solicitud",
@@ -62,13 +90,13 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
             "Correo de la persona de contacto",
             "Estado",
             "Comentario del Operador",
-            "Observación"
+            "Observación",
         ];
     }
 
     public function styles(Worksheet $sheet)
     {
-        $colum = 'Y';
+        $colum = $this->isClientAdmin ? 'V' : 'Y';
         $sheet->getStyle('A1:' . $colum . '1')->applyFromArray([
             'font' => [
                 'bold' => true
@@ -96,6 +124,34 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
     public function map($row): array
     {
         $operador = $row?->operador_name . " " . $row->operador_lastname ?? '';
+
+        if ($this->isClientAdmin) {
+            return [
+                $row->code,
+                $row->created_at,
+                $row->companies,
+                $row->client_name . " " . $row->client_lastname,
+                $row->type_service,
+                $row->name_of_the_evaluated,
+                $row->identification_number,
+                $row->counterparty,
+                $row->workstation,
+                $row->city,
+                $row->customer_comment,
+                $this->convertUrl($row->formats),
+                $this->reportsUrl($row->code),
+                $row->result,
+                $row->is_pep ?? 'No',
+                $row->date_end_service,
+                $row->contact_person_name,
+                $row->contact_person_position,
+                $row->contact_person_email,
+                $row->status,
+                $row->operador_to_customer_comment ?? '',
+                $row->observacion ?? '',
+            ];
+        }
+
         return [
             $row->code,
             $row->created_at,
@@ -123,7 +179,6 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
             $row->operador_to_customer_comment ?? '',
             $row->observacion ?? '',
         ];
-
     }
 
     private function convertUrl($formats)
