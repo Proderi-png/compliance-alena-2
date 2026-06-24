@@ -26,6 +26,7 @@ class GenerarReports extends Component
     public $optionsPaymentSupplier;
     public $optionsResult;
     public $optionsOperador;
+    public $isClientAdmin = false;
     private $dbs;
 
     public $filters = [
@@ -57,6 +58,7 @@ class GenerarReports extends Component
         if (Auth::user()->operador == 1) {
             $this->filters['user_id'] = (Auth::user()->roles[0]->name == "Admin") ? '' : Auth::user()->id;
             $this->filters['company'] = (Auth::user()->roles[0]->name == "Admin") ? Auth::user()->company_id : '';
+            $this->isClientAdmin     = (Auth::user()->roles[0]->name == "Admin");
         }
 
         if (Auth::user()->operador == 2) {
@@ -109,7 +111,10 @@ class GenerarReports extends Component
 
     private function donwload()
     {
-        return Excel::download(new ReportsGenerarReports($this->filters), 'Informe_'.date('d-m-Y-Hsi').'.xlsx' );
+        if ($this->isClientAdmin) {
+            $this->filters['company'] = Auth::user()->company_id;
+        }
+        return Excel::download(new ReportsGenerarReports($this->filters, $this->isClientAdmin), 'Informe_'.date('d-m-Y-Hsi').'.xlsx');
     }
 
     public function reload()
@@ -119,6 +124,9 @@ class GenerarReports extends Component
 
     public function init()
     {
+        if ($this->isClientAdmin) {
+            $this->filters['company'] = Auth::user()->company_id;
+        }
         $db = ServiceRequests::paginatereports($this->filters);
         $this->dbs = $db;
     }
