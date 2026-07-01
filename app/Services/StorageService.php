@@ -135,10 +135,10 @@ class StorageService
         $array = [];
         foreach ($this->ArrayFile as $key => $file) {
             $name = explode("/", $file)[1];
-            $destination = "public/" . $this->Destination . "/" . $name;
+            $destination = $this->Destination . "/" . $name;
             Storage::move($file, $destination);
             Storage::setVisibility($destination, 'public');
-            $array[$key] = $this->Destination . "/" . $name;
+            $array[$key] = $destination;
         }
         $this->url = $array;
     }

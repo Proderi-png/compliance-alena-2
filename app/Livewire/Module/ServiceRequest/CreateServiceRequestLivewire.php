@@ -1761,6 +1761,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->label('Documento de identidad')
                                 ->helperText('Cédula, pasaporte o documento de identificación vigente. Formatos: PDF, Word, Excel, PowerPoint (máx. 20MB)')
                                 ->disk('local')
+                                ->fetchFileInformation(false)
                                 ->required(fn(Get $get) => $this->getFileUploadOptions($get, 'identification_document_file')['required'])
                                 ->visibility('public')
                                 ->directory('due_diligences')
@@ -1774,6 +1775,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->label('RUT')
                                 ->helperText('Registro Único Tributario actualizado (máx. 20MB)')
                                 ->disk('local')
+                                ->fetchFileInformation(false)
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
@@ -1787,6 +1789,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->label('Archivo de cámara de comercio')
                                 ->helperText('Certificado de Cámara de Comercio con fecha de expedición no mayor a 30 días (máx. 20MB)')
                                 ->disk('local')
+                                ->fetchFileInformation(false)
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
@@ -1801,6 +1804,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->label('Archivo de estado financiero')
                                 ->helperText('Estados financieros del último periodo (Balance General y Estado de Resultados) (máx. 20MB)')
                                 ->disk('local')
+                                ->fetchFileInformation(false)
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
@@ -1815,6 +1819,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->label('Certificado de composición accionaria')
                                 ->helperText('Documento que detalla la estructura de accionistas y porcentajes de participación (máx. 20MB)')
                                 ->disk('local')
+                                ->fetchFileInformation(false)
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
@@ -1829,6 +1834,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->label('Archivo de declaración de renta(ultimo año)')
                                 ->helperText('Declaración de renta del último año fiscal presentada ante la DIAN (máx. 20MB)')
                                 ->disk('local')
+                                ->fetchFileInformation(false)
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
@@ -1843,6 +1849,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->label('Archivo de referencias comerciales')
                                 ->helperText('Mínimo 2 referencias comerciales con datos de contacto verificables (máx. 20MB)')
                                 ->disk('local')
+                                ->fetchFileInformation(false)
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
@@ -1857,6 +1864,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->label('Archivo de certificación bancaria')
                                 ->helperText('Certificación bancaria reciente (máximo 30 días) que acredite las cuentas activas (máx. 20MB)')
                                 ->disk('local')
+                                ->fetchFileInformation(false)
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
@@ -1871,6 +1879,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->label('Archivo de formato de conocimiento')
                                 ->helperText('Formato diligenciado con información del cliente/proveedor. Este documento es fundamental para el proceso.')
                                 ->disk('local')
+                                ->fetchFileInformation(false)
                                 ->reactive()
                                 ->required()
                                 ->visibility('public')
@@ -1886,6 +1895,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->label('Solicitud de Crédito')
                                 ->helperText('Formulario de solicitud de crédito debidamente diligenciado y firmado (máx. 20MB)')
                                 ->disk('local')
+                                ->fetchFileInformation(false)
                                 ->reactive()
                                 ->required()
                                 ->visibility('public')
@@ -1901,6 +1911,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->label('Volante de pago')
                                 ->helperText('Comprobante de pago o volante de consignación del último mes (máx. 20MB)')
                                 ->disk('local')
+                                ->fetchFileInformation(false)
                                 ->reactive()
                                 ->required()
                                 ->visibility('public')
@@ -1916,6 +1927,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->label('Archivo Vixor')
                                 ->helperText('Documento Generado en la Plataforma Vixor (máx. 20MB)')
                                 ->disk('local')
+                                ->fetchFileInformation(false)
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
@@ -1929,6 +1941,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
                                 ->label('Otros Archivos')
                                 ->helperText('Cualquier documento adicional relevante para el proceso de verificación (máx. 20MB)')
                                 ->disk('local')
+                                ->fetchFileInformation(false)
                                 ->visibility('public')
                                 ->directory('due_diligences')
                                 ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
