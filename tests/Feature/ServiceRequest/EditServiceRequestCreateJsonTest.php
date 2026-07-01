@@ -174,6 +174,51 @@ class EditServiceRequestCreateJsonTest extends TestCase
     }
 
     /**
+     * Reproduce el bug real reportado: Filament SIEMPRE hidrata el estado de un
+     * FileUpload como un array indexado por UUID (ej. ['uuid-x' => 'ruta']),
+     * incluso para campos de un solo archivo (ver BaseFileUpload::setUp()
+     * -> afterStateHydrated en vendor/filament/forms). El código de producción
+     * nunca recibe un string plano para un archivo recién subido, por lo que
+     * el guard `is_string($file)` jamás detecta el nuevo archivo.
+     */
+    public function test_newly_uploaded_file_wrapped_in_keyed_array_replaces_its_key(): void
+    {
+        Storage::fake('local');
+        $this->app['config']->set('filesystems.default', 'local');
+        putenv('STORAGE=');
+
+        $user = User::factory()->create();
+
+        $existingFormats = [
+            'rut_file'                     => [0 => 'CONSULTORES/Empresa/2024/01/Juan/Formatos/rut_file-old.pdf'],
+            'identification_document_file' => [0 => 'CONSULTORES/Empresa/2024/01/Juan/Formatos/id-old.pdf'],
+        ];
+
+        $serviceRequest = $this->makeServiceRequest($user, $existingFormats);
+
+        // Formato real que deja Filament tras form->fill()/getState(): array indexado por uuid
+        $newTempPath = 'due_diligences/rut_file-DOCnew123.pdf';
+        Storage::disk('local')->put($newTempPath, 'contenido falso del archivo nuevo');
+
+        $component           = $this->buildComponent($serviceRequest);
+        $component->rut_file = ['9e1f2a3b-uuid' => $newTempPath];
+
+        $result = $component->createjson();
+
+        $this->assertNotSame(
+            $existingFormats['rut_file'],
+            $result['rut_file'],
+            'rut_file debe actualizarse aunque el nuevo valor venga envuelto en un array indexado por uuid.'
+        );
+
+        $this->assertSame(
+            $existingFormats['identification_document_file'],
+            $result['identification_document_file'],
+            'identification_document_file no cambió; debe conservarse.'
+        );
+    }
+
+    /**
      * Verifica que archivos de campos que no existían previamente en formats
      * (como credit_application_file) también se preservan si ya estaban guardados.
      */

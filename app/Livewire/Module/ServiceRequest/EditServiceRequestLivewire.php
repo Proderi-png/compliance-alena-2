@@ -1974,11 +1974,19 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
         ];
 
         foreach ($fileFields as $key => $file) {
+            // Filament's FileUpload always hydrates its state as an array keyed by
+            // uuid (e.g. ['uuid' => 'path']), even for single-file fields and even
+            // when no new file was uploaded (see BaseFileUpload::setUp() ->
+            // afterStateHydrated). Unwrap it to get the actual path before checking
+            // whether it's a genuinely new upload.
+            $path = is_array($file) ? Arr::first($file) : $file;
+
             // Only save when there is a new temp file on local disk (new upload).
-            // Existing stored values (arrays or remote paths) will not pass Storage::exists(),
-            // so they are skipped and the original entry in $array is kept intact.
-            if (is_string($file) && $file !== '' && Storage::exists($file)) {
-                $array[$key] = $this->savefile($file);
+            // Existing stored values (remote paths) will not pass Storage::exists()
+            // on the local disk, so they are skipped and the original entry in
+            // $array is kept intact.
+            if (is_string($path) && $path !== '' && Storage::disk('local')->exists($path)) {
+                $array[$key] = $this->savefile($path);
             }
         }
 
