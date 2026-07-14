@@ -40,7 +40,7 @@
     </tr>
     <tr>
         <td colspan="2" style="padding: 10px 80px; text-align: justify; line-height: 1.6;">
-            @if(strtolower($item->result) == 'favorable'|| strtolower($item->result) == 'Favorable con observación')
+            @if(strtolower($item->result) == 'favorable'|| strtolower($item->result) == 'favorable con observación')
                 Verificado por solicitud realizada el día <strong>{{$date}}</strong>, no presenta a la fecha
                 investigaciones ni condenas relacionadas con delitos fuentes del Lavado de
                 Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas
