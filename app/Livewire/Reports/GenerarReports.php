@@ -83,6 +83,10 @@ class GenerarReports extends Component
         if (Auth::user()->operador == 6) {
             $assignedCompanyIds = Auth::user()->companies()->pluck('companies.id')->toArray();
 
+            if (empty($assignedCompanyIds) && Auth::user()->company_id) {
+                $assignedCompanyIds = [Auth::user()->company_id];
+            }
+
             if (!empty($assignedCompanyIds)) {
                 $this->companies = CompaniesModel::whereIn('id', $assignedCompanyIds)->select('id','name')->get()->pluck('name','id')->toArray();
                 $this->filters['company'] = $assignedCompanyIds;
@@ -92,10 +96,9 @@ class GenerarReports extends Component
                     ->whereHas('companies', fn($q) => $q->whereIn('companies.id', $assignedCompanyIds))
                     ->get()->pluck('full_name','id')->toArray();
             } else {
-                $this->companies = CompaniesModel::select('id','name')->get()->pluck('name','id')->toArray();
+                $this->companies = [];
                 $this->filters['company'] = '';
-
-                $this->optionsOperador = User::select('id','name','lastname')->where('operador', 2)->get()->pluck('full_name','id')->toArray();
+                $this->optionsOperador = [];
             }
         }
     }
