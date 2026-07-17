@@ -393,9 +393,30 @@
     </div>
     @endif
 
-    {{-- 6. PARTICIPANTES Y FIRMAS --}}
+    {{-- 6. FOTOS DE EVIDENCIA --}}
+    @if($mettingDocument->evidences->count())
+    <div class="section" style="page-break-inside: avoid;">
+        <div class="section-title">6. FOTOS DE EVIDENCIA</div>
+        <div style="display: table; width: 100%;">
+            @foreach($mettingDocument->evidences->chunk(2) as $row)
+            <div style="display: table-row;">
+                @foreach($row as $evidence)
+                <div style="display: table-cell; width: 50%; padding: 4px;">
+                    @if($evidence->base64)
+                    <img src="{{ $evidence->base64 }}"
+                        style="width: 100%; max-height: 240px; object-fit: cover; border: 1px solid #003E72; border-radius: 6px;">
+                    @endif
+                </div>
+                @endforeach
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
+
+    {{-- 7. PARTICIPANTES Y FIRMAS --}}
     <div class="signatures-section">
-        <div class="section-title">6. PARTICIPANTES Y FIRMAS</div>
+        <div class="section-title">7. PARTICIPANTES Y FIRMAS</div>
 
         <p style="margin: 6px 0; font-size: 8pt;">
             Los siguientes participantes han intervenido en esta reunión:
@@ -450,7 +471,7 @@
 
     {{-- Información de Seguridad --}}
     <div class="section" style="margin-top: 20px;">
-        <div class="section-title">7. INFORMACIÓN DE SEGURIDAD Y AUTENTICIDAD</div>
+        <div class="section-title">8. INFORMACIÓN DE SEGURIDAD Y AUTENTICIDAD</div>
         <div class="info-box">
             <div class="info-grid">
                 <div class="info-row">

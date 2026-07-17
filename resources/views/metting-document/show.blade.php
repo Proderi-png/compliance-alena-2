@@ -170,6 +170,33 @@
                     </div>
                 </div>
             </div>
+
+            {{-- Galería de fotos de evidencia --}}
+            @if ($mettingDocument->evidences->count())
+                <div class="card bg-base-100 shadow-xl mt-6" x-data="{ open: false, activeUrl: null }">
+                    <div class="card-body">
+                        <h2 class="card-title text-primary mb-4">Fotos de evidencia</h2>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                            @foreach ($mettingDocument->evidences as $evidence)
+                                <button type="button"
+                                    class="aspect-square overflow-hidden rounded-lg border border-base-300"
+                                    @click="open = true; activeUrl = '{{ $evidence->url }}'">
+                                    <img src="{{ $evidence->url }}" alt="{{ $evidence->original_name }}"
+                                        class="w-full h-full object-cover hover:opacity-80 transition"
+                                        loading="lazy">
+                                </button>
+                            @endforeach
+                        </div>
+
+                        {{-- Lightbox simple, sin dependencias externas --}}
+                        <div x-show="open" x-cloak
+                            class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+                            @click="open = false" @keydown.escape.window="open = false">
+                            <img :src="activeUrl" class="max-h-[90vh] max-w-full rounded shadow-xl" @click.stop>
+                        </div>
+                    </div>
+                </div>
+            @endif
         </x-content.card-body>
     </x-content.section>
 

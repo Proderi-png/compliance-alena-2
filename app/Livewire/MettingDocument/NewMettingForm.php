@@ -13,9 +13,13 @@ use Illuminate\Support\Facades\Http;
 use App\Models\MettingDocument\Assistant;
 use App\Models\MettingDocument\MettingDocument;
 use App\Jobs\SendMettingDocumentSignatureEmail;
+use Filament\Forms;
+use Filament\Forms\Components\FileUpload;
 
-class NewMettingForm extends Component
+class NewMettingForm extends Component implements Forms\Contracts\HasForms
 {
+    use Forms\Concerns\InteractsWithForms;
+
     /**
      * Propiedades
      */
@@ -28,6 +32,9 @@ class NewMettingForm extends Component
     public $search = "";
     public $openSearch = false;
     public $searchAssistants = [];
+
+    // Fotos de evidencia
+    public $evidencePhotos = [];
 
     protected $rules = [
         'name' => 'required',
@@ -97,12 +104,30 @@ class NewMettingForm extends Component
     }
 
     /**
+     * Esquema del formulario de Filament para las fotos de evidencia
+     */
+    protected function getFormSchema(): array
+    {
+        return [
+            FileUpload::make('evidencePhotos')
+                ->hiddenLabel()
+                ->disk('s3')
+                ->directory(fn () => 'metting-documents/' . $this->uniqid . '/evidences')
+                ->visibility('public')
+                ->image()
+                ->previewable(false)
+                ->multiple()
+                ->maxFiles(10)
+                ->maxSize(5120)
+                ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp']),
+        ];
+    }
+
+    /**
      * Funcion encargada de acceder a la base de datos y guardar u obtener registros
      */
     public function save()
     {
-        // Generar id unico con prefijo AR
-        $this->uniqid = uniqid('AR');
         // Obtener el nombre del cliente
         $this->customerName = CompaniesModel::find($this->customer, ['name']);
 
@@ -163,6 +188,16 @@ class NewMettingForm extends Component
                 $mettingDocument->assistants()->attach($createAssistant->id, ['type' => $assistant['type']]);
             }
         }
+
+        // Guardar las fotos de evidencia subidas
+        foreach ($this->evidencePhotos as $path) {
+            $mettingDocument->evidences()->create([
+                'disk' => 's3',
+                'path' => $path,
+                'original_name' => basename($path),
+                'uploaded_by' => Auth::user()->id,
+            ]);
+        }
     }
 
     public function resetProperties()
@@ -180,12 +215,14 @@ class NewMettingForm extends Component
             'conclusions_and_commitments',
             'dataForRequest',
             'uniqid',
-            'customerName'
+            'customerName',
+            'evidencePhotos',
         ]);
 
         $this->fill([
             'date' => date('Y-m-d'),
             'date_end' => date('H:i'),
+            'uniqid' => uniqid('AR'),
             'inputs' => collect([
                 [
                     'id' => $this->getIdUserAuth(),
@@ -196,6 +233,8 @@ class NewMettingForm extends Component
                 ]
             ]),
         ]);
+
+        $this->form->fill(['evidencePhotos' => []]);
     }
 
     public function submit()
@@ -211,6 +250,9 @@ class NewMettingForm extends Component
             ]);
             $this->validate();
         }
+
+        // Forzar el guardado de las fotos de evidencia en S3 y obtener sus rutas finales
+        $this->form->getState();
 
         // Guardar registros en la base de datos
         $this->save();
@@ -272,6 +314,7 @@ class NewMettingForm extends Component
         $this->fill([
             'date' => date('Y-m-d'),
             'date_end' => date('H:i'),
+            'uniqid' => uniqid('AR'),
             'inputs' => collect([
                 [
                     'id' => $this->getIdUserAuth(),
@@ -282,6 +325,8 @@ class NewMettingForm extends Component
                 ]
             ]),
         ]);
+
+        $this->form->fill(['evidencePhotos' => []]);
     }
 
     // Validar si el usuario autenticado existe en la tabla asistentes

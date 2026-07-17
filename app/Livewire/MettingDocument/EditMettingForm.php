@@ -9,12 +9,17 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use App\Models\MettingDocument\Assistant;
 use App\Models\MettingDocument\MettingDocument;
 use App\Jobs\SendMettingDocumentSignatureEmail;
+use Filament\Forms;
+use Filament\Forms\Components\FileUpload;
 
-class EditMettingForm extends Component
+class EditMettingForm extends Component implements Forms\Contracts\HasForms
 {
+    use Forms\Concerns\InteractsWithForms;
+
     /**
      * Propiedades
      */
@@ -27,6 +32,10 @@ class EditMettingForm extends Component
     public $search = "";
     public $openSearch = false;
     public $searchAssistants = [];
+
+    // Fotos de evidencia
+    public $evidencePhotos = [];
+    public $existingEvidencePhotos = [];
 
     // Registro a editar
     public ?MettingDocument $record = null;
@@ -93,6 +102,55 @@ class EditMettingForm extends Component
         $this->inputs->pull($key);
     }
 
+    /**
+     * Esquema del formulario de Filament para las fotos de evidencia
+     */
+    protected function getFormSchema(): array
+    {
+        return [
+            FileUpload::make('evidencePhotos')
+                ->hiddenLabel()
+                ->disk('s3')
+                ->directory(fn () => 'metting-documents/' . $this->record->code . '/evidences')
+                ->visibility('public')
+                ->image()
+                ->previewable(false)
+                ->multiple()
+                ->maxFiles(10)
+                ->maxSize(5120)
+                ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp']),
+        ];
+    }
+
+    /**
+     * Sincronizar las fotos de evidencia: borrar las quitadas y registrar las nuevas
+     */
+    private function syncEvidencePhotos()
+    {
+        // Fotos quitadas por el usuario en esta edicion
+        $removed = array_diff($this->existingEvidencePhotos, $this->evidencePhotos);
+        foreach ($removed as $path) {
+            $evidence = $this->record->evidences()->where('path', $path)->first();
+            if ($evidence) {
+                Storage::disk($evidence->disk ?: 's3')->delete($evidence->path);
+                $evidence->delete();
+            }
+        }
+
+        // Fotos nuevas subidas en esta edicion
+        $added = array_diff($this->evidencePhotos, $this->existingEvidencePhotos);
+        foreach ($added as $path) {
+            $this->record->evidences()->create([
+                'disk' => 's3',
+                'path' => $path,
+                'original_name' => basename($path),
+                'uploaded_by' => Auth::user()->id,
+            ]);
+        }
+
+        $this->existingEvidencePhotos = $this->evidencePhotos;
+    }
+
     public function submit()
     {
         // Validar las reglas
@@ -106,6 +164,12 @@ class EditMettingForm extends Component
             ]);
             $this->validate();
         }
+
+        // Forzar el guardado de las fotos de evidencia en S3 y obtener sus rutas finales
+        $this->form->getState();
+
+        // Sincronizar fotos de evidencia
+        $this->syncEvidencePhotos();
 
         // Actualizar registro en la base de datos
         $this->record->update([
@@ -231,6 +295,11 @@ class EditMettingForm extends Component
                 ]);
             }
         }
+
+        // Cargar fotos de evidencia existentes
+        $this->existingEvidencePhotos = $mettingDocument->evidences()->pluck('path')->toArray();
+        $this->evidencePhotos = $this->existingEvidencePhotos;
+        $this->form->fill(['evidencePhotos' => $this->evidencePhotos]);
     }
 
     // Validar si el usuario autenticado existe en la tabla asistentes
