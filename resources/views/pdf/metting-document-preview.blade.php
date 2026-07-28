@@ -357,9 +357,30 @@
     </div>
     @endif
 
-    {{-- 6. LISTA DE PARTICIPANTES --}}
+    {{-- 6. FOTOS DE EVIDENCIA --}}
+    @if($mettingDocument->evidences->count())
+    <div class="section" style="page-break-inside: avoid;">
+        <div class="section-title">6. FOTOS DE EVIDENCIA</div>
+        <div style="display: table; width: 100%;">
+            @foreach($mettingDocument->evidences->chunk(2) as $row)
+            <div style="display: table-row;">
+                @foreach($row as $evidence)
+                <div style="display: table-cell; width: 50%; padding: 4px;">
+                    @if($evidence->base64)
+                    <img src="{{ $evidence->base64 }}"
+                        style="width: 100%; max-height: 240px; object-fit: cover; border: 1px solid #003E72; border-radius: 6px;">
+                    @endif
+                </div>
+                @endforeach
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
+
+    {{-- 7. LISTA DE PARTICIPANTES --}}
     <div class="section">
-        <div class="section-title">6. LISTA DE PARTICIPANTES</div>
+        <div class="section-title">7. LISTA DE PARTICIPANTES</div>
 
         <p style="margin: 6px 0; font-size: 8pt; background-color: #fef3c7; padding: 6px; border-radius: 4px; border-left: 3px solid #f59e0b;">
             <strong>Nota:</strong> Los siguientes participantes recibirán una solicitud de firma digital. El acta final incluirá todas las firmas y será enviada una vez completado el proceso.
@@ -380,7 +401,7 @@
 
     {{-- Información del Documento --}}
     <div class="section" style="margin-top: 20px;">
-        <div class="section-title">7. INFORMACIÓN DEL DOCUMENTO</div>
+        <div class="section-title">8. INFORMACIÓN DEL DOCUMENTO</div>
         <div class="info-box">
             <div class="info-grid">
                 <div class="info-row">

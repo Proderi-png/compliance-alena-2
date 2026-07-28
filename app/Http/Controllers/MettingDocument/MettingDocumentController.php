@@ -51,7 +51,7 @@ class MettingDocumentController extends Controller
 
     public function show($code)
     {
-        $mettingDocument = MettingDocument::where('code', $code)->first();
+        $mettingDocument = MettingDocument::with('evidences')->where('code', $code)->first();
 
         if (!$mettingDocument) {
             abort(404, 'Acta de reunión no encontrada.');

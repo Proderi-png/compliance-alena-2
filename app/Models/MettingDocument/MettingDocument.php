@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use App\Models\MettingDocument\Assistant;
 use App\Models\MettingDocument\MettingDocumentStatus;
+use App\Models\MettingDocument\MettingDocumentEvidence;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Facades\Storage;
 
 class MettingDocument extends Model
 {
@@ -30,6 +32,12 @@ class MettingDocument extends Model
         // Cuando se elimine un acta, eliminar las relaciones con asistentes
         static::deleting(function ($mettingDocument) {
             $mettingDocument->assistants()->detach();
+
+            // Eliminar las fotos de evidencia del disco y sus registros
+            foreach ($mettingDocument->evidences as $evidence) {
+                Storage::disk($evidence->disk ?: 's3')->delete($evidence->path);
+            }
+            $mettingDocument->evidences()->delete();
         });
     }
 
@@ -59,5 +67,14 @@ class MettingDocument extends Model
     public function status()
     {
         return $this->belongsTo(MettingDocumentStatus::class);
+    }
+
+    /**
+     * Obtener las fotos de evidencia de una acta de reunion
+     * Relacion uno a muchos
+     */
+    public function evidences()
+    {
+        return $this->hasMany(MettingDocumentEvidence::class);
     }
 }

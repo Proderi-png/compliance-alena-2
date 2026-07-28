@@ -40,7 +40,7 @@
     </tr>
     <tr>
         <td colspan="2" style="padding: 10px 80px; text-align: justify; line-height: 1.6;">
-            @if(strtolower($item->result) == 'favorable')
+            @if(strtolower($item->result) == 'favorable'|| strtolower($item->result) == 'favorable con observación')
                 Verificado por solicitud realizada el día <strong>{{$date}}</strong>, no presenta a la fecha
                 investigaciones ni condenas relacionadas con delitos fuentes del Lavado de
                 Activos, Financiamiento del Terrorismo, Financiamiento de la Proliferación de Armas
@@ -85,11 +85,11 @@
             <span style="text-transform: uppercase; color: {{ $item->result === 'Favorable' ? '#008000' : ($item->result === 'Desfavorable' ? '#FF0000' : '#FFA500') }};">{{$item->result}}</span>.
         </td>
     </tr>
-    @if(!empty($operator) && $signatureBase64)
+   @if(!empty($operator) && $signatureBase64)
     <tr>
         <td colspan="2" style="padding: 30px 80px 60px 80px; text-align: center;">
-            <img src="data:{{ $signatureMime }};base64,{{ $signatureBase64 }}"
-                 style="max-height: 60px; max-width: 180px; display: block; margin: 0 auto 10px auto;">
+                <img src="data:{{ $signatureMime }};base64,{{ $signatureBase64 }}"
+                style="max-height: 60px; max-width: 180px; display: block; margin: 0 auto 10px auto;">
             <div style="border-top: 1px solid #000; width: 210px; margin: 0 auto 8px auto;"></div>
             <strong>{{ $operator->name }} {{ $operator->lastname }}</strong><br>
             <span>{{ $operator->profile->workstation ?? '' }}</span>

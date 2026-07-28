@@ -251,6 +251,12 @@
                                     <x-forms.error input="conclusions_and_commitments" />
                                 </x-forms.form-control>
 
+                                {{-- Fotos de evidencia --}}
+                                <x-forms.form-control class="sm:col-span-3">
+                                    <x-forms.label for="evidencePhotos" title="Fotos de evidencia" />
+                                    {{ $this->form }}
+                                </x-forms.form-control>
+
                             </x-forms.form-group>
 
                         </div>
