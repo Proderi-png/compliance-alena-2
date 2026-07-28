@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Admin\CounterpartyTypesController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MettingDocument\MettingDocumentController;
 use App\Http\Controllers\ReportsController;
@@ -289,6 +290,20 @@ Route::middleware(['auth'])
         |----------------------------------------------------------------------
         */
         Route::middleware(['can:root'])->get('/roles/permissions', [AdminController::class, 'role_permissions'])->name('admin.roles.permissions');
+
+        /*
+        |----------------------------------------------------------------------
+        | SUB-MÓDULO: TIPOS DE CONTRAPARTE
+        |----------------------------------------------------------------------
+        | Catálogo configurable de tipos de contraparte y sus requisitos de
+        | documentos (por tipo de persona), usado en solicitudes de servicio
+        | y en la asignación de contrapartes a usuarios de clientes.
+        | Permisos: root.counterparty_types.*
+        |----------------------------------------------------------------------
+        */
+        Route::middleware(['can:root.counterparty_types.index'])->get('/counterparty-types', [CounterpartyTypesController::class, 'index'])->name('admin.counterparty-types.index');
+        Route::middleware(['can:root.counterparty_types.create'])->get('/counterparty-types/create', [CounterpartyTypesController::class, 'create'])->name('admin.counterparty-types.create');
+        Route::middleware(['can:root.counterparty_types.edit'])->get('/counterparty-types/{id}/edit', [CounterpartyTypesController::class, 'edit'])->name('admin.counterparty-types.edit');
     });
 
 /*

@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Mail;
 use App\Mail\Admin\NotificationNewUserMail;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use App\Services\CounterpartyTypeService;
 
 class ClientsUsersCreateLivewire extends Component implements Forms\Contracts\HasForms
 {
@@ -153,22 +154,7 @@ class ClientsUsersCreateLivewire extends Component implements Forms\Contracts\Ha
                         ->label('Contrapartes asignadas')
                         ->helperText('Selecciona las contrapartes que este usuario podrá visualizar. Si no seleccionas ninguna, verá todas las contrapartes de su compañía.')
                         ->multiple()
-                        ->options([
-                            'Cliente' => 'Cliente',
-                            'Cliente DDI' => 'Cliente DDI',
-                            'Proveedor' => 'Proveedor',
-                            'Proveedor Financiero' => 'Proveedor Financiero',
-                            'Empleado' => 'Empleado',
-                            'Accionista' => 'Accionista',
-                            'Contratista' => 'Contratista',
-                            'beneficiario' => 'Beneficiario',
-                            'Saneamiento' => 'Saneamiento / Compra de Cartera',
-                            'prepago de obligacion' => 'Prepago de Obligación',
-                            'Proveedor no Recurrente' => 'Proveedor no Recurrente',
-                            'Aliado Comercial' => 'Aliado Comercial',
-                            'Asesor Externo' => 'Asesor Externo',
-                            'Otros' => 'Otros'
-                        ])
+                        ->options(fn () => CounterpartyTypeService::activeOptions())
                         ->searchable(),
                 ]),
 
