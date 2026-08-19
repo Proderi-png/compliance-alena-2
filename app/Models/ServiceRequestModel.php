@@ -66,7 +66,7 @@ class ServiceRequestModel extends Model
         'updated_at',
     ];
 
-    const TYPE_SERVICE  = ['Debida Diligencia'];
+    const TYPE_SERVICE  = ['Debida Diligencia', 'Debida Diligencia Intensificada'];
     const RESULT        = ['Favorable','Desfavorable','Sin Definir', 'Para revisión'];
     const IS_PEP        = ['Sí', 'No'];
     const STATUS        = ['Pendiente','En proceso','Realizado','Intensificada','Cancelada','Rechazada'];
