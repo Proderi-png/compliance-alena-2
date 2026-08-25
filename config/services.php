@@ -44,4 +44,9 @@ return [
         'drive_id'      => env('SHAREPOINT_DRIVE_ID')
     ],
 
+    'alena_diligence' => [
+        'webhook_url' => env('WEBHOOK_ALENA_DILIGENCE'),
+        'token'       => env('WEBHOOK_ALENA_DILIGENCE_TOKEN'),
+    ],
+
 ];

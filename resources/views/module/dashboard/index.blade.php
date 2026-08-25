@@ -1,5 +1,5 @@
 <x-app-layout>
-    @if ($showSecurityPopup)
+    {{-- @if ($showSecurityPopup)
         <x-security-alert-popup
             :auto-close-duration="5000"
             title="Consejo de seguridad"
@@ -33,7 +33,7 @@
                 </div>
             </div>
         </x-security-alert-popup>
-    @endif
+    @endif --}}
 
     <!-- Success message -->
     <x-message-success />

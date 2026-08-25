@@ -3,6 +3,7 @@
 namespace App\Livewire\Module\ServiceRequest;
 
 use App\Jobs\SaveFormatsStorage;
+use App\Jobs\SendServiceRequestWebhook;
 use App\Mail\Operador\NotificationNewMail;
 use Livewire\Component;
 
@@ -2024,6 +2025,7 @@ class CreateServiceRequestLivewire extends Component implements Forms\Contracts\
         $this->newServiceRequest->update(['formats' => $fotmatos]);
         Mail::queue(new NotificationNewMail($this->uniqid, $this->newServiceRequest));
         DB::commit();
+        SendServiceRequestWebhook::dispatch($this->newServiceRequest);
         $message = "Solicitud de servicio enviada con éxito.";
         return redirect()->route('ope.service-request.index')->with('success', $message);
     }
