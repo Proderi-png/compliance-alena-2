@@ -10,6 +10,7 @@ use Filament\Forms\Components\Section as Card;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use App\Services\UsersService;
 use Illuminate\Support\Facades\Auth;
 use Filament\Forms\Get;
@@ -31,6 +32,7 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
     public $workstation;
     public $mobile;
     public $assigned_company;
+    public $can_view_all_actas;
 
     public $roles = [
         "Administrativo"    => 4,
@@ -56,6 +58,7 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
             'workstation'       => $this->user->profile->workstation,
             'mobile'            => $this->user->profile->mobile,
             'assigned_company'  => $this->user->companies->pluck('id')->toArray(),
+            'can_view_all_actas' => (bool) $this->user->can_view_all_actas,
         ]);
     }
 
@@ -115,6 +118,12 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
                                     '1' => 'Activo',
                                     '0' => 'Inactivo'
                                 ])
+                        ]),
+                    Grid::make(1)
+                        ->schema([
+                            Toggle::make('can_view_all_actas')
+                                ->label('Ver todas las actas')
+                                ->helperText('Si está activo, el usuario podrá ver las actas de todos los usuarios, no solo las propias.')
                         ]),
                 ]),
             Card::make('Información adicional')
@@ -180,6 +189,7 @@ class EditusersLivewire extends Component implements Forms\Contracts\HasForms
             'email'     => $this->email,
             'status'    => $this->status,
             'operador'  => $this->roles[$this->Rol],
+            'can_view_all_actas' => (bool) $this->can_view_all_actas,
         ]);
 
         // Actualiza la contraseña solo si se proporciona una nueva

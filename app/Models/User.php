@@ -54,6 +54,7 @@ class User extends Authenticatable
         'operador',
         'company_id',
         'status',
+        'can_view_all_actas',
         'created_at',
         'updated_at'
     ];
@@ -93,6 +94,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'can_view_all_actas' => 'boolean',
         ];
     }
 

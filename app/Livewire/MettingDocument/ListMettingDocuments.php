@@ -53,7 +53,13 @@ class ListMettingDocuments extends Component implements HasTable, HasForms
 
     protected function getTableQuery(): Builder
     {
-        return MettingDocument::query()->where('user_id', Auth::user()->id)->latest();
+        $query = MettingDocument::query()->latest();
+
+        if (! Auth::user()->can_view_all_actas) {
+            $query->where('user_id', Auth::user()->id);
+        }
+
+        return $query;
     }
 
 
