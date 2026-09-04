@@ -80,6 +80,18 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             'En proceso' => 'warning',
                             'Intensificada' => 'warning',
                         }),
+                    TextColumn::make('ai_response_status')
+                        ->label('Respuesta IA')
+                        ->badge()
+                        ->formatStateUsing(fn(?string $state): string => $state ?? 'Sin respuesta')
+                        ->color(fn(?string $state): string => match ($state) {
+                            'Pendiente' => 'warning',
+                            'Aprobada' => 'success',
+                            'Rechazada' => 'danger',
+                            default => 'gray',
+                        })
+                        ->sortable()
+                        ->toggleable(),
                     TextColumn::make('customer_comment')->label('Comentario del cliente')->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('operador_to_customer_comment')->label('Comentario del operador')->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('created_at')->sortable()->dateTime('d/m/y g:i A')->label('Fecha de solicitud'),
@@ -122,6 +134,84 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
             ])
             ->actions([
                 $this->actionGestion(),
+                Action::make('aiResponse')
+                    ->label('Respuesta IA')
+                    ->icon('heroicon-o-cpu-chip')
+                    ->color('warning')
+                    ->visible(fn($record): bool => $record->hasPendingAiResponse())
+                    ->modalHeading('Respuesta del agente IA')
+                    ->modalContent(fn($record): View => view(
+                        'livewire.module.modal.ai-response',
+                        ['record' => $record],
+                    ))
+                    ->modalSubmitAction(false)
+                    ->modalCancelAction(false)
+                    ->modalFooterActions([
+                        Action::make('approveAiResponse')
+                            ->label('Aprobar')
+                            ->icon('heroicon-o-check-circle')
+                            ->color('success')
+                            ->fillForm(fn($record): array => [
+                                'observacion' => $record->aiDefaultObservacion(),
+                            ])
+                            ->form([
+                                Select::make('is_pep')
+                                    ->label('¿Es la contraparte PEP? (Persona Expuesta Políticamente)')
+                                    ->options([
+                                        'Sí' => 'Sí',
+                                        'No' => 'No',
+                                    ])
+                                    ->required(),
+
+                                Group::make([
+                                    TextInput::make('contact_person_name')
+                                        ->label('Nombre de la persona de contacto')
+                                        ->helperText('Ejemplo: Juan Pérez')
+                                        ->required(),
+
+                                    TextInput::make('contact_person_position')
+                                        ->label('Cargo de la persona de contacto')
+                                        ->helperText('Ejemplo: Gerente de Cumplimiento')
+                                        ->required(),
+
+                                    TextInput::make('contact_person_email')
+                                        ->label('Correo de la persona de contacto')
+                                        ->email()
+                                        ->helperText('Ejemplo: juan.perez@empresa.com')
+                                        ->required(),
+                                ])->columns(3),
+
+                                textarea::make('observacion')
+                                    ->label('Observaciones')
+                                    ->helperText('Ejemplo: Las observaciones del informe')
+                                    ->required(),
+                            ])
+                            ->action(function ($record, array $data) {
+                                $record->approveAiResponse($data);
+                                Mail::queue(new NotificationResultMail($record->code, $record, $record->num_consult));
+                                $this->dispatch('alert', [
+                                    'title' => 'Gracias!',
+                                    'text'  => 'Solicitud cerrada con la respuesta de IA.',
+                                    'icon'  => 'success'
+                                ]);
+                            }),
+                        Action::make('rejectAiResponse')
+                            ->label('Rechazar')
+                            ->icon('heroicon-o-x-circle')
+                            ->color('danger')
+                            ->action(function ($record) {
+                                $record->rejectAiResponse();
+                                $this->dispatch('alert', [
+                                    'title' => 'Respuesta rechazada',
+                                    'text'  => 'La respuesta de IA fue rechazada. La solicitud no fue modificada.',
+                                    'icon'  => 'info'
+                                ]);
+                            }),
+                        Action::make('closeAiResponse')
+                            ->label('Cerrar')
+                            ->color('gray')
+                            ->close(),
+                    ]),
                 ActionGroup::make([
                     Action::make('modal')
                         ->label('ver información')
