@@ -380,8 +380,8 @@ class MettingDocumentController extends Controller
 
             $emailsSent = 0;
             $fromEmail = auth()->user()->hasRole('acoficum')
-                ? 'notificacion@acoficum.org'
-                : 'notificacion@proderi.com';
+                ? 'notificacion@notificaciones.acoficum.org'
+                : 'noreply@notificaciones.compliance.proderi.com';
 
             // Enviar correo a cada asistente
             foreach ($assistants as $assistant) {
@@ -430,8 +430,8 @@ class MettingDocumentController extends Controller
 
             $emailsSent = 0;
             $fromEmail = auth()->user()->hasRole('acoficum')
-                ? 'notificacion@acoficum.org'
-                : 'notificacion@proderi.com';
+                ? 'notificacion@notificaciones.acoficum.org'
+                : 'noreply@notificaciones.compliance.proderi.com';
 
             // Reenviar correo SOLO a asistentes pendientes
             foreach ($pendingAssistants as $assistant) {

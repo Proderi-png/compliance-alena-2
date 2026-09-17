@@ -24,7 +24,7 @@ class MettingDocumentSignatureRequest extends Mailable
         public Assistant $assistant,
         public string $signatureToken,
         public ?string $previewPdfPath = null,
-        public string $fromEmail = 'notificacion@proderi.com'
+        public string $fromEmail = 'noreply@notificaciones.compliance.proderi.com'
     ) {
         //
     }
@@ -51,7 +51,7 @@ class MettingDocumentSignatureRequest extends Mailable
                 'mettingDocument' => $this->mettingDocument,
                 'assistant' => $this->assistant,
                 'signatureToken' => $this->signatureToken,
-                'isAcoficum' => $this->fromEmail === 'notificacion@acoficum.org',
+                'isAcoficum' => $this->fromEmail === 'notificacion@notificaciones.acoficum.org',
                 'acceptUrl' => route('metting-documents.signature.process', ['token' => base64_encode($this->signatureToken . '|approve')]),
                 'rejectUrl' => route('metting-documents.signature.process', ['token' => base64_encode($this->signatureToken . '|reject')]),
             ]

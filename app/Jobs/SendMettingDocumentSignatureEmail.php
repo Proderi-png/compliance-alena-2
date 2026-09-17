@@ -26,7 +26,7 @@ class SendMettingDocumentSignatureEmail implements ShouldQueue
     public function __construct(
         public MettingDocument $mettingDocument,
         public Assistant $assistant,
-        public string $fromEmail = 'notificacion@proderi.com'
+        public string $fromEmail = 'noreply@notificaciones.compliance.proderi.com'
     ) {
         //
     }
@@ -84,7 +84,7 @@ class SendMettingDocumentSignatureEmail implements ShouldQueue
             // Generar el PDF de vista previa
             $pdf = Pdf::loadView('pdf.metting-document-preview', [
                 'mettingDocument' => $this->mettingDocument,
-                'isAcoficum' => $this->fromEmail === 'notificacion@acoficum.org',
+                'isAcoficum' => $this->fromEmail === 'notificacion@notificaciones.acoficum.org',
             ]);
             $pdf->setPaper('a4', 'portrait');
 

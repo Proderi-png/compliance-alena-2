@@ -37,7 +37,7 @@
                             <td align="center" style="padding:0;Margin:0">
                                 <table bgcolor="#ffffff" class="es-header-body" align="center" cellpadding="0" cellspacing="0" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;background-color:transparent;width:600px">
                                     <tr>
-                                        <td align="left" background="https://uhcowp.stripocdn.email/content/guids/CABINET_f031a9d7e8c4a20ffdb21bb051b4e742/images/group_151_2.png" style="Margin:0;padding-top:10px;padding-bottom:10px;padding-left:20px;padding-right:20px;background-image:url(https://uhcowp.stripocdn.email/content/guids/CABINET_f031a9d7e8c4a20ffdb21bb051b4e742/images/group_151_2.png);background-repeat:no-repeat;background-position:center top">
+                                        <td align="left"  style="Margin:0;padding-top:10px;padding-bottom:10px;padding-left:20px;padding-right:20px;background-repeat:no-repeat;background-position:center top">
                                             <table cellpadding="0" cellspacing="0" width="100%" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
                                                 <tr>
                                                     <td class="es-m-p0r" valign="top" align="center" style="padding:0;Margin:0;width:560px">
@@ -75,11 +75,6 @@
                                                     <td align="center" valign="top" style="padding:0;Margin:0;width:560px">
                                                         <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
                                                             <tr>
-                                                                <td align="center" style="padding:0;Margin:0;padding-top:10px;padding-bottom:10px;font-size:0px">
-                                                                    <img class="adapt-img" src="https://uhcowp.stripocdn.email/content/guids/CABINET_3d0df4c18b0cea2cd3d10f772261e0b3/images/90511617967234268.png" alt style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" width="300" height="300">
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
                                                                 <td align="center" class="es-m-txt-c" style="padding:0;Margin:0;padding-bottom:5px;padding-top:20px">
                                                                     <h1 style="Margin:0;line-height:55px;mso-line-height-rule:exactly;font-family:arial, 'helvetica neue', helvetica, sans-serif;font-size:46px;font-style:normal;font-weight:bold;color:#333333">
                                                                         Firma Electrónica
@@ -106,21 +101,6 @@
                                         <td class="esdev-adapt-off" align="left" style="Margin:0;padding-bottom:5px;padding-top:20px;padding-left:20px;padding-right:20px">
                                             <table cellpadding="0" cellspacing="0" class="esdev-mso-table" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;width:560px">
                                                 <tr>
-                                                    <td class="esdev-mso-td" valign="top" style="padding:0;Margin:0">
-                                                        <table cellpadding="0" cellspacing="0" class="es-left" align="left" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:left">
-                                                            <tr>
-                                                                <td align="left" style="padding:0;Margin:0;width:49px">
-                                                                    <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
-                                                                        <tr>
-                                                                            <td align="center" class="es-m-txt-c" style="padding:0;Margin:0;font-size:0px">
-                                                                                <img src="https://uhcowp.stripocdn.email/content/guids/CABINET_3d0df4c18b0cea2cd3d10f772261e0b3/images/50431617957498582.png" alt style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" width="25" height="25">
-                                                                            </td>
-                                                                        </tr>
-                                                                    </table>
-                                                                </td>
-                                                            </tr>
-                                                        </table>
-                                                    </td>
                                                     <td style="padding:0;Margin:0;width:10px"></td>
                                                     <td class="esdev-mso-td" valign="top" style="padding:0;Margin:0">
                                                         <table cellpadding="0" cellspacing="0" class="es-right" align="right" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:right">
@@ -149,21 +129,6 @@
                                         <td class="esdev-adapt-off" align="left" style="Margin:0;padding-bottom:5px;padding-top:10px;padding-left:20px;padding-right:20px">
                                             <table cellpadding="0" cellspacing="0" class="esdev-mso-table" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;width:560px">
                                                 <tr>
-                                                    <td class="esdev-mso-td" valign="top" style="padding:0;Margin:0">
-                                                        <table cellpadding="0" cellspacing="0" class="es-left" align="left" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:left">
-                                                            <tr>
-                                                                <td align="left" style="padding:0;Margin:0;width:49px">
-                                                                    <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
-                                                                        <tr>
-                                                                            <td align="center" class="es-m-txt-c" style="padding:0;Margin:0;font-size:0px">
-                                                                                <img src="https://uhcowp.stripocdn.email/content/guids/CABINET_3d0df4c18b0cea2cd3d10f772261e0b3/images/80951617957498354.png" alt style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" width="25" height="25">
-                                                                            </td>
-                                                                        </tr>
-                                                                    </table>
-                                                                </td>
-                                                            </tr>
-                                                        </table>
-                                                    </td>
                                                     <td style="padding:0;Margin:0;width:10px"></td>
                                                     <td class="esdev-mso-td" valign="top" style="padding:0;Margin:0">
                                                         <table cellpadding="0" cellspacing="0" class="es-right" align="right" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:right">
@@ -192,21 +157,6 @@
                                         <td class="esdev-adapt-off" align="left" style="Margin:0;padding-bottom:5px;padding-top:10px;padding-left:20px;padding-right:20px">
                                             <table cellpadding="0" cellspacing="0" class="esdev-mso-table" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;width:560px">
                                                 <tr>
-                                                    <td class="esdev-mso-td" valign="top" style="padding:0;Margin:0">
-                                                        <table cellpadding="0" cellspacing="0" class="es-left" align="left" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:left">
-                                                            <tr>
-                                                                <td align="left" style="padding:0;Margin:0;width:49px">
-                                                                    <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
-                                                                        <tr>
-                                                                            <td align="center" class="es-m-txt-c" style="padding:0;Margin:0;font-size:0px">
-                                                                                <img src="https://uhcowp.stripocdn.email/content/guids/CABINET_3d0df4c18b0cea2cd3d10f772261e0b3/images/54131617959756485.png" alt style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" width="25" height="25">
-                                                                            </td>
-                                                                        </tr>
-                                                                    </table>
-                                                                </td>
-                                                            </tr>
-                                                        </table>
-                                                    </td>
                                                     <td style="padding:0;Margin:0;width:10px"></td>
                                                     <td class="esdev-mso-td" valign="top" style="padding:0;Margin:0">
                                                         <table cellpadding="0" cellspacing="0" class="es-right" align="right" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;float:right">
@@ -238,7 +188,7 @@
                                                     <td align="center" valign="top" style="padding:0;Margin:0;width:520px">
                                                         <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px">
                                                             <tr>
-                                                                
+
                                                             </tr>
                                                             <tr>
                                                                 <td align="center" style="padding:0;Margin:0">
@@ -319,22 +269,22 @@
                                                                         <tr>
                                                                             <td align="center" valign="top" style="padding:0;Margin:0;padding-right:40px">
                                                                                 <a target="_blank" href="https://www.facebook.com/proderioficial" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#333333;font-size:12px">
-                                                                                    <img title="Facebook" src="https://uhcowp.stripocdn.email/content/assets/img/social-icons/logo-black/facebook-logo-black.png" alt="Fb" width="32" height="32" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic">
+                                                                                    Facebook
                                                                                 </a>
                                                                             </td>
                                                                             <td align="center" valign="top" style="padding:0;Margin:0;padding-right:40px">
                                                                                 <a target="_blank" href="https://www.instagram.com/proderioficial/" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#333333;font-size:12px">
-                                                                                    <img title="Instagram" src="https://uhcowp.stripocdn.email/content/assets/img/social-icons/logo-black/instagram-logo-black.png" alt="Inst" width="32" height="32" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic">
+                                                                                    Instagram
                                                                                 </a>
                                                                             </td>
                                                                             <td align="center" valign="top" style="padding:0;Margin:0;padding-right:40px">
                                                                                 <a target="_blank" href="https://www.youtube.com/channel/UCCWVJG5WJRDAA8e1N3z5VhQ" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#333333;font-size:12px">
-                                                                                    <img title="Youtube" src="https://uhcowp.stripocdn.email/content/assets/img/social-icons/logo-black/youtube-logo-black.png" alt="Yt" width="32" height="32" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic">
+                                                                                    Youtube
                                                                                 </a>
                                                                             </td>
                                                                             <td align="center" valign="top" style="padding:0;Margin:0">
                                                                                 <a target="_blank" href="https://www.linkedin.com/company/proderi/" style="-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:underline;color:#333333;font-size:12px">
-                                                                                    <img title="Linkedin" src="https://uhcowp.stripocdn.email/content/assets/img/social-icons/logo-black/linkedin-logo-black.png" alt="In" width="32" height="32" style="display:block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic">
+                                                                                    Linkedin
                                                                                 </a>
                                                                             </td>
                                                                         </tr>
