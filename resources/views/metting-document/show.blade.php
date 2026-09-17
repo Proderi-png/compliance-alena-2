@@ -53,6 +53,16 @@
                                 {{ $mettingDocument->status->name ?? 'Sin estado' }}</p>
                         </div>
                         <div class="card-actions justify-end mt-4">
+                            {{-- Descarga disponible siempre, aunque falten firmas --}}
+                            <a href="{{ route('metting-documents.download-pdf', $mettingDocument->code) }}"
+                                class="btn btn-outline btn-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                </svg>
+                                {{ $mettingDocument->status_id == 3 ? 'Descargar PDF' : 'Descargar PDF (borrador)' }}
+                            </a>
                             @if ($mettingDocument->status_id == 3)
                                 {{-- Botón para enviar PDF cuando está completada --}}
                                 <form action="{{ route('metting-documents.send-pdf', $mettingDocument->code) }}" method="GET" class="inline">
