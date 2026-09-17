@@ -11,6 +11,7 @@ use Filament\Forms\Components\Section as Card;
 use Illuminate\Support\Facades\Auth;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\Grid;
 
 use App\Models\User;
@@ -37,6 +38,7 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
     public $city;
     public $mobile;
     public $assigned_company;
+    public $can_view_all_actas = false;
 
     public $array = [];
 
@@ -62,6 +64,7 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
             'departament' => $this->departament,
             'workstation' => $this->workstation,
             'mobile' => $this->mobile,
+            'can_view_all_actas' => $this->can_view_all_actas,
         ]);
     }
 
@@ -125,6 +128,13 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
                                     "0" => "Inactivo"
                                 ])
                                 ->default('1')
+                        ]),
+
+                    Grid::make(1)
+                        ->schema([
+                            Toggle::make('can_view_all_actas')
+                                ->label('Ver todas las actas')
+                                ->helperText('Si está activo, el usuario podrá ver las actas de todos los usuarios, no solo las propias.')
                         ]),
 
                 ]),
@@ -232,7 +242,8 @@ class CreateusersLivewire extends Component implements Forms\Contracts\HasForms
             'email' => $this->email,
             'operador' => $this->roles[$this->Rol],
             'password' => $this->password,
-            'status' => $this->status
+            'status' => $this->status,
+            'can_view_all_actas' => (bool) $this->can_view_all_actas,
         ])
             ->createProfile([
                 'workstation' => strtoupper($this->workstation),

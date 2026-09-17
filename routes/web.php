@@ -363,6 +363,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/metting-documents/{code}/resend-pending', [MettingDocumentController::class, 'resendPendingSignatures'])->name('metting-documents.resend-pending');
     // Enviar PDF del acta firmada a todos los participantes
     Route::get('/metting-documents/{code}/send-pdf', [MettingDocumentController::class, 'sendSignedActaPDF'])->name('metting-documents.send-pdf');
+    // Descargar el PDF del acta (disponible aunque falten firmas, se marca como borrador)
+    Route::get('/metting-documents/{code}/download-pdf', [MettingDocumentController::class, 'downloadActaPDF'])->name('metting-documents.download-pdf');
     // Eliminar acta de reunión
     Route::delete('/metting-documents/{code}', [MettingDocumentController::class, 'destroy'])->name('metting-documents.destroy');
     // Ver detalle de acta de reunión

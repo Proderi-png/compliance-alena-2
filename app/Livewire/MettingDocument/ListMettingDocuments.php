@@ -4,8 +4,14 @@ namespace App\Livewire\MettingDocument;
 
 
 use App\Models\MettingDocument\MettingDocument;
+use App\Models\CompaniesModel;
+use App\Models\User;
 
+use Filament\Forms;
 use Filament\Tables;
+use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
+use Illuminate\Support\Carbon;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
@@ -29,6 +35,15 @@ class ListMettingDocuments extends Component implements HasTable, HasForms
 {
     use InteractsWithTable;
     use InteractsWithForms;
+
+    /**
+     * Etiquetas cortas para los estados de firma (metting_document_statuses)
+     */
+    private const STATUS_LABELS = [
+        1 => 'Sin firmas',
+        2 => 'Firmas parciales',
+        3 => 'Completada',
+    ];
 
     /**
      * Eliminar acta de reunión
@@ -69,8 +84,88 @@ class ListMettingDocuments extends Component implements HasTable, HasForms
             Tables\Columns\TextColumn::make('name')->label('Nombre acta')->sortable()->searchable(),
             Tables\Columns\TextColumn::make('code')->label('Código')->sortable()->searchable(),
             Tables\Columns\TextColumn::make('company.name')->label('Cliente')->sortable()->searchable(),
+            Tables\Columns\TextColumn::make('user.full_name')
+                ->label('Organizador')
+                ->visible(fn (): bool => (bool) Auth::user()->can_view_all_actas),
+            Tables\Columns\TextColumn::make('date')->label('Fecha reunión')->date('d/m/Y')->sortable(),
+            Tables\Columns\TextColumn::make('status_id')
+                ->label('Estado')
+                ->badge()
+                ->sortable()
+                ->formatStateUsing(fn ($state): string => self::STATUS_LABELS[$state] ?? 'Sin estado')
+                ->color(fn ($state): string => match ((int) $state) {
+                    2 => 'warning',
+                    3 => 'success',
+                    default => 'gray',
+                }),
             Tables\Columns\TagsColumn::make('assistants.fullname')->label('Asistentes')->searchable(),
-            // Tables\Columns\TextColumn::make('status.name')->label('Estado')->searchable(),
+        ];
+    }
+
+    protected function getTableFilters(): array
+    {
+        return [
+            SelectFilter::make('status_id')
+                ->label('Estado de firmas')
+                ->multiple()
+                ->options(self::STATUS_LABELS),
+            SelectFilter::make('company_id')
+                ->label('Cliente')
+                ->multiple()
+                ->searchable()
+                // Solo clientes que tienen actas visibles para el usuario actual
+                ->options(fn (): array => CompaniesModel::query()
+                    ->whereIn('id', $this->getTableQuery()->reorder()->select('company_id'))
+                    ->orderBy('name')
+                    ->pluck('name', 'id')
+                    ->all()),
+            // Solo tiene sentido para quien ve todas las actas; los demás solo ven las propias
+            SelectFilter::make('user_id')
+                ->label('Organizador')
+                ->multiple()
+                ->searchable()
+                ->options(fn (): array => User::query()
+                    ->whereIn('id', $this->getTableQuery()->reorder()->select('user_id'))
+                    ->orderBy('name')
+                    ->orderBy('lastname')
+                    ->get(['id', 'name', 'lastname'])
+                    ->mapWithKeys(fn (User $user): array => [$user->id => $user->full_name])
+                    ->all())
+                ->visible(fn (): bool => (bool) Auth::user()->can_view_all_actas),
+            Filter::make('date')
+                ->form([
+                    Forms\Components\DatePicker::make('date_from')->label('Reunión desde'),
+                    Forms\Components\DatePicker::make('date_until')->label('Reunión hasta'),
+                ])
+                ->query(function (Builder $query, array $data): Builder {
+                    return $query
+                        ->when(
+                            $data['date_from'],
+                            fn (Builder $query, $date): Builder => $query->whereDate('date', '>=', $date),
+                        )
+                        ->when(
+                            $data['date_until'],
+                            fn (Builder $query, $date): Builder => $query->whereDate('date', '<=', $date),
+                        );
+                })
+                ->indicateUsing(function (array $data): array {
+                    $indicators = [];
+
+                    if ($data['date_from'] ?? null) {
+                        $indicators[] = 'Reunión desde ' . Carbon::parse($data['date_from'])->format('d/m/Y');
+                    }
+                    if ($data['date_until'] ?? null) {
+                        $indicators[] = 'Reunión hasta ' . Carbon::parse($data['date_until'])->format('d/m/Y');
+                    }
+
+                    return $indicators;
+                }),
+            SelectFilter::make('modality')
+                ->label('Modalidad')
+                ->options([
+                    'virtual'    => 'Virtual',
+                    'presencial' => 'Presencial',
+                ]),
         ];
     }
 

@@ -4,6 +4,7 @@ namespace App\Models\MettingDocument;
 
 use App\Models\CompaniesModel;
 use App\Models\Company;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use App\Models\MettingDocument\Assistant;
@@ -50,6 +51,15 @@ class MettingDocument extends Model
         return $this->belongsTo(CompaniesModel::class);
     }
 
+
+    /**
+     * Obtener el usuario organizador (quien creó el acta)
+     * Relacion uno a muchos (inversa)
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 
     /**
      * Obtener los asistentes de una acta de reunion

@@ -642,6 +642,42 @@ class MettingDocumentController extends Controller
     }
 
     /**
+     * Descargar el PDF del acta, esté o no completamente firmada.
+     * Si faltan firmas, el PDF se marca como borrador.
+     */
+    public function downloadActaPDF($code)
+    {
+        $mettingDocument = MettingDocument::with(['assistants', 'company', 'status'])->where('code', $code)->first();
+
+        if (!$mettingDocument) {
+            return redirect()->back()->with('error', 'Acta de reunión no encontrada.');
+        }
+
+        // Solo el dueño del acta o quien tenga habilitado ver todas las actas
+        $user = auth()->user();
+        if (!$user->can_view_all_actas && $mettingDocument->user_id !== $user->id) {
+            abort(403, 'No tiene permiso para descargar esta acta.');
+        }
+
+        try {
+            $pdf = Pdf::loadView('pdf.metting-document-signed', [
+                'mettingDocument' => $mettingDocument,
+                'isAcoficum' => $user->hasRole('acoficum'),
+            ]);
+            $pdf->setPaper('a4', 'portrait');
+
+            $fileName = $mettingDocument->status_id == 3
+                ? 'acta_' . $mettingDocument->code . '.pdf'
+                : 'acta_' . $mettingDocument->code . '_borrador.pdf';
+
+            return $pdf->download($fileName);
+
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('error', 'Error al generar el PDF: ' . $th->getMessage());
+        }
+    }
+
+    /**
      * Eliminar acta de reunión y todas sus relaciones
      */
     public function destroy($code)

@@ -268,6 +268,17 @@
             font-weight: bold;
             margin: 8px 0;
         }
+
+        .draft-badge {
+            background-color: #f59e0b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 9pt;
+            font-weight: bold;
+            margin: 8px 0;
+        }
     </style>
 </head>
 <body>
@@ -321,6 +332,16 @@
     @if($mettingDocument->status_id == 3)
     <div class="completion-badge">
         ✓ ACTA COMPLETADA - TODAS LAS FIRMAS RECOPILADAS
+    </div>
+    @else
+    @php
+        $totalAssistantsBadge = $mettingDocument->assistants->count();
+        $signedCountBadge = $mettingDocument->assistants
+            ->filter(fn($a) => $a->pivot->approved === 1)
+            ->count();
+    @endphp
+    <div class="draft-badge">
+        BORRADOR - PENDIENTE DE FIRMAS ({{ $signedCountBadge }} de {{ $totalAssistantsBadge }})
     </div>
     @endif
 
