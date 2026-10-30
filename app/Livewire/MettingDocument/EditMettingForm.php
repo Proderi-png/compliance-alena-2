@@ -250,8 +250,8 @@ class EditMettingForm extends Component implements Forms\Contracts\HasForms
         $this->record->refresh();
 
         $fromEmail = auth()->user()->hasRole('acoficum')
-            ? 'notificacion@acoficum.org'
-            : 'notificacion@proderi.com';
+            ? 'notificacion@notificaciones.acoficum.org'
+            : 'noreply@notificaciones.compliance.proderi.com';
 
         // Enviar correo a cada asistente
         foreach ($this->record->assistants as $assistant) {

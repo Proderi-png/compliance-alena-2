@@ -214,7 +214,7 @@ return [
             'to' => 'directorti@proderi.com',
 
             'from' => [
-                'address' => env('MAIL_FROM_ADDRESS', 'no-reply@proderi.com'),
+                'address' => env('MAIL_FROM_ADDRESS', 'noreply@notificaciones.compliance.proderi.com'),
                 'name' => env('MAIL_FROM_NAME', 'Notificaciones'),
             ],
         ],
