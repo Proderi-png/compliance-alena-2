@@ -421,6 +421,10 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                             return $get('concepto') == "Desfavorable";
                         }),
 
+                    textarea::make('intensified_reason')
+                        ->label('Motivo del paso a Debida Diligencia Intensificada (opcional)')
+                        ->visible(fn(Get $get) => $get('status') === 'Intensificada'),
+
                     //cancelacion
                     textarea::make('comments')
                         ->label('motivo de cancelación')
@@ -512,6 +516,10 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         })
                         ->required(),
 
+                    textarea::make('intensified_reason')
+                        ->label('Motivo del paso a Debida Diligencia Intensificada (opcional)')
+                        ->visible(fn(Get $get) => $get('status') === 'Intensificada'),
+
                     //cancelacion
                     textarea::make('comments')
                         ->label('motivo de cancelación')
@@ -593,7 +601,9 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                 } elseif ($data['status'] == "Intensificada") {
                     $record->update([
                         'status'                       => 'Intensificada',
-                        'operador_to_customer_comment' => $data['comments']
+                        'operador_to_customer_comment' => $data['comments'],
+                        'intensified_at'               => $record->intensified_at ?? now(),
+                        'intensified_reason'           => $data['intensified_reason'] ?? $record->intensified_reason,
                     ]);
                     $this->dispatch('alert', [
                         'title'=> 'Gracias!',
@@ -670,7 +680,9 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                 } elseif ($data['status'] == "Intensificada") {
                     $record->update([
                         'status'                       => 'Intensificada',
-                        'operador_to_customer_comment' => $data['comments']
+                        'operador_to_customer_comment' => $data['comments'],
+                        'intensified_at'               => $record->intensified_at ?? now(),
+                        'intensified_reason'           => $data['intensified_reason'] ?? $record->intensified_reason,
                     ]);
                     $this->dispatch('alert', [
                         'title'=> 'Gracias!',

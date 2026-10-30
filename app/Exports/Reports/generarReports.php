@@ -60,6 +60,8 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
                 "Cargo de la persona de contacto",
                 "Correo de la persona de contacto",
                 "Estado",
+                "Fecha paso a DDI",
+                "Motivo paso a DDI",
                 "Comentario del Operador",
                 "Observación",
             ];
@@ -89,6 +91,8 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
             "Cargo de la persona de contacto",
             "Correo de la persona de contacto",
             "Estado",
+            "Fecha paso a DDI",
+            "Motivo paso a DDI",
             "Comentario del Operador",
             "Observación",
         ];
@@ -96,7 +100,7 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
 
     public function styles(Worksheet $sheet)
     {
-        $colum = $this->isClientAdmin ? 'V' : 'Y';
+        $colum = $this->isClientAdmin ? 'X' : 'AA';
         $sheet->getStyle('A1:' . $colum . '1')->applyFromArray([
             'font' => [
                 'bold' => true
@@ -147,6 +151,8 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
                 $row->contact_person_position,
                 $row->contact_person_email,
                 $row->status,
+                $row->intensified_at ?? '',
+                $row->intensified_reason ?? '',
                 $row->operador_to_customer_comment ?? '',
                 $row->observacion ?? '',
             ];
@@ -176,6 +182,8 @@ class generarReports implements FromCollection, WithCustomStartCell, WithHeading
             $row->contact_person_position,
             $row->contact_person_email,
             $row->status,
+            $row->intensified_at ?? '',
+            $row->intensified_reason ?? '',
             $row->operador_to_customer_comment ?? '',
             $row->observacion ?? '',
         ];

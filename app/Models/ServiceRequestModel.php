@@ -61,6 +61,8 @@ class ServiceRequestModel extends Model
         'contact_person_email',
         'num_consult',
         'is_pep',
+        'intensified_at',
+        'intensified_reason',
         'observacion',
         'ai_response',
         'ai_response_status',
@@ -79,6 +81,7 @@ class ServiceRequestModel extends Model
         'formats' => 'array',
         'members' => 'array',
         'ai_response' => 'array',
+        'intensified_at' => 'datetime',
     ];
 
 

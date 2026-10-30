@@ -38,6 +38,24 @@
                 @endforeach
             </select>
         </div>
+        <div class="" >
+            <label for="is_pep" class="block text-sm font-medium text-gray-700">¿Es PEP?</label>
+            <select id="is_pep" wire:model="filters.is_pep"
+                class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                <option value="" selected>Seleccionar</option>
+                <option value="Sí">Sí</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+        <div class="" >
+            <label for="ddi" class="block text-sm font-medium text-gray-700">Pasó a DDI</label>
+            <select id="ddi" wire:model="filters.ddi"
+                class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                <option value="" selected>Seleccionar</option>
+                <option value="Sí">Sí</option>
+                <option value="No">No</option>
+            </select>
+        </div>
         @if(Auth::user()->operador != 1)
             <div class="" >
                 <label for="Concepto" class="block text-sm font-medium text-gray-700">empresa</label>
@@ -85,6 +103,7 @@
                 <th>estado</th>
                 <th>concepto</th>
                 <th>¿Es PEP?</th>
+                <th>Fecha DDI</th>
                 <th>creado</th>
               </tr>
             </thead>
@@ -102,12 +121,13 @@
                             <td><span class="badge">{{$item->status}}</span></td>
                             <td>{{$item->result}}</td>
                             <td><span class="badge">{{$item->is_pep ?? '-'}}</span></td>
+                            <td>{{$item->intensified_at ? \Carbon\Carbon::parse($item->intensified_at)->format('d/m/y h:i A') : '-'}}</td>
                             <td>{{\Carbon\Carbon::parse($item->created_at)->format('d/m/y h:i:s A')}}</td>
                         </tr>
                     @endforeach
                 @else
                 <tr class="hover:bg-base-100">
-                    <td colspan="9" class="text-center">Sin registros</td>
+                    <td colspan="10" class="text-center">Sin registros</td>
 
                 </tr>
                 @endif

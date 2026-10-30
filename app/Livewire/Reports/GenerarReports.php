@@ -42,6 +42,8 @@ class GenerarReports extends Component
         'result'                => '',
         'operador'              => '',
         'status'                => '',
+        'is_pep'                => '',
+        'ddi'                   => '',
         'user_id'               => ''
     ];
 

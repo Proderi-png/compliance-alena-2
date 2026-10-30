@@ -368,7 +368,9 @@ class ServiceRequests
             })
             ->when($filters['payment_supplier'] ?? null, function ($query, $payment_supplier) {
                 $query->where('service_requests.status_payment_supplier', $payment_supplier);
-            })->get();
+            })
+            ->tap(fn ($query) => self::applyPepAndDdiFilters($query, $filters))
+            ->get();
     }
 
     public static function paginatereports($filters, $paginate = 20)
@@ -443,6 +445,24 @@ class ServiceRequests
                     $query->where('companies.id', $companies);
                 }
             })
+            ->tap(fn ($query) => self::applyPepAndDdiFilters($query, $filters))
             ->paginate($paginate);
+    }
+
+    private static function applyPepAndDdiFilters($query, $filters): void
+    {
+        $isPep = $filters['is_pep'] ?? null;
+        if ($isPep === 'Sí') {
+            $query->where('service_requests.is_pep', 'Sí');
+        } elseif ($isPep === 'No') {
+            $query->where(fn ($q) => $q->where('service_requests.is_pep', 'No')->orWhereNull('service_requests.is_pep'));
+        }
+
+        $ddi = $filters['ddi'] ?? null;
+        if ($ddi === 'Sí') {
+            $query->whereNotNull('service_requests.intensified_at');
+        } elseif ($ddi === 'No') {
+            $query->whereNull('service_requests.intensified_at');
+        }
     }
 }
