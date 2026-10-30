@@ -27,6 +27,14 @@
                     <br>
                     {{$item->operador_to_customer_comment}}
                     <br />
+                    @if($item->status === 'Intensificada' && $item->ddi_requested_docs)
+                    <strong>Documentos adicionales solicitados: </strong>
+                    <br>
+                    {{$item->ddi_requested_docs}}
+                    <br />
+                    Puede adjuntarlos desde la plataforma, en la opción "Adjuntar documentos adicionales" de su solicitud.
+                    <br />
+                    @endif
                     <strong>Información adicional:</strong>
                     <br />
                 </p>

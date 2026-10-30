@@ -145,6 +145,7 @@
                     'payment_slip_file' => 'Volante de pago',
                     'vixor_file' => 'Archivo Vixor',
                     'other_file' => 'Otro archivo',
+                    'ddi_additional_files' => 'Documento adicional (DDI)',
                 ];
             @endphp
             @if ($record->formats)

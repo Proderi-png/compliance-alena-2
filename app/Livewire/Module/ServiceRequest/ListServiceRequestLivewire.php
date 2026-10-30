@@ -23,6 +23,10 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use App\Models\ServiceRequestModel as ServiceRequest;
 use App\Models\User;
+use App\Services\ServiceRequests;
+use App\Mail\Operador\NotificationDdiDocumentsMail;
+use Filament\Notifications\Notification;
+use Illuminate\Support\Facades\Mail;
 use Filament\Tables\Actions\Action;
 
 use Filament\Tables\Table;
@@ -209,6 +213,62 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                         ->color('primary')
                         ->url(fn($record): string => route('ope.service-request.edit', $record->id))
                         ->hidden(fn($record): bool => !in_array($record->status, ['Pendiente', 'Rechazada'])),
+                    Action::make('ddiAdditionalDocs')
+                        ->label('Adjuntar documentos adicionales')
+                        ->icon('heroicon-o-paper-clip')
+                        ->color('warning')
+                        ->hidden(fn($record): bool => $record->status !== 'Intensificada'
+                            || blank($record->ddi_requested_docs)
+                            || $record->ddi_docs_uploaded_at !== null)
+                        ->modalHeading('Adjuntar documentos adicionales')
+                        ->modalDescription(fn($record): string => 'Documentos solicitados: ' . $record->ddi_requested_docs)
+                        ->form([
+                            Forms\Components\FileUpload::make('files')
+                                ->label('Documentos')
+                                ->helperText('Formatos: PDF, Word, Excel, PowerPoint (máx. 20MB cada uno). Solo se puede adjuntar una vez.')
+                                ->disk('local')
+                                ->visibility('public')
+                                ->directory('due_diligences')
+                                ->multiple()
+                                ->required()
+                                ->maxSize(20000)
+                                ->acceptedFileTypes(['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation']),
+                        ])
+                        ->action(function ($record, array $data) {
+                            $record->refresh();
+                            if ($record->status !== 'Intensificada' || blank($record->ddi_requested_docs) || $record->ddi_docs_uploaded_at !== null) {
+                                return;
+                            }
+
+                            $folderPath = 'CONSULTORES/' . $record->user->company->name . '/' . date('Y') . '/' . date('m') . '/' . $record->name_of_the_evaluated . '/Formatos';
+                            try {
+                                $links = ServiceRequests::uploadFile(array_values($data['files']), $folderPath);
+                            } catch (\Throwable $e) {
+                                \Log::error('Error subiendo documentos adicionales DDI', ['id' => $record->id, 'error' => $e->getMessage()]);
+                                Notification::make()->title('No se pudieron subir los documentos. Intente de nuevo.')->danger()->send();
+                                return;
+                            }
+
+                            $paths = array_values(array_filter((array) $links, 'is_string'));
+                            if (empty($paths)) {
+                                Notification::make()->title('No se pudieron guardar los documentos. Intente de nuevo.')->danger()->send();
+                                return;
+                            }
+
+                            $formats = is_array($record->formats) ? $record->formats : [];
+                            $formats['ddi_additional_files'] = $paths;
+
+                            $record->update([
+                                'formats'              => $formats,
+                                'ddi_docs_uploaded_at' => now(),
+                            ]);
+
+                            if ($record->userOperator?->email) {
+                                Mail::queue(new NotificationDdiDocumentsMail($record));
+                            }
+
+                            Notification::make()->title('Documentos adjuntados correctamente')->success()->send();
+                        }),
                     Action::make('cancel')
                         ->label('cancelar')
                         ->requiresConfirmation()

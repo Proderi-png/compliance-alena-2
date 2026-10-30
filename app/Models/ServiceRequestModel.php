@@ -63,6 +63,8 @@ class ServiceRequestModel extends Model
         'is_pep',
         'intensified_at',
         'intensified_reason',
+        'ddi_requested_docs',
+        'ddi_docs_uploaded_at',
         'observacion',
         'ai_response',
         'ai_response_status',
@@ -82,6 +84,7 @@ class ServiceRequestModel extends Model
         'members' => 'array',
         'ai_response' => 'array',
         'intensified_at' => 'datetime',
+        'ddi_docs_uploaded_at' => 'datetime',
     ];
 
 

@@ -425,6 +425,11 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         ->label('Motivo del paso a Debida Diligencia Intensificada (opcional)')
                         ->visible(fn(Get $get) => $get('status') === 'Intensificada'),
 
+                    textarea::make('ddi_requested_docs')
+                        ->label('Documentos adicionales que se solicitan al cliente (opcional)')
+                        ->helperText('El cliente verá este texto y podrá adjuntar los documentos una sola vez.')
+                        ->visible(fn(Get $get) => $get('status') === 'Intensificada'),
+
                     //cancelacion
                     textarea::make('comments')
                         ->label('motivo de cancelación')
@@ -520,6 +525,11 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         ->label('Motivo del paso a Debida Diligencia Intensificada (opcional)')
                         ->visible(fn(Get $get) => $get('status') === 'Intensificada'),
 
+                    textarea::make('ddi_requested_docs')
+                        ->label('Documentos adicionales que se solicitan al cliente (opcional)')
+                        ->helperText('El cliente verá este texto y podrá adjuntar los documentos una sola vez.')
+                        ->visible(fn(Get $get) => $get('status') === 'Intensificada'),
+
                     //cancelacion
                     textarea::make('comments')
                         ->label('motivo de cancelación')
@@ -604,6 +614,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         'operador_to_customer_comment' => $data['comments'],
                         'intensified_at'               => $record->intensified_at ?? now(),
                         'intensified_reason'           => $data['intensified_reason'] ?? $record->intensified_reason,
+                        'ddi_requested_docs'           => $data['ddi_requested_docs'] ?? $record->ddi_requested_docs,
                     ]);
                     $this->dispatch('alert', [
                         'title'=> 'Gracias!',
@@ -683,6 +694,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         'operador_to_customer_comment' => $data['comments'],
                         'intensified_at'               => $record->intensified_at ?? now(),
                         'intensified_reason'           => $data['intensified_reason'] ?? $record->intensified_reason,
+                        'ddi_requested_docs'           => $data['ddi_requested_docs'] ?? $record->ddi_requested_docs,
                     ]);
                     $this->dispatch('alert', [
                         'title'=> 'Gracias!',
