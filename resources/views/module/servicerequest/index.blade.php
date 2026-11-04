@@ -25,7 +25,14 @@
                         </div>
                     </div>
 
-                    {{-- Botón de acción --}}
+                    {{-- Botones de acción --}}
+                    <div class="flex flex-wrap items-center gap-3">
+                        <x-button-href
+                            class="btn btn-lg btn-outline gap-2 font-bold"
+                            :href="route('help.guide.index')">
+                            <x-heroicon-o-question-mark-circle class="h-6 w-6" />
+                            Ver instructivo
+                        </x-button-href>
                     @cannot('audit.request')
                         <x-button-href
                             class="btn btn-lg btn-accent shadow-lg hover:shadow-xl transition-all duration-300 gap-2 font-bold"
@@ -34,6 +41,7 @@
                             Nueva Solicitud
                         </x-button-href>
                     @endcannot
+                    </div>
                 </div>
             </div>
         </div>

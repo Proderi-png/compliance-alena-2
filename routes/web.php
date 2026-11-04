@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Admin\CounterpartyTypesController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HelpController;
 use App\Http\Controllers\MettingDocument\MettingDocumentController;
 use App\Http\Controllers\ReportsController;
 use App\Http\Controllers\User\ProfileController;
@@ -162,6 +163,23 @@ Route::get('/operaciones/service-request/download-concept/{base64}', [ServiceReq
 Route::get('/operations/service-request/send-comments/{base64}', [ServiceRequestController::class, 'sendComments'])->name('ope.service-request.send-comments');
 Route::get('/documents/formats/{base64}', [ServiceRequestController::class, 'getformats'])->name('ope.documents.formats');
 Route::get('/documents/supplers/{base64}', [ServiceRequestController::class, 'getformats'])->name('ope.documents.supplier');
+
+/*
+|--------------------------------------------------------------------------
+| MÓDULO: AYUDA (Instructivo para clientes)
+|--------------------------------------------------------------------------
+| Video para usar la plataforma en Debidas Diligencias.
+| Mismos permisos que el módulo de solicitudes de servicio.
+|
+| Funcionalidades:
+| - Página con el reproductor del video
+| - Archivo servido solo con sesión iniciada
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'check.permissions:service.requests,audit.request,Oficial de Cumplimiento,admin'])->group(function () {
+    Route::get('/ayuda/instructivo', [HelpController::class, 'index'])->name('help.guide.index');
+    Route::get('/ayuda/instructivo/video', [HelpController::class, 'video'])->name('help.guide.video');
+});
 
 /*
 |--------------------------------------------------------------------------
