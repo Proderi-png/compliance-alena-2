@@ -77,10 +77,10 @@ Cada bloque termina en **un commit corto** (idealmente menos de 20 archivos). Al
 
 ## Bloque 6: correos
 
-- [ ] `TicketNotificationService` y correo genérico en cola.
-- [ ] Vista de correo.
-- [ ] 9 avisos: creado, nuevo sin asignar, asignado, cambio de estado, respuesta, resuelto, reabierto, cerrado, recordatorio.
-- [ ] Pruebas: destinatarios, sin notas internas, un fallo no rompe el flujo.
+- [x] `TicketNotificationService` y correo genérico en cola.
+- [x] Vista de correo.
+- [x] 9 avisos: creado, nuevo sin asignar, asignado, cambio de estado, respuesta, resuelto, reabierto, cerrado, recordatorio (más resúmenes de escalamiento, pendientes, huérfanos y exceso de reaperturas para el equipo).
+- [x] Pruebas: destinatarios, sin notas internas, un fallo no rompe el flujo (27 pruebas nuevas).
 - Commit: `feat(soporte): notificaciones por correo`
 
 ## Bloque 7: tareas programadas
