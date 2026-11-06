@@ -61,9 +61,10 @@ Cada bloque termina en **un commit corto** (idealmente menos de 20 archivos). Al
 
 ## Bloque 4: servicio de tickets
 
-- [ ] `TicketService`: crear (valida campos de la categoría y ticket relacionado), responder (reapertura automática en la ventana), calificar.
-- [ ] Autorización repetida con la fila bloqueada y notificaciones tras el commit.
-- [ ] Pruebas, incluida ventana vencida y falla de correo.
+- [x] `TicketService`: crear (valida campos de la categoría y ticket relacionado), responder (reapertura automática en la ventana), calificar.
+- [x] Autorización repetida con la fila bloqueada y notificaciones tras el commit (`NotifiesAfterCommit`).
+- [x] Pruebas, incluida ventana vencida y falla de correo (112 pruebas nuevas; 218 en total, verdes en SQLite y MySQL de Herd).
+- Se adelantaron dos piezas mínimas que este bloque necesita: esqueleto de `TicketNotificationService` (lo implementa el bloque 6) y `TicketWorkflowService::applyReopen` (el bloque 5 agrega el resto de la clase).
 - Commit: `feat(soporte): servicio de creación, respuesta y calificación de tickets`
 
 ## Bloque 5: asignación y flujo de estados
