@@ -73,7 +73,11 @@ class AddCommentServiceRequestLivewire extends Component implements HasForms
                     'application/vnd.ms-powerpoint', // .ppt
                     'application/vnd.openxmlformats-officedocument.presentationml.presentation', // .pptx
                     'application/zip', // .zip
-                    'application/x-rar-compressed' // .rar
+                    'application/x-rar-compressed', // .rar
+                    'application/x-zip-compressed',
+                    'application/vnd.rar',
+                    'image/jpeg',
+                    'image/png'
                 ])
 
                 ->visible(function($record){

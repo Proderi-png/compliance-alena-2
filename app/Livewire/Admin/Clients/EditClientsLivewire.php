@@ -250,7 +250,13 @@ class EditClientsLivewire extends Component implements Forms\Contracts\HasForms
                                 'application/vnd.ms-excel',
                                 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
                                 'application/vnd.ms-powerpoint',
-                                'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+                                'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+                                'image/jpeg',
+                                'image/png',
+                                'application/zip',
+                                'application/x-zip-compressed',
+                                'application/x-rar-compressed',
+                                'application/vnd.rar'
                             ])
                             ->afterStateUpdated(function ($state, callable $set) {
                                 $existingFiles = $this->companies->formats;
