@@ -62,6 +62,9 @@
         <!-- Toast Notifications Component -->
         <x-toast-notification />
 
+        {{-- Contenedor de notificaciones de Filament (Notification::make()->send()) --}}
+        @livewire('notifications')
+
         @filamentScripts
         @livewireScripts
 

@@ -11,6 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        then: function () {
+            // Módulo de soporte (tickets): rutas propias, con el grupo "web" (sesión, CSRF).
+            \Illuminate\Support\Facades\Route::middleware('web')->group(base_path('routes/support.php'));
+        },
     )
     ->withCommands([
         __DIR__.'/../app/Console/Commands',
