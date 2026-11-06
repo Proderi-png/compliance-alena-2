@@ -37,10 +37,10 @@ Cada bloque termina en **un commit corto** (idealmente menos de 20 archivos). Al
 
 ## Bloque 1: base de datos y modelos
 
-- [ ] Migración con 8 tablas: tickets, mensajes, adjuntos, eventos, categorías, ajustes, control de atención, respuestas rápidas.
-- [ ] Enums: estado, prioridad, motivo de cierre, permisos.
-- [ ] Modelos: Ticket, Category, Message, Attachment, Event, AttentionLog, CannedResponse, Setting (con valores por defecto).
-- [ ] Probar migración en SQLite y en MySQL de Herd.
+- [x] Migración con 8 tablas: tickets, mensajes, adjuntos, eventos, categorías, ajustes, control de atención, respuestas rápidas.
+- [x] Enums: estado, prioridad, motivo de cierre, permisos.
+- [x] Modelos: Ticket, Category, Message, Attachment, Event, AttentionLog, CannedResponse, Setting (con valores por defecto).
+- [x] Probar migración en SQLite y en MySQL de Herd (21 pruebas; en MySQL también rollback y re-aplicación limpia).
 - Commit: `feat(soporte): tablas, enums y modelos del módulo de tickets`
 
 ## Bloque 2: política de acceso y permisos
