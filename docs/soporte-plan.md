@@ -69,10 +69,10 @@ Cada bloque termina en **un commit corto** (idealmente menos de 20 archivos). Al
 
 ## Bloque 5: asignación y flujo de estados
 
-- [ ] `TicketAssignmentService`: asignarse (atómico), reasignar, liberar huérfanos.
-- [ ] `TicketWorkflowService`: cambiar estado y prioridad, resolver, cierre manual, reabrir, cierre por tiempo.
-- [ ] Fila en `support_attention_log` al resolver.
-- [ ] Pruebas: asignación concurrente, transiciones inválidas, cierre idempotente.
+- [x] `TicketAssignmentService`: asignarse (atómico), reasignar, liberar huérfanos.
+- [x] `TicketWorkflowService`: cambiar estado y prioridad, resolver, cierre manual, reabrir, cierre por tiempo.
+- [x] Fila en `support_attention_log` al resolver.
+- [x] Pruebas: asignación concurrente, transiciones inválidas, cierre idempotente (175 pruebas nuevas, 89 de ellas adversariales escritas solo desde la especificación; 393 en total, verdes en SQLite y MySQL de Herd).
 - Commit: `feat(soporte): asignación y flujo de estados de tickets`
 
 ## Bloque 6: correos
