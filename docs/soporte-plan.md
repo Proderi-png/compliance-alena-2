@@ -53,10 +53,10 @@ Cada bloque termina en **un commit corto** (idealmente menos de 20 archivos). Al
 
 ## Bloque 3: servicios de apoyo
 
-- [ ] `TicketSlaService` (horas hábiles).
-- [ ] `TicketEventRecorder` (bitácora).
-- [ ] `TicketAttachmentService` (extensión, MIME real, tamaño, cantidad, nombre aleatorio, limpieza de huérfanos).
-- [ ] Pruebas: fines de semana, fuera de horario, archivos `.php`/`.exe`/doble extensión/MIME falso.
+- [x] `TicketSlaService` (horas hábiles).
+- [x] `TicketEventRecorder` (bitácora).
+- [x] `TicketAttachmentService` (extensión, MIME real, tamaño, cantidad, nombre aleatorio, limpieza de huérfanos).
+- [x] Pruebas: fines de semana, fuera de horario, archivos `.php`/`.exe`/doble extensión/MIME falso (64 pruebas nuevas; 106 en total, verdes en SQLite y MySQL de Herd).
 - Commit: `feat(soporte): servicios de SLA, bitácora y adjuntos`
 
 ## Bloque 4: servicio de tickets
