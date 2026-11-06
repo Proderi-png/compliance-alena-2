@@ -45,10 +45,10 @@ Cada bloque termina en **un commit corto** (idealmente menos de 20 archivos). Al
 
 ## Bloque 2: política de acceso y permisos
 
-- [ ] `TicketPolicy` (ver, responder, notas internas, asignarse, reasignar, trabajar, cerrar, reabrir, calificar, adjuntos).
-- [ ] `SupportServiceProvider` y registro en `bootstrap/providers.php`.
-- [ ] `SupportSeeder`: 4 permisos y 6 categorías con campos adicionales.
-- [ ] Pruebas de la política (cliente ajeno, agente que es solicitante, supervisor).
+- [x] `TicketPolicy` (ver, responder, notas internas, asignarse, reasignar, trabajar, cerrar, reabrir, calificar, adjuntos).
+- [x] `SupportServiceProvider` y registro en `bootstrap/providers.php`.
+- [x] `SupportSeeder`: 4 permisos y 6 categorías con campos adicionales (idempotente; no asigna permisos a ningún rol).
+- [x] Pruebas de la política (cliente ajeno, agente que es solicitante, supervisor, permiso por rol) y del seeder: 21 pruebas nuevas, verdes en SQLite y MySQL de Herd.
 - Commit: `feat(soporte): política de acceso, permisos y datos iniciales`
 
 ## Bloque 3: servicios de apoyo
