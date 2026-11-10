@@ -193,4 +193,29 @@
         </div>
     @endif
 
+    @if ($record->status === 'Intensificada' && ($record->operador_to_customer_comment || $record->intensified_reason))
+        <div class="card bg-base-100 shadow-md">
+            <div class="card-body p-4">
+                <h4 class="card-title text-base flex items-center gap-2 mb-3">
+                    <x-heroicon-o-exclamation-triangle class="h-4 w-4 text-warning" />
+                    Observación de Debida Diligencia Intensificada
+                </h4>
+
+                @if ($record->operador_to_customer_comment)
+                    <div class="border-t border-base-300 pt-3">
+                        <span class="text-xs text-base-content/60 uppercase font-semibold">Comentario</span>
+                        <p class="text-sm leading-relaxed whitespace-pre-line mt-1">{{ $record->operador_to_customer_comment }}</p>
+                    </div>
+                @endif
+
+                @if ($record->intensified_reason)
+                    <div class="border-t border-base-300 pt-3 mt-3">
+                        <span class="text-xs text-base-content/60 uppercase font-semibold">Motivo de la intensificación</span>
+                        <p class="text-sm leading-relaxed whitespace-pre-line mt-1">{{ $record->intensified_reason }}</p>
+                    </div>
+                @endif
+            </div>
+        </div>
+    @endif
+
 </div>
