@@ -193,7 +193,7 @@
         </div>
     @endif
 
-    @if ($record->status === 'Intensificada' && ($record->operador_to_customer_comment || $record->intensified_reason))
+    @if ($record->status === 'Intensificada' && ($record->operador_to_customer_comment || $record->intensified_reason || $record->ddi_requested_docs))
         <div class="card bg-base-100 shadow-md">
             <div class="card-body p-4">
                 <h4 class="card-title text-base flex items-center gap-2 mb-3">
@@ -212,6 +212,13 @@
                     <div class="border-t border-base-300 pt-3 mt-3">
                         <span class="text-xs text-base-content/60 uppercase font-semibold">Motivo de la intensificación</span>
                         <p class="text-sm leading-relaxed whitespace-pre-line mt-1">{{ $record->intensified_reason }}</p>
+                    </div>
+                @endif
+
+                @if ($record->ddi_requested_docs)
+                    <div class="border-t border-base-300 pt-3 mt-3">
+                        <span class="text-xs text-base-content/60 uppercase font-semibold">Documentos adicionales solicitados</span>
+                        <p class="text-sm leading-relaxed whitespace-pre-line mt-1">{{ $record->ddi_requested_docs }}</p>
                     </div>
                 @endif
             </div>
