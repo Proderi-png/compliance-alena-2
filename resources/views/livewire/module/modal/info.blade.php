@@ -201,7 +201,7 @@
                     Observación de Debida Diligencia Intensificada
                 </h4>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-2">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
                 @if ($record->operador_to_customer_comment)
                     <div class="border-t border-base-300 pt-2">
                         <span class="text-xs text-base-content/60 uppercase font-semibold">Comentario</span>
@@ -216,12 +216,12 @@
                     </div>
                 @endif
 
-                @if ($record->ddi_requested_docs)
+                {{-- @if ($record->ddi_requested_docs)
                     <div class="border-t border-base-300 pt-2">
                         <span class="text-xs text-base-content/60 uppercase font-semibold">Documentos adicionales solicitados</span>
                         <p class="text-xs leading-relaxed whitespace-pre-line mt-1">{{ $record->ddi_requested_docs }}</p>
                     </div>
-                @endif
+                @endif --}}
                 </div>
             </div>
         </div>
