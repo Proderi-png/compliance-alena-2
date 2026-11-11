@@ -135,8 +135,8 @@ Cada bloque termina en **un commit corto** (idealmente menos de 20 archivos). Al
 
 ## Bloque 14: panel del agente
 
-- [ ] Tarjetas y listas cortas con componentes de Filament.
-- [ ] Alcance: agente (suyos y sin asignar), supervisor (global).
+- [x] Tarjetas y listas cortas con componentes de Filament.
+- [x] Alcance: agente (suyos y sin asignar), supervisor (global).
 - Commit: `feat(soporte): panel del equipo de soporte`
 
 ## Bloque 15: reportes
