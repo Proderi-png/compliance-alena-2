@@ -34,7 +34,7 @@ class TicketList extends Component implements HasForms, HasTable
         return $table
             ->query(fn (): Builder => Ticket::query()
                 ->ownedBy(Auth::user())
-                ->with(['category:id,name', 'agent:id,name,lastname']))
+                ->with(['category:id,name']))
             ->defaultSort('last_activity_at', 'desc')
             ->columns([
                 TextColumn::make('code')->label('Código')->sortable()->searchable()
@@ -48,7 +48,9 @@ class TicketList extends Component implements HasForms, HasTable
                 TextColumn::make('priority')->label('Prioridad')->badge()->placeholder('Sin definir')->sortable()
                     ->formatStateUsing(fn (?TicketPriority $state): string => $state?->label() ?? 'Sin definir')
                     ->color(fn (?TicketPriority $state): string => $state?->color() ?? 'gray'),
-                TextColumn::make('agent.full_name')->label('Agente')->placeholder('Sin asignar'),
+                TextColumn::make('assigned_to')->label('Atención')
+                    ->formatStateUsing(fn ($state): string => $state ? 'Asignado' : 'Sin asignar')
+                    ->placeholder('Sin asignar'),
                 TextColumn::make('created_at')->label('Creado')->dateTime('d/m/Y H:i')->sortable(),
             ])
             ->filters([

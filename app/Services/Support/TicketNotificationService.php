@@ -54,15 +54,13 @@ class TicketNotificationService
         });
     }
 
-    /** Al cliente: quién atiende su ticket. */
+    /** Al cliente: avisa que su ticket ya fue tomado por el equipo. */
     public function ticketAssigned(Ticket $ticket): void
     {
         $this->safely(function () use ($ticket) {
-            $agent = $ticket->agent?->name;
+            // Sin nombre del agente: el cliente solo sabe que su ticket ya tiene quien lo atienda.
             $this->toRequester($ticket, "[{$ticket->code}] Tu ticket fue asignado", 'Tu ticket fue asignado', [
-                $agent
-                    ? "{$agent} atenderá tu ticket {$ticket->code}."
-                    : "Un agente de soporte atenderá tu ticket {$ticket->code}.",
+                "Un agente de soporte atenderá tu ticket {$ticket->code}.",
                 "Asunto: {$ticket->subject}",
             ]);
         });

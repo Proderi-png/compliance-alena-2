@@ -118,7 +118,7 @@
             <span x-show="drag" x-cloak>{{ __('Suelta los archivos para adjuntarlos') }}</span>
         </p>
         <p class="text-xs text-gray-500">
-            {{ __('PDF, Word, Excel, PowerPoint, JPG, PNG, ZIP, RAR, WEBM o MP4. Máx.') }}
+            {{ __('PDF, Word, Excel, PowerPoint, JPG, PNG, ZIP, WEBM o MP4. Máx.') }}
             {{ $maxFiles }} {{ __('archivos de') }} {{ $maxMb }} MB.
         </p>
         <input type="file" multiple x-ref="input" class="hidden" accept="{{ $accept }}" x-on:change="pick($event)" tabindex="-1">

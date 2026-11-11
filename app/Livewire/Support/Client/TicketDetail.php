@@ -27,7 +27,7 @@ use Livewire\Component;
 
 /**
  * Detalle del ticket para el cliente (solo el solicitante). Nunca muestra notas internas
- * ni nombres de actores en la línea de tiempo, y el cliente no puede cerrar el ticket.
+ * ni nombres de actores (ni del agente asignado), y el cliente no puede cerrar el ticket.
  */
 class TicketDetail extends Component implements HasForms, HasInfolists
 {
@@ -87,7 +87,9 @@ class TicketDetail extends Component implements HasForms, HasInfolists
                     ->formatStateUsing(fn (?TicketPriority $state): string => $state?->label() ?? 'Sin definir')
                     ->color(fn (?TicketPriority $state): string => $state?->color() ?? 'gray'),
                 TextEntry::make('category.name')->label('Categoría'),
-                TextEntry::make('agent.full_name')->label('Agente')->placeholder('Sin asignar'),
+                TextEntry::make('assigned_to')->label('Atención')
+                    ->formatStateUsing(fn ($state): string => $state ? 'Asignado' : 'Sin asignar')
+                    ->placeholder('Sin asignar'),
                 TextEntry::make('created_at')->label('Creado')->dateTime('d/m/Y H:i'),
                 TextEntry::make('last_activity_at')->label('Última actividad')->dateTime('d/m/Y H:i'),
                 TextEntry::make('related.code')->label('Ticket relacionado')->placeholder('—')
@@ -167,7 +169,7 @@ class TicketDetail extends Component implements HasForms, HasInfolists
 
     private function ticket(): Ticket
     {
-        return Ticket::query()->with(['category:id,name', 'agent:id,name,lastname', 'related:id,code'])
+        return Ticket::query()->with(['category:id,name', 'related:id,code'])
             ->findOrFail($this->ticketId);
     }
 
