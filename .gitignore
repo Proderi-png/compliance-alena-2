@@ -24,3 +24,7 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# Pruebas del módulo de soporte (solo locales, no se suben al repo)
+/tests/Feature/Support/
+/tests/Support/

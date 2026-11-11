@@ -203,6 +203,7 @@ class ListServiceRequestLivewire extends Component implements HasForms, HasTable
                         ->label('Información Relevante ')
                         ->icon('heroicon-o-eye')
                         ->color('success')
+                        ->modalWidth('6xl')
                         ->modalContent(fn($record): View => view(
                             'livewire.module.modal.info',
                             ['record' => $record],

@@ -446,8 +446,7 @@ class ListServiceRequestAssignedLivewire extends Component implements HasForms, 
                         ->reactive()
                         ->options([
                             "Realizado" => "Realizado",
-                            "Cancelada" => "Cancelada",
-                            "Intensificada" => "Intensificada"
+                            "Cancelada" => "Cancelada"
                         ])->required(),
 
                     $this->SelectTypeFile(

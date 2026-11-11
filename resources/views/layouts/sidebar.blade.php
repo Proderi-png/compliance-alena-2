@@ -1,4 +1,4 @@
-<aside class="bg-white min-h-full w-60 border-r">
+<aside class="bg-white min-h-full w-60 border-r flex flex-col">
     <div class="border-b z-20 backdrop-blur sticky top-0 items-center gap-2 px-4 py-2 hidden lg:flex ">
         <a href="/dashboard" aria-current="page" aria-label="Homepage" class="flex-0 btn btn-ghost px-2">
             <x-application-logo class="block h-10 w-auto fill-current text-gray-600" />
@@ -369,5 +369,60 @@
                 </li>
             @endcan
         @endcanany
+    </ul>
+
+    {{-- Soporte (tickets): módulo administrativo, pegado al fondo del menú.
+         Cliente: cualquier usuario autenticado. Equipo: según permisos support.* --}}
+    <ul class="menu menu-compact mt-auto flex flex-col border-t border-gray-100 p-0 px-4 pb-4 pt-2">
+        <li class="menu-title">
+            <span>{{ __('Soporte') }}</span>
+        </li>
+            <li>
+                <x-nav-link :href="route('support.client.index')" :active="request()->routeIs('support.client.*')" class="flex gap-3 text-sm">
+                    <span class="flex-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </span>
+                    <span class="flex-1">{{ __('Mis tickets') }}</span>
+                </x-nav-link>
+            </li>
+        @canany(['support.agent', 'support.manage'])
+            <li>
+                <x-nav-link :href="route('support.admin.dashboard')" :active="request()->routeIs('support.admin.dashboard', 'support.admin.unassigned', 'support.admin.mine', 'support.admin.all', 'support.admin.show')" class="flex gap-3 text-sm">
+                    <span class="flex-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                    </span>
+                    <span class="flex-1">{{ __('Atención de tickets') }}</span>
+                </x-nav-link>
+            </li>
+        @endcanany
+        @can('support.reports')
+            <li>
+                <x-nav-link :href="route('support.admin.reports')" :active="request()->routeIs('support.admin.reports')" class="flex gap-3 text-sm">
+                    <span class="flex-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </span>
+                    <span class="flex-1">{{ __('Reportes') }}</span>
+                </x-nav-link>
+            </li>
+        @endcan
+        @can('support.settings')
+            <li>
+                <x-nav-link :href="route('support.admin.settings')" :active="request()->routeIs('support.admin.settings')" class="flex gap-3 text-sm">
+                    <span class="flex-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </span>
+                    <span class="flex-1">{{ __('Configuración') }}</span>
+                </x-nav-link>
+            </li>
+        @endcan
     </ul>
 </aside>

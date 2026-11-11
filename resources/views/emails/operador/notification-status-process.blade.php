@@ -1,54 +1,90 @@
 <x-email-layout>
-    <table cellpadding="0" cellspacing="0" width="100%" bgcolor="#ffffff" style="mso-table-lspace:0;mso-table-rspace:0;border-collapse:separate;border-spacing:0;border-left:1px solid #e1effc;border-right:1px solid #e1effc;border-top:1px solid #e1effc;border-bottom:1px solid #e1effc;background-color:#fff;border-radius:12px;box-shadow:0 20px 20px #ccc" role="presentation">
-        <tr style="border-collapse:collapse">
-            <td align="center" class="es-m-txt-l" style="padding:0;margin:0;padding-top:30px;padding-left:30px;padding-right:30px">
-                <h2 style="margin:0;line-height:34px;mso-line-height-rule:exactly;font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;font-size:28px;font-style:normal;font-weight:normal;color:#151d41">
+    @php
+        $isIntensified = $item->status === 'Intensificada';
+    @endphp
+
+    <table cellpadding="0" cellspacing="0" width="100%" bgcolor="#ffffff" role="presentation"
+        style="border-collapse:separate;border-spacing:0;border:1px solid #e1effc;background:#ffffff;border-radius:12px;box-shadow:0 12px 20px #ccc;">
+        <tr>
+            <td align="center" style="padding:30px 30px 22px;">
+                <h2 style="margin:0;line-height:34px;font-family:'Roboto Condensed','Arial Narrow',Arial,sans-serif;font-size:28px;font-weight:normal;color:#151d41;">
                     Notificación de cambio de estado
                 </h2>
             </td>
         </tr>
-        <tr style="border-collapse:collapse">
-            <td align="left" style="margin:0;padding-top:35px;padding-bottom:30px;padding-left:30px;padding-right:30px">
-                <p style="margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">
-                    Hola.
-                    <br />
-                </p>
-                <p style="margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">
-                    Su solicitud de
-                    <strong>{{$item->type_service}}</strong>, para el evaluado: <strong>{{$item->name_of_the_evaluated}}</strong>, identificado con la cédula: <strong>{{$item->identification_number}}</strong>, ahora tiene el estado de:
-                    <span style="color:blue; font-weight: 600;">{{$item->status}} </span>
-                    <br />
-                    @if($agendamiento)
-                    <strong>Fecha de agendamiento: </strong> <br>
-                        {{$agendamiento}}
-                    <br></br>
-                    @endif
-                    <strong>Comentarios: </strong>
+
+        <tr>
+            <td style="padding:0 30px;">
+                <div style="border-top:1px solid #e1effc;"></div>
+            </td>
+        </tr>
+
+        <tr>
+            <td align="left" style="padding:22px 30px 18px;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;color:#6c7083;font-size:16px;line-height:24px;">
+                <p style="margin:0 0 14px;">Hola.</p>
+                <p style="margin:0;">
+                    Su solicitud de <strong>{{ $item->type_service }}</strong>, para el evaluado:
+                    <strong>{{ $item->name_of_the_evaluated }}</strong>, identificado con la cédula:
+                    <strong>{{ $item->identification_number }}</strong>, ahora tiene el estado de:
                     <br>
-                    {{$item->operador_to_customer_comment}}
-                    <br />
-                    @if($item->status === 'Intensificada' && $item->ddi_requested_docs)
-                    <strong>Documentos adicionales solicitados: </strong>
-                    <br>
-                    {{$item->ddi_requested_docs}}
-                    <br />
-                    Puede adjuntarlos desde la plataforma, en la opción "Adjuntar documentos adicionales" de su solicitud.
-                    <br />
+                    <strong style="color:#0000ee;">{{ $item->status }}</strong>
+                </p>
+            </td>
+        </tr>
+
+        <tr>
+            <td style="padding:0 30px;">
+                <div style="border-top:1px solid #e1effc;"></div>
+            </td>
+        </tr>
+
+        <tr>
+            <td align="left" style="padding:18px 30px;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;color:#6c7083;font-size:16px;line-height:24px;">
+                @if($item->operador_to_customer_comment)
+                    <p style="margin:0 0 4px;"><strong>Comentarios:</strong></p>
+                    <p style="margin:0;white-space:pre-line;">{{ $item->operador_to_customer_comment }}</p>
+                @endif
+
+                @if($isIntensified && $item->intensified_reason)
+                    @if($item->operador_to_customer_comment)
+                        <div style="border-top:1px solid #e1effc;margin:16px 0;"></div>
                     @endif
-                    <strong>Información adicional:</strong>
-                    <br />
-                </p>
-                <p style="margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">
-                    Código de solicitud: {{$item->code}}
-                </p>
-                <p style="margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">
-                    Tipo de solicitud: {{$item->type_service}}
-                </p>
-                <p style="margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;line-height:24px;color:#6c7083;font-size:16px">
-                    Fecha de modificación: {{$item->updated_at}}
+                    <p style="margin:0 0 4px;"><strong>Motivo de la intensificación:</strong></p>
+                    <p style="margin:0;white-space:pre-line;">{{ $item->intensified_reason }}</p>
+                @endif
+
+                @if($isIntensified && $item->ddi_requested_docs)
+                    @if($item->operador_to_customer_comment || $item->intensified_reason)
+                        <div style="border-top:1px solid #e1effc;margin:16px 0;"></div>
+                    @endif
+                    <p style="margin:0 0 4px;"><strong>Documentos adicionales solicitados:</strong></p>
+                    <p style="margin:0;white-space:pre-line;">{{ $item->ddi_requested_docs }}</p>
+                    <div style="border-top:1px solid #e1effc;margin:16px 0 12px;"></div>
+                    <p style="margin:0;padding:10px 14px;background:#f5f6f8;border-radius:6px;text-align:center;font-size:13px;line-height:20px;color:#8993a3;">
+                        <strong style="font-weight:600;color:#737d8d;">Consejo:</strong>
+                        Puedes adjuntarlos desde la plataforma, en la opción
+                        <strong style="font-weight:600;color:#737d8d;">“Adjuntar documentos adicionales”</strong>
+                        de su solicitud.
+                    </p>
+                @endif
+            </td>
+        </tr>
+
+        <tr>
+            <td style="padding:0 30px;">
+                <div style="border-top:1px solid #e1effc;"></div>
+            </td>
+        </tr>
+
+        <tr>
+            <td align="left" style="padding:18px 30px 30px;font-family:roboto,'helvetica neue',helvetica,arial,sans-serif;color:#6c7083;font-size:16px;line-height:24px;">
+                <p style="margin:0 0 4px;"><strong>Información adicional:</strong></p>
+                <p style="margin:0;">
+                    Código de solicitud: {{ $item->code }}<br>
+                    Tipo de solicitud: {{ $item->type_service }}<br>
+                    Fecha de modificación: {{ $item->updated_at }}
                 </p>
             </td>
         </tr>
     </table>
-
 </x-email-layout>
