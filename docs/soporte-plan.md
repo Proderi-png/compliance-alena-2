@@ -121,8 +121,8 @@ Cada bloque termina en **un commit corto** (idealmente menos de 20 archivos). Al
 
 ## Bloque 12: equipo, bandejas
 
-- [ ] Sin asignar, mis tickets, todos.
-- [ ] Acciones asignarme y reasignar; columna SLA; prioridad "Sin definir".
+- [x] Sin asignar, mis tickets, todos.
+- [x] Acciones asignarme y reasignar; columna SLA; prioridad "Sin definir".
 - Commit: `feat(soporte): bandejas del equipo de soporte`
 
 ## Bloque 13: equipo, detalle del ticket
@@ -141,22 +141,22 @@ Cada bloque termina en **un commit corto** (idealmente menos de 20 archivos). Al
 
 ## Bloque 15: reportes
 
-- [ ] `TicketReportService` y exportaciÃ³n a Excel (sin inyecciÃ³n de fÃ³rmulas).
-- [ ] Filtros, indicadores, tablas por agente, categorÃ­a y empresa, tabla de control.
-- [ ] Permiso `support.reports` en cada acciÃ³n.
+- [x] `TicketReportService` y exportaciÃ³n a Excel (sin inyecciÃ³n de fÃ³rmulas).
+- [x] Filtros, indicadores, tablas por agente, categorÃ­a y empresa, tabla de control.
+- [x] Permiso `support.reports` en cada acciÃ³n.
 - Commit: `feat(soporte): reportes y exportaciÃ³n`
 
 ## Bloque 16: ajustes generales
 
-- [ ] Formulario: ventana, recordatorio, escalamiento, reaperturas, SLA, horario hÃ¡bil, adjuntos.
-- [ ] ValidaciÃ³n estricta de rangos.
+- [x] Formulario: ventana, recordatorio, escalamiento, reaperturas, SLA, horario hÃ¡bil, adjuntos.
+- [x] ValidaciÃ³n estricta de rangos.
 - Commit: `feat(soporte): ajustes generales del mÃ³dulo`
 
 ## Bloque 17: categorÃ­as y respuestas rÃ¡pidas
 
-- [ ] CRUD de categorÃ­as con editor de campos adicionales.
-- [ ] CategorÃ­a con tickets: solo se desactiva.
-- [ ] CRUD de respuestas rÃ¡pidas.
+- [x] CRUD de categorÃ­as con editor de campos adicionales.
+- [x] CategorÃ­a con tickets: solo se desactiva.
+- [x] CRUD de respuestas rÃ¡pidas.
 - Commit: `feat(soporte): categorÃ­as y respuestas rÃ¡pidas`
 
 ## Bloque 18: seguridad
