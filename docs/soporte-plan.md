@@ -161,8 +161,8 @@ Cada bloque termina en **un commit corto** (idealmente menos de 20 archivos). Al
 
 ## Bloque 18: seguridad
 
-- [ ] AuditorÃ­a de solo lectura de todo el mÃ³dulo.
-- [ ] Corregir cada hallazgo con su prueba de regresiÃ³n.
+- [x] AuditorÃ­a de solo lectura de todo el mÃ³dulo.
+- [x] Corregir cada hallazgo con su prueba de regresiÃ³n.
 - Commit: `fix(soporte): correcciones de la auditorÃ­a de seguridad`
 
 ## Bloque 19: cierre

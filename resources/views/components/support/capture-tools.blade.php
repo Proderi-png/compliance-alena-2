@@ -59,7 +59,7 @@
             await new Promise((ok, ko) => {
                 const s = document.createElement('script');
                 s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
-                s.onload = ok; s.onerror = ko;
+                s.integrity = 'sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H'; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = ko;
                 document.head.appendChild(s);
             });
             return window.html2canvas;

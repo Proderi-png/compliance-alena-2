@@ -265,13 +265,13 @@ class TicketNotificationService
             return;
         }
 
-        $this->send($requester, new TicketMail($subject, $heading, $lines, 'Ver mi ticket', url("/soporte/{$ticket->id}"), $quote));
+        $this->send($requester, new TicketMail($subject, $heading, $lines, 'Ver mi ticket', $this->link("/soporte/{$ticket->id}"), $quote));
     }
 
     /** @param  array<int, string>  $lines */
     private function teamMail(Ticket $ticket, string $subject, string $heading, array $lines, ?string $quote = null): TicketMail
     {
-        return new TicketMail($subject, $heading, $lines, 'Abrir ticket', url("/soporte/admin/ticket/{$ticket->id}"), $quote);
+        return new TicketMail($subject, $heading, $lines, 'Abrir ticket', $this->link("/soporte/admin/ticket/{$ticket->id}"), $quote);
     }
 
     /**
@@ -302,7 +302,7 @@ class TicketNotificationService
                 $lines[] = 'y '.($mine->count() - self::SUMMARY_LIMIT).' más';
             }
 
-            $this->send($user, new TicketMail($subject, $heading, $lines, 'Ver tickets', url('/soporte/admin')));
+            $this->send($user, new TicketMail($subject, $heading, $lines, 'Ver tickets', $this->link('/soporte/admin')));
         }
     }
 
@@ -342,5 +342,11 @@ class TicketNotificationService
         } catch (Throwable $e) {
             report($e);
         }
+    }
+
+    /** Enlaces de correo: siempre sobre APP_URL, nunca sobre la cabecera Host de la petición. */
+    private function link(string $path): string
+    {
+        return rtrim((string) config('app.url'), '/').$path;
     }
 }

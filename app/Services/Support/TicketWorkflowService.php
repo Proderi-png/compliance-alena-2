@@ -167,7 +167,7 @@ class TicketWorkflowService
             if ($reason === CloseReason::Duplicate
                 && ($duplicateOfTicketId === null
                     || (string) $duplicateOfTicketId === (string) $ticket->getKey()
-                    || ! Ticket::query()->whereKey($duplicateOfTicketId)->exists())) {
+                    || ! Ticket::query()->whereKey($duplicateOfTicketId)->where('requester_id', $ticket->requester_id)->exists())) {
                 throw new \DomainException('Indica un ticket original válido.');
             }
 

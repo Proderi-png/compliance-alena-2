@@ -189,7 +189,24 @@ class TicketAttachmentService
             return "El contenido del archivo «{$name}» no corresponde a su extensión .{$extension}.";
         }
 
+        if (in_array($extension, ['docx', 'xlsx', 'pptx'], true) && ! $this->isOoxmlPackage((string) $file->getRealPath())) {
+            return "El contenido del archivo «{$name}» no corresponde a su extensión .{$extension}.";
+        }
+
         return null;
+    }
+
+    /** Un OOXML real es un ZIP que incluye [Content_Types].xml (evita colar un ZIP cualquiera como .docx). */
+    private function isOoxmlPackage(string $path): bool
+    {
+        $zip = new \ZipArchive;
+        if ($zip->open($path) !== true) {
+            return false;
+        }
+        $ok = $zip->locateName('[Content_Types].xml') !== false;
+        $zip->close();
+
+        return $ok;
     }
 
     private function extension(UploadedFile $file): string

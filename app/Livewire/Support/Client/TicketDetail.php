@@ -106,12 +106,11 @@ class TicketDetail extends Component implements HasForms, HasInfolists
         $state = $this->form->getState();
 
         $key = 'support-reply:'.$user->getKey();
-        if (RateLimiter::tooManyAttempts($key, self::HOURLY_REPLY_LIMIT)) {
+        if (RateLimiter::hit($key, 3600) > self::HOURLY_REPLY_LIMIT) {
             $this->notifyError('Alcanzaste el límite de '.self::HOURLY_REPLY_LIMIT.' respuestas por hora.');
 
             return;
         }
-        RateLimiter::hit($key, 3600);
 
         try {
             $service->reply($ticket, $user, (string) $state['body'], array_values($state['files'] ?? []));

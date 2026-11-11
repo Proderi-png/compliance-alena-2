@@ -105,10 +105,9 @@ class CreateTicket extends Component implements HasForms
         $files = array_merge($files, array_values($this->captures));
 
         $key = 'support-create:'.$user->getKey();
-        if (RateLimiter::tooManyAttempts($key, self::HOURLY_LIMIT)) {
+        if (RateLimiter::hit($key, 3600) > self::HOURLY_LIMIT) {
             return $this->fail('Alcanzaste el límite de '.self::HOURLY_LIMIT.' tickets por hora. Intenta de nuevo más tarde.');
         }
-        RateLimiter::hit($key, 3600);
 
         try {
             $ticket = $service->create($user, $state, $files);
