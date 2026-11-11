@@ -79,6 +79,24 @@ class SupportController extends Controller
         return view('support.admin.settings');
     }
 
+    public function exportReports(Request $request): \Symfony\Component\HttpFoundation\BinaryFileResponse|\Symfony\Component\HttpFoundation\Response
+    {
+        abort_unless($request->user()->can(\App\Enums\Support\SupportPermission::REPORTS), 403);
+
+        $filters = $request->validate([
+            'from' => ['nullable', 'date_format:Y-m-d'],
+            'to' => ['nullable', 'date_format:Y-m-d'],
+            'agent_id' => ['nullable', 'uuid'],
+            'category_id' => ['nullable', 'integer'],
+            'company_id' => ['nullable', 'uuid'],
+        ]);
+
+        return \Maatwebsite\Excel\Facades\Excel::download(
+            new \App\Exports\Support\TicketReportExport($request->user(), $filters),
+            'reporte-soporte-'.now()->format('Ymd-His').'.xlsx'
+        );
+    }
+
     // ---------- Adjuntos ----------
 
     public function downloadAttachment(Request $request, Attachment $attachment): StreamedResponse

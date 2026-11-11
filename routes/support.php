@@ -49,4 +49,8 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
 
         Route::get('/{ticket}', [SupportController::class, 'show'])
             ->whereNumber('ticket')->name('support.client.show');
+
+        // Exportación de reportes (permiso propio, igual que la pantalla).
+        Route::get('/admin/reportes/exportar', [SupportController::class, 'exportReports'])
+            ->middleware('check.permissions:support.reports')->name('support.admin.reports.export');
     });
