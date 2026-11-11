@@ -1,13 +1,13 @@
-<div class="space-y-3">
+<div class="max-h-[calc(100vh-9rem)] overflow-y-auto pr-1 space-y-2">
     {{-- Header con gradiente --}}
-    <div class="bg-base-100 text-base-content rounded-lg p-4 shadow-lg">
+    <div class="bg-base-100 text-base-content rounded-lg p-3 shadow-lg">
         <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="bg-base-100/20 backdrop-blur-sm rounded-xl p-2">
-                    <x-heroicon-o-document-text class="h-6 w-6" />
+            <div class="flex items-center gap-2">
+                <div class="bg-base-100/20 backdrop-blur-sm rounded-lg p-1.5">
+                    <x-heroicon-o-document-text class="h-5 w-5" />
                 </div>
                 <div>
-                    <h3 class="font-bold text-xl">Detalles de la Solicitud</h3>
+                    <h3 class="font-bold text-lg">Detalles de la Solicitud</h3>
                     <p class="text-xs opacity-80">Información completa del registro</p>
                 </div>
             </div>
@@ -19,12 +19,12 @@
 
     {{-- Información Principal --}}
     <div class="card bg-base-100 shadow-md">
-        <div class="card-body p-4">
-            <h4 class="card-title text-base flex items-center gap-2 mb-3">
+        <div class="card-body p-3">
+            <h4 class="card-title text-sm flex items-center gap-2 mb-1">
                 <x-heroicon-o-user class="h-4 w-4 text-primary" />
                 Información del Evaluado
             </h4>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-2">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-1">
                 <div class="flex flex-col">
                     <span class="text-xs text-base-content/60 uppercase font-semibold">Tipo de Servicio</span>
                     <span class="text-sm font-medium">{{ $record->type_service ?? 'N/A' }}</span>
@@ -89,8 +89,8 @@
     {{-- Miembros Adicionales --}}
     @if (!empty($record->members))
         <div class="card bg-base-100 shadow-md">
-            <div class="card-body p-4">
-                <h4 class="card-title text-base flex items-center gap-2 mb-3">
+            <div class="card-body p-3">
+                <h4 class="card-title text-sm flex items-center gap-2 mb-1">
                     <x-heroicon-o-user-group class="h-4 w-4 text-secondary" />
                     Miembros Adicionales
                 </h4>
@@ -123,8 +123,8 @@
     {{-- Archivos Adjuntos --}}
     @if (is_array($record?->formats))
         <div class="card bg-base-100 shadow-md">
-            <div class="card-body p-4">
-                <h4 class="card-title text-base flex items-center gap-2 mb-3">
+            <div class="card-body p-3">
+                <h4 class="card-title text-sm flex items-center gap-2 mb-1">
                     <x-heroicon-o-paper-clip class="h-4 w-4 text-accent" />
                     Archivos Adjuntos
                 </h4>
@@ -189,6 +189,40 @@
                 @endforeach
             @endif
                 </ul>
+            </div>
+        </div>
+    @endif
+
+    @if ($record->status === 'Intensificada' && ($record->operador_to_customer_comment || $record->intensified_reason || $record->ddi_requested_docs))
+        <div class="card bg-base-100 shadow-md">
+            <div class="card-body p-3">
+                <h4 class="card-title text-sm flex items-center gap-2 mb-1">
+                    <x-heroicon-o-exclamation-triangle class="h-4 w-4 text-warning" />
+                    Observación de Debida Diligencia Intensificada
+                </h4>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                @if ($record->operador_to_customer_comment)
+                    <div class="border-t border-base-300 pt-2">
+                        <span class="text-xs text-base-content/60 uppercase font-semibold">Comentario</span>
+                        <p class="text-xs leading-relaxed whitespace-pre-line mt-1">{{ $record->operador_to_customer_comment }}</p>
+                    </div>
+                @endif
+
+                @if ($record->intensified_reason)
+                    <div class="border-t border-base-300 pt-2">
+                        <span class="text-xs text-base-content/60 uppercase font-semibold">Motivo de la intensificación</span>
+                        <p class="text-xs leading-relaxed whitespace-pre-line mt-1">{{ $record->intensified_reason }}</p>
+                    </div>
+                @endif
+
+                {{-- @if ($record->ddi_requested_docs)
+                    <div class="border-t border-base-300 pt-2">
+                        <span class="text-xs text-base-content/60 uppercase font-semibold">Documentos adicionales solicitados</span>
+                        <p class="text-xs leading-relaxed whitespace-pre-line mt-1">{{ $record->ddi_requested_docs }}</p>
+                    </div>
+                @endif --}}
+                </div>
             </div>
         </div>
     @endif
