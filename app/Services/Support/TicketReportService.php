@@ -7,9 +7,11 @@ use App\Enums\Support\TicketStatus;
 use App\Models\Support\AttentionLog;
 use App\Models\Support\Ticket;
 use App\Models\User;
+use App\Policies\Support\TicketPolicy;
 use Carbon\Carbon;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -127,6 +129,109 @@ class TicketReportService
             'rating' => $r->rating,
             'resolved_at' => $r->resolved_at?->format('Y-m-d H:i'),
         ]);
+    }
+
+    /**
+     * Tabla de control paginada (para la pantalla). Busca por código o asunto del ticket.
+     * La exportación sigue usando controlTable() sin límite.
+     *
+     * @param  array<string, mixed>  $filters
+     */
+    public function controlPage(User $actor, array $filters, string $search = '', int $perPage = 15): LengthAwarePaginator
+    {
+        $this->authorize($actor);
+        $f = $this->normalize($filters);
+
+        $query = $this->logQuery($f)->orderByDesc('resolved_at')->orderByDesc('id');
+
+        $search = trim(mb_substr($search, 0, 100));
+        if ($search !== '') {
+            $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $search).'%';
+            $query->whereIn('ticket_id', Ticket::query()
+                ->where(fn ($q) => $q->where('code', 'like', $like)->orWhere('subject', 'like', $like))
+                ->select('id'));
+        }
+
+        $page = $query->paginate($perPage);
+
+        $names = $this->userNames();
+        $cats = DB::table('support_categories')->pluck('name', 'id');
+        $tickets = Ticket::query()->whereIn('id', $page->getCollection()->pluck('ticket_id'))
+            ->get(['id', 'code', 'subject', 'requester_id'])->keyBy('id');
+        $isAgent = TicketPolicy::isAgent($actor);
+
+        $page->setCollection($page->getCollection()->map(function (AttentionLog $r) use ($names, $cats, $tickets, $actor, $isAgent) {
+            $ticket = $tickets[$r->ticket_id] ?? null;
+
+            return [
+                'ticket_id' => $r->ticket_id,
+                'ticket' => $ticket?->code ?: '#'.$r->ticket_id,
+                'subject' => $ticket?->subject,
+                // El enlace solo se ofrece a quien puede abrir el detalle (agente que no es el solicitante).
+                'can_open' => $ticket !== null && $isAgent && ! $ticket->isRequester($actor),
+                'agent' => $r->agent_id ? ($names[$r->agent_id] ?? 'Agente eliminado') : 'Sin agente',
+                'category' => $cats[$r->category_id] ?? '—',
+                'priority' => $r->priority ?: 'Sin definir',
+                'first_response_min' => $r->minutes_to_first_response,
+                'resolution_min' => $r->minutes_to_resolution,
+                'first_response_sla' => $r->first_response_sla_met,
+                'resolution_sla' => $r->resolution_sla_met,
+                'reopened' => (int) $r->reopened_count,
+                'rating' => $r->rating,
+                'resolved_at' => $r->resolved_at?->format('Y-m-d H:i'),
+            ];
+        }));
+
+        return $page;
+    }
+
+    /**
+     * Tickets creados en el rango por estado (para las barras del resumen).
+     *
+     * @param  array<string, mixed>  $filters
+     * @return array<string, int> estado => cantidad (solo los que tienen tickets), en orden del flujo
+     */
+    public function statusBreakdown(User $actor, array $filters): array
+    {
+        $this->authorize($actor);
+        $f = $this->normalize($filters);
+
+        $counts = $this->ticketQuery($f)->select('status', DB::raw('count(*) as total'))
+            ->groupBy('status')->pluck('total', 'status');
+
+        $out = [];
+        foreach (TicketStatus::cases() as $status) {
+            if (($counts[$status->value] ?? 0) > 0) {
+                $out[$status->value] = (int) $counts[$status->value];
+            }
+        }
+
+        return $out;
+    }
+
+    /** Duración legible: "45 min", "2 h 15 min", "1 d 3 h". Null => "—". */
+    public static function formatMinutes(int|float|null $minutes): string
+    {
+        if ($minutes === null) {
+            return '—';
+        }
+
+        $m = max(0, (int) round($minutes));
+
+        if ($m < 60) {
+            return $m.' min';
+        }
+        if ($m < 1440) {
+            $h = intdiv($m, 60);
+            $rest = $m % 60;
+
+            return $rest > 0 ? "{$h} h {$rest} min" : "{$h} h";
+        }
+
+        $d = intdiv($m, 1440);
+        $h = intdiv($m % 1440, 60);
+
+        return $h > 0 ? "{$d} d {$h} h" : "{$d} d";
     }
 
     /** Opciones para los filtros (también exigen el permiso). */
