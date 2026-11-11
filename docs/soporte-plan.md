@@ -127,10 +127,10 @@ Cada bloque termina en **un commit corto** (idealmente menos de 20 archivos). Al
 
 ## Bloque 13: equipo, detalle del ticket
 
-- [ ] Infolists del ticket, solicitante y seguimiento; conversaciÃ³n y bitÃ¡cora.
-- [ ] Responder, nota interna, respuestas rÃ¡pidas.
-- [ ] Acciones: asignarme, estado, prioridad, resolver, reasignar, cierre manual, reabrir.
-- [ ] El solicitante recibe 403 aunque sea agente.
+- [x] Infolists del ticket, solicitante y seguimiento; conversaciÃ³n y bitÃ¡cora.
+- [x] Responder, nota interna, respuestas rÃ¡pidas.
+- [x] Acciones: asignarme, estado, prioridad, resolver, reasignar, cierre manual, reabrir.
+- [x] El solicitante recibe 403 aunque sea agente.
 - Commit: `feat(soporte): detalle del ticket para el equipo`
 
 ## Bloque 14: panel del agente
