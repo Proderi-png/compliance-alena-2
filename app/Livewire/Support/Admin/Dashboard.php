@@ -53,7 +53,7 @@ class Dashboard extends Component
                 ->orWhere('resolution_due_at', '<=', $soon);
         });
 
-        $slaTickets = (clone $sla)->with('requester:id,name,lastname')
+        $slaTickets = (clone $sla)->with(['requester:id,name,lastname', 'category:id,name'])
             ->orderByRaw('COALESCE(resolution_due_at, first_response_due_at) asc')
             ->limit(50)->get()
             ->map(function (Ticket $t) use ($now) {
@@ -69,27 +69,37 @@ class Dashboard extends Component
 
         $team = $this->scope()->whereNotNull('assigned_to')->where('assigned_to', '!=', $user->getKey())->active();
 
+        // Los accesos rápidos usan la bandeja "Todos" (supervisor) o "Mis tickets" (agente, que ahí ve lo suyo y lo sin asignar).
+        $quickRoute = $isManager ? 'support.admin.all' : 'support.admin.mine';
+        $quickUrl = fn (string $quick): string => route($quickRoute, ['filtro' => $quick]);
+
         $lists = [
-            ['title' => 'Sin asignar', 'tickets' => $this->short($unassigned, 'created_at'), 'empty' => 'No hay tickets sin asignar.'],
-            ['title' => 'Mis tickets activos', 'tickets' => $this->short($mine, 'last_activity_at', 'desc'), 'empty' => 'No tienes tickets activos.'],
-            ['title' => 'SLA vencido o por vencer', 'tickets' => $slaTickets->take(self::LIST_SIZE), 'empty' => 'Ningún SLA en riesgo.', 'sla' => true],
-            ['title' => 'Esperando al cliente', 'tickets' => $this->short($waiting, 'last_activity_at'), 'empty' => 'Ningún ticket en espera.'],
-            ['title' => 'Resueltos por cerrar pronto', 'tickets' => $this->short($closing, 'closes_at'), 'empty' => 'Ninguno por cerrar en 24 h.'],
+            ['title' => 'Sin asignar', 'tickets' => $this->short($unassigned, 'created_at'), 'empty' => 'No hay tickets sin asignar. ¡Buen trabajo!', 'url' => route('support.admin.unassigned')],
+            ['title' => 'Mis tickets activos', 'tickets' => $this->short($mine, 'last_activity_at', 'desc'), 'empty' => 'No tienes tickets activos.', 'url' => route('support.admin.mine')],
+            ['title' => 'SLA vencido o por vencer', 'tickets' => $slaTickets->take(self::LIST_SIZE), 'empty' => 'Ningún SLA en riesgo.', 'sla' => true, 'url' => $quickUrl('sla_overdue')],
+            ['title' => 'Esperando al cliente', 'tickets' => $this->short($waiting, 'last_activity_at'), 'empty' => 'Ningún ticket en espera.', 'url' => $quickUrl('waiting')],
+            ['title' => 'Resueltos por cerrar pronto', 'tickets' => $this->short($closing, 'closes_at'), 'empty' => 'Ninguno por cerrar en 24 h.', 'url' => $quickUrl('closing')],
         ];
 
         if ($isManager) {
-            $lists[] = ['title' => 'Activos del equipo', 'tickets' => $this->short($team, 'last_activity_at', 'desc'), 'empty' => 'El equipo no tiene tickets activos.'];
+            $lists[] = ['title' => 'Activos del equipo', 'tickets' => $this->short($team, 'last_activity_at', 'desc'), 'empty' => 'El equipo no tiene tickets activos.', 'url' => route('support.admin.all')];
         }
 
         return view('livewire.support.admin.dashboard', [
             'isManager' => $isManager,
-            'cards' => [
-                ['label' => 'Sin asignar', 'value' => (clone $unassigned)->count(), 'color' => 'text-amber-600'],
-                ['label' => 'Mis tickets activos', 'value' => (clone $mine)->count(), 'color' => 'text-indigo-600'],
-                ['label' => 'SLA vencido', 'value' => $slaTickets->where('sla_overdue', true)->count(), 'color' => 'text-red-600'],
-                ['label' => 'SLA por vencer', 'value' => $slaTickets->where('sla_overdue', false)->count(), 'color' => 'text-orange-600'],
-                ['label' => 'Esperando al cliente', 'value' => (clone $waiting)->count(), 'color' => 'text-gray-600'],
-                ['label' => 'Por cerrar (24 h)', 'value' => (clone $closing)->count(), 'color' => 'text-green-600'],
+            'cardGroups' => [
+                'Para atender' => [
+                    ['label' => 'Sin asignar', 'value' => (clone $unassigned)->count(), 'color' => 'text-amber-600', 'url' => route('support.admin.unassigned')],
+                    ['label' => 'Mis tickets activos', 'value' => (clone $mine)->count(), 'color' => 'text-indigo-600', 'url' => route('support.admin.mine')],
+                ],
+                'Plazos (SLA)' => [
+                    ['label' => 'SLA vencido', 'value' => $slaTickets->where('sla_overdue', true)->count(), 'color' => 'text-red-600', 'url' => $quickUrl('sla_overdue')],
+                    ['label' => 'SLA por vencer', 'value' => $slaTickets->where('sla_overdue', false)->count(), 'color' => 'text-orange-600', 'url' => $quickUrl('sla_soon')],
+                ],
+                'Seguimiento' => [
+                    ['label' => 'Esperando al cliente', 'value' => (clone $waiting)->count(), 'color' => 'text-gray-600', 'url' => $quickUrl('waiting')],
+                    ['label' => 'Por cerrar (24 h)', 'value' => (clone $closing)->count(), 'color' => 'text-green-600', 'url' => $quickUrl('closing')],
+                ],
             ],
             'lists' => $lists,
         ]);
@@ -111,7 +121,7 @@ class Dashboard extends Component
     /** @return Collection<int, Ticket> */
     private function short(Builder $query, string $orderBy, string $dir = 'asc'): Collection
     {
-        return (clone $query)->with('requester:id,name,lastname')
+        return (clone $query)->with(['requester:id,name,lastname', 'category:id,name'])
             ->orderBy($orderBy, $dir)->limit(self::LIST_SIZE)->get();
     }
 
