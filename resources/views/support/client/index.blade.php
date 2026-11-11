@@ -2,10 +2,13 @@
     <x-message-success class="mb-4" />
     <x-message-error class="mb-4" />
     <x-content.section class="space-y-6">
-        {{-- Contenedor provisional: el bloque que construye esta pantalla lo reemplaza por su componente. --}}
-        <div class="rounded-lg bg-white p-6 shadow">
+        <div class="flex items-center justify-between">
             <h2 class="text-xl font-semibold">{{ __('Mis tickets de soporte') }}</h2>
-            <p class="mt-2 text-sm text-gray-600">Esta pantalla estará disponible pronto.</p>
+            <a href="{{ route('support.client.create') }}"
+               class="inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500">
+                {{ __('Nuevo ticket') }}
+            </a>
         </div>
+        <livewire:support.client.ticket-list />
     </x-content.section>
 </x-app-layout>
