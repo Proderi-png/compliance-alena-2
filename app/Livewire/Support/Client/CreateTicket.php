@@ -7,7 +7,6 @@ use App\Models\Support\Setting;
 use App\Models\Support\Ticket;
 use App\Services\Support\TicketAttachmentService;
 use App\Services\Support\TicketService;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -78,13 +77,9 @@ class CreateTicket extends Component implements HasForms
                 Section::make('Información adicional')
                     ->visible(fn (Get $get): bool => $this->extraFields($get('category_id')) !== [])
                     ->schema(fn (Get $get): array => $this->extraComponents($get('category_id'))),
-                Section::make('Adjuntos y relación')->schema([
-                    FileUpload::make('files')->label('Adjuntos')->multiple()->storeFiles(false)
-                        ->maxFiles((int) Setting::get('attachments_max_files'))
-                        ->maxSize((int) Setting::get('attachments_max_kb'))
-                        ->helperText('PDF, Word, Excel, PowerPoint, JPG, PNG, ZIP o RAR. Máx. '
-                            .(int) Setting::get('attachments_max_files').' archivos de '
-                            .round(((int) Setting::get('attachments_max_kb')) / 1024).' MB.'),
+                Section::make('Ticket relacionado')
+                    ->visible(fn (): bool => $this->relatedOptions()->isNotEmpty())
+                    ->schema([
                     Select::make('related_ticket_id')->label('Ticket relacionado (opcional)')
                         ->options(fn (): array => $this->relatedOptions()->all())
                         ->placeholder('Ninguno')
@@ -98,11 +93,10 @@ class CreateTicket extends Component implements HasForms
         $user = Auth::user();
         $state = $this->form->getState();
 
-        $files = array_values($state['files'] ?? []);
-        if ($error = $this->captureError($files)) {
+        if ($error = $this->attachmentsError()) {
             return $this->fail($error);
         }
-        $files = array_merge($files, array_values($this->captures));
+        $files = array_values($this->captures);
 
         $key = 'support-create:'.$user->getKey();
         if (RateLimiter::hit($key, 3600) > self::HOURLY_LIMIT) {
@@ -138,15 +132,15 @@ class CreateTicket extends Component implements HasForms
         $this->captures = array_values($this->captures);
     }
 
-    /** Valida las capturas y el total de adjuntos (formulario + capturas). */
-    private function captureError(array $formFiles): ?string
+    /** Valida los adjuntos subidos (todos viajan en $captures) y su cantidad total. */
+    private function attachmentsError(): ?string
     {
         if ($this->captures === []) {
             return null;
         }
 
         $max = (int) Setting::get('attachments_max_files');
-        if (count($formFiles) + count($this->captures) > $max) {
+        if (count($this->captures) > $max) {
             return "Solo puedes adjuntar hasta {$max} archivos en total.";
         }
 

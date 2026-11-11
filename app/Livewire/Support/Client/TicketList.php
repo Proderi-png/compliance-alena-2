@@ -17,6 +17,7 @@ use Filament\Tables\Table;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 /**
@@ -44,7 +45,7 @@ class TicketList extends Component implements HasForms, HasTable
                 TextColumn::make('status')->label('Estado')->badge()->sortable()
                     ->formatStateUsing(fn (TicketStatus $state): string => $state->label())
                     ->color(fn (TicketStatus $state): string => $state->color()),
-                TextColumn::make('priority')->label('Prioridad')->badge()->sortable()
+                TextColumn::make('priority')->label('Prioridad')->badge()->placeholder('Sin definir')->sortable()
                     ->formatStateUsing(fn (?TicketPriority $state): string => $state?->label() ?? 'Sin definir')
                     ->color(fn (?TicketPriority $state): string => $state?->color() ?? 'gray'),
                 TextColumn::make('agent.full_name')->label('Agente')->placeholder('Sin asignar'),
@@ -62,12 +63,14 @@ class TicketList extends Component implements HasForms, HasTable
             ])
             ->recordUrl(fn (Ticket $record): string => route('support.client.show', $record))
             ->emptyStateHeading('Aún no tienes tickets')
-            ->emptyStateDescription('Cuando crees una solicitud de soporte aparecerá aquí.')
-            ->emptyStateActions([
-                Action::make('nuevo')->label('Nuevo ticket')->icon('heroicon-o-plus')
-                    ->url(route('support.client.create')),
-            ])
+            ->emptyStateDescription('Usa el botón flotante de soporte para crear tu primera solicitud.')
             ->paginated([10, 25, 50]);
+    }
+
+    /** Al crear un ticket desde el botón flotante la lista se vuelve a cargar sola. */
+    #[On('support-ticket-created')]
+    public function refreshList(): void
+    {
     }
 
     public function render(): View

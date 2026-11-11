@@ -1,22 +1,7 @@
 <form wire:submit="submit" class="space-y-6">
     {{ $this->form }}
 
-    <div class="space-y-2">
-        <x-support.capture-tools />
-
-        @if (count($captures))
-            <ul class="space-y-1 text-sm" aria-label="{{ __('Capturas adjuntas') }}">
-                @foreach ($captures as $i => $capture)
-                    <li wire:key="capture-{{ $i }}" class="flex items-center justify-between rounded border px-3 py-1">
-                        <span class="truncate">{{ $capture->getClientOriginalName() }}</span>
-                        <button type="button" wire:click="removeCapture({{ $i }})" class="ml-3 text-red-600 hover:underline">
-                            {{ __('Quitar') }}
-                        </button>
-                    </li>
-                @endforeach
-            </ul>
-        @endif
-    </div>
+    <x-support.attachment-zone :files="$captures" />
 
     <div class="flex justify-end gap-3">
         @unless ($embedded)

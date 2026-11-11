@@ -66,7 +66,7 @@ class TicketInbox extends Component implements HasForms, HasTable
                 TextColumn::make('status')->label('Estado')->badge()->sortable()
                     ->formatStateUsing(fn (TicketStatus $state): string => $state->label())
                     ->color(fn (TicketStatus $state): string => $state->color()),
-                TextColumn::make('priority')->label('Prioridad')->badge()->sortable()
+                TextColumn::make('priority')->label('Prioridad')->badge()->placeholder('Sin definir')->sortable()
                     ->formatStateUsing(fn (?TicketPriority $state): string => $state?->label() ?? 'Sin definir')
                     ->color(fn (?TicketPriority $state): string => $state?->color() ?? 'gray'),
                 TextColumn::make('agent.full_name')->label('Agente')->placeholder('Sin asignar')

@@ -83,7 +83,7 @@ class TicketDetail extends Component implements HasForms, HasInfolists
                 TextEntry::make('status')->label('Estado')->badge()
                     ->formatStateUsing(fn (TicketStatus $state): string => $state->label())
                     ->color(fn (TicketStatus $state): string => $state->color()),
-                TextEntry::make('priority')->label('Prioridad')->badge()
+                TextEntry::make('priority')->label('Prioridad')->badge()->placeholder('Sin definir')
                     ->formatStateUsing(fn (?TicketPriority $state): string => $state?->label() ?? 'Sin definir')
                     ->color(fn (?TicketPriority $state): string => $state?->color() ?? 'gray'),
                 TextEntry::make('category.name')->label('Categoría'),
