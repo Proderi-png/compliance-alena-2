@@ -23,7 +23,7 @@
                         <button type="button" x-on:click="open = false" class="rounded p-1 text-gray-500 hover:bg-gray-100"
                                 aria-label="{{ __('Cerrar') }}">&times;</button>
                     </div>
-                    <livewire:support.client.create-ticket :embedded="true" lazy />
+                    <livewire:support.client.create-ticket :embedded="true" />
                 </div>
             </div>
         </div>
