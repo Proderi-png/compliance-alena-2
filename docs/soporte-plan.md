@@ -107,9 +107,9 @@ Cada bloque termina en **un commit corto** (idealmente menos de 20 archivos). Al
 
 ## Bloque 10: cliente, nuevo ticket
 
-- [ ] Filament Form con campos dinÃ¡micos por categorÃ­a.
-- [ ] Adjuntos y ticket relacionado (solo cerrados propios).
-- [ ] LÃ­mite de 10 tickets por hora, contado antes de ejecutar.
+- [x] Filament Form con campos dinÃ¡micos por categorÃ­a.
+- [x] Adjuntos y ticket relacionado (solo cerrados propios).
+- [x] LÃ­mite de 10 tickets por hora, contado antes de ejecutar.
 - Commit: `feat(soporte): formulario de nuevo ticket del cliente`
 
 ## Bloque 11: cliente, detalle
