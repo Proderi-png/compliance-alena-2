@@ -12,6 +12,13 @@ class TestClientSeeder extends Seeder
 {
     public function run(): void
     {
+        // Crea un usuario con contraseña conocida: nunca en producción.
+        if (app()->isProduction()) {
+            $this->command?->error('TestClientSeeder no se ejecuta en producción.');
+
+            return;
+        }
+
         $password = 'Cliente.2026**';
 
         $company = CompaniesModel::firstOrCreate(
