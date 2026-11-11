@@ -167,10 +167,10 @@ Cada bloque termina en **un commit corto** (idealmente menos de 20 archivos). Al
 
 ## Bloque 19: cierre
 
-- [ ] RevisiÃ³n visual en el navegador con datos de ejemplo.
-- [ ] Buscar y borrar archivos, mÃ©todos e imports sin uso.
-- [ ] Compilar estilos con `npm run build`.
-- [ ] Suite completa en SQLite y MySQL de Herd.
+- [x] RevisiÃ³n visual en el navegador con datos de ejemplo.
+- [x] Buscar y borrar archivos, mÃ©todos e imports sin uso.
+- [x] Compilar estilos con `npm run build`.
+- [x] Suite completa en SQLite y MySQL de Herd.
 - Commit: `chore(soporte): limpieza y ajustes visuales`
 
 ---
