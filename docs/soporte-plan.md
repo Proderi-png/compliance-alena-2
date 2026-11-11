@@ -114,9 +114,9 @@ Cada bloque termina en **un commit corto** (idealmente menos de 20 archivos). Al
 
 ## Bloque 11: cliente, detalle
 
-- [ ] Cabecera (Infolist), conversaciÃ³n y lÃ­nea de tiempo (Blade).
-- [ ] Responder con adjuntos (30 por hora), aviso de ventana, calificar, crear ticket relacionado.
-- [ ] Pruebas: ajeno 403/404, sin notas internas, sin cierre por el cliente.
+- [x] Cabecera (Infolist), conversaciÃ³n y lÃ­nea de tiempo (Blade).
+- [x] Responder con adjuntos (30 por hora), aviso de ventana, calificar, crear ticket relacionado.
+- [x] Pruebas: ajeno 403/404, sin notas internas, sin cierre por el cliente.
 - Commit: `feat(soporte): detalle del ticket para el cliente`
 
 ## Bloque 12: equipo, bandejas
