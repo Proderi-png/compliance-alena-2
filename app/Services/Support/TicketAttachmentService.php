@@ -41,6 +41,9 @@ class TicketAttachmentService
         'png' => ['image/png'],
         'zip' => ['application/zip', 'application/x-zip-compressed'],
         'rar' => ['application/x-rar', 'application/x-rar-compressed', 'application/vnd.rar'],
+        // Grabaciones de pantalla (MediaRecorder). Solo video: audio/webm no se acepta.
+        'webm' => ['video/webm'],
+        'mp4' => ['video/mp4'],
     ];
 
     /** Extensiones ejecutables o interpretables que se rechazan en cualquier segmento del nombre. */
