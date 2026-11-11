@@ -65,6 +65,9 @@
         {{-- Contenedor de notificaciones de Filament (Notification::make()->send()) --}}
         @livewire('notifications')
 
+        {{-- Botón flotante de soporte (todo usuario autenticado) --}}
+        <x-support.floating-button />
+
         @filamentScripts
         @livewireScripts
 

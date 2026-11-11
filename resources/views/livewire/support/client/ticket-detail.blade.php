@@ -13,7 +13,7 @@
     <div class="grid gap-6 lg:grid-cols-3">
         <div class="space-y-4 lg:col-span-2">
             {{-- Conversación --}}
-            <div class="space-y-3">
+            <div class="space-y-3" wire:poll.5s>
                 <div class="rounded-lg bg-white p-4 shadow">
                     <p class="text-xs text-gray-500">{{ __('Solicitud inicial') }} · {{ $ticket->created_at->format('d/m/Y H:i') }}</p>
                     <p class="mt-2 whitespace-pre-line break-words text-sm text-gray-800">{{ $ticket->description }}</p>

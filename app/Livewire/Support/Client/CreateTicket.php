@@ -5,6 +5,7 @@ namespace App\Livewire\Support\Client;
 use App\Models\Support\Category;
 use App\Models\Support\Setting;
 use App\Models\Support\Ticket;
+use App\Services\Support\TicketAttachmentService;
 use App\Services\Support\TicketService;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Section;
@@ -17,13 +18,16 @@ use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
+use Filament\Notifications\Actions\Action as NotificationAction;
 use Filament\Notifications\Notification;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Attributes\Url;
+use Illuminate\Support\Facades\Validator;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 /**
  * Formulario de nuevo ticket. Los campos adicionales salen de la categoría elegida;
@@ -32,6 +36,7 @@ use Livewire\Component;
 class CreateTicket extends Component implements HasForms
 {
     use InteractsWithForms;
+    use WithFileUploads;
 
     public const HOURLY_LIMIT = 10;
 
@@ -40,6 +45,12 @@ class CreateTicket extends Component implements HasForms
 
     #[Url(as: 'relacionado')]
     public ?int $related = null;
+
+    /** true cuando se muestra dentro del modal del botón flotante (sin redirección). */
+    public bool $embedded = false;
+
+    /** Capturas de pantalla o videos subidos desde las herramientas de captura. */
+    public array $captures = [];
 
     public function mount(): void
     {
@@ -87,6 +98,12 @@ class CreateTicket extends Component implements HasForms
         $user = Auth::user();
         $state = $this->form->getState();
 
+        $files = array_values($state['files'] ?? []);
+        if ($error = $this->captureError($files)) {
+            return $this->fail($error);
+        }
+        $files = array_merge($files, array_values($this->captures));
+
         $key = 'support-create:'.$user->getKey();
         if (RateLimiter::tooManyAttempts($key, self::HOURLY_LIMIT)) {
             return $this->fail('Alcanzaste el límite de '.self::HOURLY_LIMIT.' tickets por hora. Intenta de nuevo más tarde.');
@@ -94,14 +111,49 @@ class CreateTicket extends Component implements HasForms
         RateLimiter::hit($key, 3600);
 
         try {
-            $ticket = $service->create($user, $state, array_values($state['files'] ?? []));
+            $ticket = $service->create($user, $state, $files);
         } catch (\DomainException $e) {
             return $this->fail($e->getMessage());
         }
 
-        session()->flash('success', "Ticket {$ticket->code} creado correctamente.");
+        if (! $this->embedded) {
+            session()->flash('success', "Ticket {$ticket->code} creado correctamente.");
 
-        return redirect()->route('support.client.show', $ticket);
+            return redirect()->route('support.client.show', $ticket);
+        }
+
+        Notification::make()->title("Ticket {$ticket->code} creado correctamente")->success()
+            ->actions([NotificationAction::make('ver')->label('Ver ticket')->url(route('support.client.show', $ticket))])
+            ->send();
+
+        $this->captures = [];
+        $this->form->fill();
+        $this->dispatch('support-ticket-created');
+
+        return null;
+    }
+
+    public function removeCapture(int $index): void
+    {
+        unset($this->captures[$index]);
+        $this->captures = array_values($this->captures);
+    }
+
+    /** Valida las capturas y el total de adjuntos (formulario + capturas). */
+    private function captureError(array $formFiles): ?string
+    {
+        if ($this->captures === []) {
+            return null;
+        }
+
+        $max = (int) Setting::get('attachments_max_files');
+        if (count($formFiles) + count($this->captures) > $max) {
+            return "Solo puedes adjuntar hasta {$max} archivos en total.";
+        }
+
+        $validator = Validator::make(['captures' => $this->captures], TicketAttachmentService::rules('captures'));
+
+        return $validator->fails() ? $validator->errors()->first() : null;
     }
 
     public function render(): View
