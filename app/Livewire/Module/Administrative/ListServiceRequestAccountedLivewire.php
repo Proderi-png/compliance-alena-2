@@ -40,6 +40,9 @@ class ListServiceRequestAccountedLivewire extends Component implements HasForms,
         });
     }
 
+    // ================================
+    // table() — LEGACY tipos de servicio: Poligrafia, Visita domiciliaria, Estudio de seguridad, Estudio de confiabilidad, Vetting, Investigaciones, Análisis financiero
+    // ================================
     public function table(Table $table): Table
     {
         return $table
@@ -166,6 +169,9 @@ class ListServiceRequestAccountedLivewire extends Component implements HasForms,
                 ])
 
             ]);
+    // ================================
+    // FIN table() — LEGACY
+    // ================================
     }
 
     /**

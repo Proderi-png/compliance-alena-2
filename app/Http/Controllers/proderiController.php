@@ -63,48 +63,93 @@ class proderiController extends Controller
         return "ok";
     }
 
+    // ================================
+    // proderiPoligrafia() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     public function proderiPoligrafia()
     {
         Excel::import(new ProderiPoligrafia,storage_path('app/poligrafia.xlsx'));
         return "ok";
+    // ================================
+    // FIN proderiPoligrafia() — LEGACY
+    // ================================
     }
 
+    // ================================
+    // proderiInvestigaciones() — LEGACY tipo de servicio: Investigaciones
+    // ================================
     public function proderiInvestigaciones()
     {
         Excel::import(new ProderiInvestigaciones,storage_path('app/investigaciones.xlsx'));
         return "ok";
     }
+    // ================================
+    // FIN proderiInvestigaciones() — LEGACY
+    // ================================
 
+    // ================================
+    // proderiFinancieros() — LEGACY tipo de servicio: Análisis financiero
+    // ================================
     public function proderiFinancieros()
     {
         Excel::import(new ProderiFinanciero, storage_path('app/financiero.xlsx'));
         return 'ok';
     }
+    // ================================
+    // FIN proderiFinancieros() — LEGACY
+    // ================================
 
+    // ================================
+    // proderiVetting() — LEGACY tipo de servicio: Vetting
+    // ================================
     public function proderiVetting()
     {
         Excel::import(new ProderiVetting, storage_path('app/vetting.xlsx'));
         return 'ok';
     }
+    // ================================
+    // FIN proderiVetting() — LEGACY
+    // ================================
 
+    // ================================
+    // proderiVisita() — LEGACY tipo de servicio: Visita domiciliaria
+    // ================================
     public function proderiVisita()
     {
         Excel::import(new ProderiVisita, storage_path('app/visita.xlsx'));
         return 'ok';
     }
+    // ================================
+    // FIN proderiVisita() — LEGACY
+    // ================================
 
+    // ================================
+    // proderiSeguridad() — LEGACY tipo de servicio: Estudio de seguridad
+    // ================================
     public function proderiSeguridad()
     {
         Excel::import(new ProderiSeguridad, storage_path('app/seguridad.xlsx'));
         return 'ok';
     }
+    // ================================
+    // FIN proderiSeguridad() — LEGACY
+    // ================================
 
+    // ================================
+    // proderiConfiabilidad() — LEGACY tipo de servicio: Estudio de confiabilidad
+    // ================================
     public function proderiConfiabilidad()
     {
         Excel::import(new ProderiConfiabilidad, storage_path('app/confiabilidad.xlsx'));
         return 'ok';
     }
+    // ================================
+    // FIN proderiConfiabilidad() — LEGACY
+    // ================================
 
+    // ================================
+    // provider_create() — LEGACY tipos de servicio: Poligrafia, Visita domiciliaria
+    // ================================
     public function provider_create()
     {
         DB::beginTransaction();
@@ -150,6 +195,9 @@ class proderiController extends Controller
         }
         DB::commit();
         return "ok";
+    // ================================
+    // FIN provider_create() — LEGACY
+    // ================================
     }
 
     public function user_create()
@@ -208,6 +256,9 @@ class proderiController extends Controller
         return "ok";
     }
 
+    // ================================
+    // poligrafia_create() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     public function poligrafia_create()
     {
         DB::beginTransaction();
@@ -313,9 +364,15 @@ class proderiController extends Controller
         }
         DB::commit();
         return "ok";
+    // ================================
+    // FIN poligrafia_create() — LEGACY
+    // ================================
     }
 
 
+    // ================================
+    // investigaciones_create() — LEGACY tipos de servicio: Investigaciones
+    // ================================
     public function investigaciones_create()
     {
         DB::beginTransaction();
@@ -376,8 +433,14 @@ class proderiController extends Controller
         }
         DB::commit();
         return "ok";
+    // ================================
+    // FIN investigaciones_create() — LEGACY
+    // ================================
     }
 
+    // ================================
+    // financieros_create() — LEGACY tipos de servicio: Análisis financiero
+    // ================================
     public function financieros_create()
     {
         DB::beginTransaction();
@@ -438,8 +501,14 @@ class proderiController extends Controller
         }
         DB::commit();
         return "ok";
+    // ================================
+    // FIN financieros_create() — LEGACY
+    // ================================
     }
 
+    // ================================
+    // vetting_create() — LEGACY tipos de servicio: Vetting
+    // ================================
     public function vetting_create()
     {
         DB::beginTransaction();
@@ -531,8 +600,14 @@ class proderiController extends Controller
         }
         DB::commit();
         return "ok";
+    // ================================
+    // FIN vetting_create() — LEGACY
+    // ================================
     }
 
+    // ================================
+    // domiciliaria_create() — LEGACY tipos de servicio: Visita domiciliaria
+    // ================================
     public function domiciliaria_create()
     {
         DB::beginTransaction();
@@ -634,6 +709,9 @@ class proderiController extends Controller
         }
         DB::commit();
         return "ok";
+    // ================================
+    // FIN domiciliaria_create() — LEGACY
+    // ================================
     }
 
 

@@ -15,6 +15,9 @@ use App\Models\ProviderModel;
 
 class ProderiSeguridad implements ToCollection,WithHeadingRow, WithMultipleSheets
 {
+    // ================================
+    // collection() — LEGACY tipos de servicio: Estudio de seguridad
+    // ================================
     /**
     * @param Collection $collection
     */
@@ -117,6 +120,9 @@ class ProderiSeguridad implements ToCollection,WithHeadingRow, WithMultipleSheet
             }
         }
         DB::commit();
+    // ================================
+    // FIN collection() — LEGACY
+    // ================================
     }
 
     public function sheets(): array

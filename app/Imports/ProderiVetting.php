@@ -14,6 +14,9 @@ use App\Models\ServiceRequestModel;
 
 class ProderiVetting implements ToCollection,WithHeadingRow, WithMultipleSheets
 {
+    // ================================
+    // collection() — LEGACY tipos de servicio: Vetting
+    // ================================
     /**
     * @param Collection $collection
     */
@@ -94,6 +97,9 @@ class ProderiVetting implements ToCollection,WithHeadingRow, WithMultipleSheets
             }
         }
         DB::commit();
+    // ================================
+    // FIN collection() — LEGACY
+    // ================================
     }
 
     public function sheets(): array

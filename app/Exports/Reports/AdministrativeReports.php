@@ -25,6 +25,9 @@ class AdministrativeReports implements FromCollection, WithCustomStartCell, With
     {
         $this->filters = $filters;
     }
+    // ================================
+    // collection() — LEGACY tipos de servicio: Poligrafia, Visita domiciliaria, Estudio de seguridad, Estudio de confiabilidad
+    // ================================
     /**
     * @return \Illuminate\Support\Collection
     */
@@ -37,6 +40,9 @@ class AdministrativeReports implements FromCollection, WithCustomStartCell, With
         }
         $this->filters['status'] = 'Realizado';
         return ServiceRequests::generalreports($this->filters);
+    // ================================
+    // FIN collection() — LEGACY
+    // ================================
     }
 
     public function startCell():string
@@ -240,6 +246,9 @@ class AdministrativeReports implements FromCollection, WithCustomStartCell, With
         ];
     }
 
+    // ================================
+    // map() — LEGACY tipos de servicio: Poligrafia, Visita domiciliaria (costos de proveedor)
+    // ================================
     public function map($row): Array
     {
         $operador = $row?->operador_name . " " . $row->operador_lastname ?? '';
@@ -334,5 +343,8 @@ class AdministrativeReports implements FromCollection, WithCustomStartCell, With
             $row->status_payment_supplier,
             $row->date_modify_num_siigo,
         ];
+    // ================================
+    // FIN map() — LEGACY
+    // ================================
     }
 }

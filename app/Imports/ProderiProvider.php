@@ -12,6 +12,9 @@ use App\Models\ProviderModel;
 
 class ProderiProvider implements ToCollection,WithHeadingRow, WithMultipleSheets
 {
+    // ================================
+    // collection() — LEGACY tipos de servicio: Poligrafia, Visita domiciliaria
+    // ================================
     /**
     * @param Collection $collection
     */
@@ -45,6 +48,9 @@ class ProderiProvider implements ToCollection,WithHeadingRow, WithMultipleSheets
             ]);
         }
         DB::commit();
+    // ================================
+    // FIN collection() — LEGACY
+    // ================================
     }
 
     public function sheets(): array

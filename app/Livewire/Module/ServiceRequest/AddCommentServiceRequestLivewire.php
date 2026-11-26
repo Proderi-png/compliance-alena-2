@@ -109,6 +109,9 @@ class AddCommentServiceRequestLivewire extends Component implements HasForms
         ]);
     }
 
+    // ================================
+    // save() — LEGACY tipos de servicio: Poligrafia, Visita domiciliaria, Estudio de seguridad, Estudio de confiabilidad
+    // ================================
     private function save()
     {
         $services = [
@@ -142,6 +145,9 @@ class AddCommentServiceRequestLivewire extends Component implements HasForms
         {
             Mail::queue(new NotificationVisitResultMail( $this->code, $this->serviceRequest,$this->response));
         }
+    // ================================
+    // FIN save() — LEGACY
+    // ================================
     }
 
     protected $rules = [

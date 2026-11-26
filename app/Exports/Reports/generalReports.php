@@ -253,6 +253,9 @@ class generalReports implements FromCollection, WithCustomStartCell, WithHeading
         ]);
     }
 
+    // ================================
+    // map() — LEGACY tipos de servicio: Poligrafia, Visita domiciliaria
+    // ================================
     public function map($row): Array
     {
         $operador = $row?->operador_name . " " . $row->operador_lastname ?? '';
@@ -368,6 +371,9 @@ class generalReports implements FromCollection, WithCustomStartCell, WithHeading
             $row->date_modify_num_siigo,
 
         ];
+    // ================================
+    // FIN map() — LEGACY
+    // ================================
     }
 
     private function convertUrl($formats)

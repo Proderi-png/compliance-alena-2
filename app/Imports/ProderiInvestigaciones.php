@@ -14,6 +14,9 @@ use App\Models\ServiceRequestModel;
 
 class ProderiInvestigaciones implements ToCollection,WithHeadingRow, WithMultipleSheets
 {
+    // ================================
+    // collection() — LEGACY tipos de servicio: Investigaciones
+    // ================================
     /**
     * @param Collection $collection
     */
@@ -68,6 +71,9 @@ class ProderiInvestigaciones implements ToCollection,WithHeadingRow, WithMultipl
             }
         }
         DB::commit();
+    // ================================
+    // FIN collection() — LEGACY
+    // ================================
     }
 
     public function sheets(): array

@@ -34,6 +34,9 @@ class AdministrativeReports extends Component
         'payment_supplier'      => '',
     ];
 
+    // ================================
+    // mount() — LEGACY tipos de servicio: Poligrafia, Visita domiciliaria, Estudio de seguridad, Estudio de confiabilidad
+    // ================================
     public function mount()
     {
         $this->companies                = CompaniesModel::select('id','name')->whereNotIn('id', [Auth::user()->company_id] )->get()->pluck('name','id')->toArray();
@@ -41,6 +44,9 @@ class AdministrativeReports extends Component
         $this->provider_visit           = ProviderModel::select( 'id','name')->where('status', ProviderModel::ACTIVE)->whereRaw("services REGEXP '.*\"Visita domiciliaria\".*'")->get()->pluck('name','id')->toArray();
         $this->optionsTypeService       = ['Poligrafia', 'Estudio de seguridad', 'Visita domiciliaria','Estudio de confiabilidad'];
         $this->optionsPaymentSupplier   = ServiceRequestModel::PAYMENT_SUPPLIER;
+    // ================================
+    // FIN mount() — LEGACY
+    // ================================
     }
 
     public function generateReports()

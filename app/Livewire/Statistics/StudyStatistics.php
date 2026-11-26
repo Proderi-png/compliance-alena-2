@@ -93,6 +93,9 @@ class StudyStatistics extends Component
     }
 
 
+    // ================================
+    // render() — LEGACY tipos de servicio: Estudio de confiabilidad
+    // ================================
     public function render()
 {
     // Obtener solo los registros del servicio "Vetting"
@@ -210,6 +213,9 @@ class StudyStatistics extends Component
        'lineChartModel' => $lineChartModel,
        'pieChartModel' =>$pieChartModel,
     ]);
+    // ================================
+    // FIN render() — LEGACY
+    // ================================
 }
 
 }

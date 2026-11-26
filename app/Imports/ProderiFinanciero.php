@@ -15,6 +15,9 @@ use App\Models\ServiceRequestModel;
 
 class ProderiFinanciero implements ToCollection,WithHeadingRow, WithMultipleSheets
 {
+    // ================================
+    // collection() — LEGACY tipos de servicio: Análisis financiero
+    // ================================
     /**
     * @param Collection $collection
     */
@@ -69,6 +72,9 @@ class ProderiFinanciero implements ToCollection,WithHeadingRow, WithMultipleShee
             }
         }
         DB::commit();
+    // ================================
+    // FIN collection() — LEGACY
+    // ================================
     }
 
     public function sheets(): array

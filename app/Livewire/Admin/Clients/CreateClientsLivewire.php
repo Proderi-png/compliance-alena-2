@@ -431,6 +431,9 @@ class CreateClientsLivewire extends Component implements Forms\Contracts\HasForm
         ];
     }
 
+    // ================================
+    // validateService() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     private function validateService($get)
     {
         $status = false;
@@ -440,6 +443,9 @@ class CreateClientsLivewire extends Component implements Forms\Contracts\HasForm
             }
         }
         return $status;
+    // ================================
+    // FIN validateService() — LEGACY
+    // ================================
     }
 
 

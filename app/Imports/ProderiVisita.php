@@ -15,6 +15,9 @@ use App\Models\ProviderModel;
 
 class ProderiVisita implements ToCollection,WithHeadingRow, WithMultipleSheets
 {
+    // ================================
+    // collection() — LEGACY tipos de servicio: Visita domiciliaria
+    // ================================
     /**
     * @param Collection $collection
     */
@@ -107,6 +110,9 @@ class ProderiVisita implements ToCollection,WithHeadingRow, WithMultipleSheets
             }
         }
         DB::commit();
+    // ================================
+    // FIN collection() — LEGACY
+    // ================================
     }
 
     public function sheets(): array

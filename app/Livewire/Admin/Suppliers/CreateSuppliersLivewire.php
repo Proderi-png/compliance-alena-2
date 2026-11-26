@@ -70,6 +70,9 @@ class CreateSuppliersLivewire extends Component implements Forms\Contracts\HasFo
         ]);
     }
 
+    // ================================
+    // getFormSchema() — LEGACY tipos de servicio: Poligrafia, Visita domiciliaria
+    // ================================
     protected function getFormSchema(): array
     {
         $availableOptions = [
@@ -259,8 +262,14 @@ class CreateSuppliersLivewire extends Component implements Forms\Contracts\HasFo
 
                 ]),
         ];
+    // ================================
+    // FIN getFormSchema() — LEGACY
+    // ================================
     }
 
+    // ================================
+    // validateService() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     private function validateService($get)
     {
         $status = false;
@@ -271,6 +280,9 @@ class CreateSuppliersLivewire extends Component implements Forms\Contracts\HasFo
             }
         }
         return $status;
+    // ================================
+    // FIN validateService() — LEGACY
+    // ================================
     }
 
 

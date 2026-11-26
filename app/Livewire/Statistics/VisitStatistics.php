@@ -93,6 +93,9 @@ class VisitStatistics extends Component
     }
 
 
+    // ================================
+    // render() — LEGACY tipos de servicio: Visita domiciliaria
+    // ================================
     public function render()
 {
     // Obtener solo los registros del servicio "Vetting"
@@ -210,6 +213,9 @@ class VisitStatistics extends Component
        'lineChartModel' => $lineChartModel,
        'pieChartModel' =>$pieChartModel,
     ]);
+    // ================================
+    // FIN render() — LEGACY
+    // ================================
 }
 
 }

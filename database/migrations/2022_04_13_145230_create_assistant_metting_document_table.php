@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::create('assistant_metting_document', function (Blueprint $table) {
-            $table->id('id')->autoIncrement()->primary();
+            $table->id();
             $table->foreignId('assistant_id')->references('id')->on('assistants')->onDelete('cascade');
             $table->foreignId('metting_document_id')->references('id')->on('metting_documents')->onDelete('cascade');
 

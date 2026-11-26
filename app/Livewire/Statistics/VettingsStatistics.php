@@ -78,6 +78,9 @@ class VettingsStatistics extends Component
     }
 
 
+    // ================================
+    // render() — LEGACY tipos de servicio: Vetting
+    // ================================
     public function render()
 {
     // Obtener solo los registros del servicio "Vetting"
@@ -192,6 +195,9 @@ class VettingsStatistics extends Component
         'lineChartModel' => $lineChartModel,
         'pieChartModel' =>$pieChartModel,
     ]);
+    // ================================
+    // FIN render() — LEGACY
+    // ================================
 }
 
 }

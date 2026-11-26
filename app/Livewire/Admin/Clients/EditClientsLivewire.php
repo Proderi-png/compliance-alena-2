@@ -429,6 +429,9 @@ class EditClientsLivewire extends Component implements Forms\Contracts\HasForms
         return $transformedServices;
     }
 
+    // ================================
+    // validateService() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     private function validateService($get)
     {
         $status = false;
@@ -439,6 +442,9 @@ class EditClientsLivewire extends Component implements Forms\Contracts\HasForms
             }
         }
         return $status;
+    // ================================
+    // FIN validateService() — LEGACY
+    // ================================
     }
 
     public function placeholder()

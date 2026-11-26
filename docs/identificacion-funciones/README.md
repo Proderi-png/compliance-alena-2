@@ -41,3 +41,7 @@ El retiro todavía no está completo: quedan referencias y funcionalidades hist�
 Se retiraron los filtros de proveedores de poligrafía y visita domiciliaria de los informes general y administrativo, y la ruta de estadísticas de investigaciones. La gestión de proveedores ya no tenía rutas registradas; sus datos históricos se conservan.
 
 El retiro sigue incompleto: permanecen componentes, importaciones, filtros internos y otras referencias históricas, que requieren revisión antes de eliminarlos sin afectar DD y DDI. Los detalles están en [detalle-cambios.md](detalle-cambios.md).
+
+## Registro de cambios pendientes
+
+El commit global incorpora las marcas de identificación que permanecían sin confirmar y otros cambios previos del proyecto, incluidos requisitos de PHP y Laravel, una migración y archivos de dependencias y recursos de Filament. Su inclusión no implica que se haya completado el retiro de los servicios históricos.

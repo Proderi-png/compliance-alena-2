@@ -43,6 +43,9 @@ class GeneralReports extends Component
         'status'                => ''
     ];
 
+    // ================================
+    // mount() — LEGACY tipos de servicio: Poligrafia, Visita domiciliaria (filtro de proveedores)
+    // ================================
     public function mount()
     {
         $this->companies                = CompaniesModel::select('id','name')->whereNotIn('id', [Auth::user()->company_id] )->get()->pluck('name','id')->toArray();
@@ -54,6 +57,9 @@ class GeneralReports extends Component
         $this->optionsStatusService     = ServiceRequestModel::STATUS;
         $this->optionsResult            = ServiceRequestModel::RESULT;
         $this->optionsOperador          = User::select('id','name','lastname')->where('operador', 2)->get()->pluck('full_name','id')->toArray();
+    // ================================
+    // FIN mount() — LEGACY
+    // ================================
     }
 
     public function generateReports()

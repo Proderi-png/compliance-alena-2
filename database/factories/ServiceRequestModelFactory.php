@@ -11,6 +11,9 @@ use App\Models\User;
  */
 class ServiceRequestModelFactory extends Factory
 {
+    // ================================
+    // definition() — LEGACY tipos de servicio: Poligrafia, Visita domiciliaria, Estudio de seguridad, Estudio de confiabilidad, Vetting, Investigaciones, Análisis financiero
+    // ================================
     /**
      * Define the model's default state.
      *
@@ -59,5 +62,8 @@ class ServiceRequestModelFactory extends Factory
             'created_at' => $this->faker->dateTimeBetween('-6 months', 'now'),
             'updated_at' => $this->faker->dateTimeBetween('-6 months', 'now')
         ];
+    // ================================
+    // FIN definition() — LEGACY
+    // ================================
     }
 }

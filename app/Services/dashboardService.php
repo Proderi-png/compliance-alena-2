@@ -55,6 +55,9 @@ public function getRequestsByYearAndMonth()
     }
 
 
+    // ================================
+    // getRequestsByYearAndMonthFiltered() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     public function getRequestsByYearAndMonthFiltered()
     {
         $data = ServiceRequest::where('type_service', 'Poligrafia')
@@ -69,8 +72,14 @@ public function getRequestsByYearAndMonth()
         ->get();
 
         return $data;
+    // ================================
+    // FIN getRequestsByYearAndMonthFiltered() — LEGACY
+    // ================================
     }
 
+    // ================================
+    // getRequestsByTypeServiceFiltered() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     public function getRequestsByTypeServiceFiltered()
     {
         // No es necesario filtrar aquí, ya que solo mostraremos "Poligrafia"
@@ -81,8 +90,14 @@ public function getRequestsByYearAndMonth()
         ->get();
 
         return $data;
+    // ================================
+    // FIN getRequestsByTypeServiceFiltered() — LEGACY
+    // ================================
     }
 
+    // ================================
+    // getRequestsByStatusFiltered() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     public function getRequestsByStatusFiltered()
     {
         $data = ServiceRequest::where('type_service', 'Poligrafia')
@@ -91,8 +106,14 @@ public function getRequestsByYearAndMonth()
         ->get();
 
         return $data;
+    // ================================
+    // FIN getRequestsByStatusFiltered() — LEGACY
+    // ================================
     }
 
+    // ================================
+    // getRequestsByCityFiltered() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     public function getRequestsByCityFiltered()
     {
         $data = ServiceRequest::where('type_service', 'Poligrafia')
@@ -101,8 +122,14 @@ public function getRequestsByYearAndMonth()
         ->get();
 
         return $data;
+    // ================================
+    // FIN getRequestsByCityFiltered() — LEGACY
+    // ================================
     }
 
+    // ================================
+    // getRequestsByUserFiltered() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     public function getRequestsByUserFiltered()
     {
         $data = ServiceRequest::where('type_service', 'Poligrafia')
@@ -113,8 +140,14 @@ public function getRequestsByYearAndMonth()
         // Puedes unir con la tabla de usuarios para obtener nombres en lugar de IDs si lo deseas
 
         return $data;
+    // ================================
+    // FIN getRequestsByUserFiltered() — LEGACY
+    // ================================
     }
 
+    // ================================
+    // getResultsByRequest() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     public function getResultsByRequest()
     {
         $data = ServiceRequest::where('type_service', 'Poligrafia')
@@ -123,8 +156,14 @@ public function getRequestsByYearAndMonth()
         ->get();
 
         return $data;
+    // ================================
+    // FIN getResultsByRequest() — LEGACY
+    // ================================
     }
 
+    // ================================
+    // getTop5UsersWithMostRequests() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     public function getTop5UsersWithMostRequests()
     {
         $data = ServiceRequest::where('type_service', 'Poligrafia')
@@ -137,8 +176,14 @@ public function getRequestsByYearAndMonth()
         // Puedes unir con la tabla de usuarios para obtener nombres en lugar de IDs si lo deseas
 
         return $data;
+    // ================================
+    // FIN getTop5UsersWithMostRequests() — LEGACY
+    // ================================
     }
 
+    // ================================
+    // getRequestsByProvider() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     public function getRequestsByProvider()
     {
         $data = ServiceRequest::where('type_service', 'Poligrafia')
@@ -149,8 +194,14 @@ public function getRequestsByYearAndMonth()
         // Puedes unir con la tabla de proveedores para obtener nombres en lugar de IDs si lo deseas
 
         return $data;
+    // ================================
+    // FIN getRequestsByProvider() — LEGACY
+    // ================================
     }
 
+    // ================================
+    // getRequestsByClient() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     public function getRequestsByClient()
     {
         $data = ServiceRequest::where('type_service', 'Poligrafia')
@@ -161,4 +212,7 @@ public function getRequestsByYearAndMonth()
             ->get();
 
         return $data;
+    // ================================
+    // FIN getRequestsByClient() — LEGACY
+    // ================================
     }

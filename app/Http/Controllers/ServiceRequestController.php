@@ -260,6 +260,9 @@ class ServiceRequestController extends Controller
             return StorageService::download(["file" => $url_document]);
         }
     }
+    // ================================
+    // sendComments() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     public function sendComments($base64)
     {
 
@@ -296,6 +299,9 @@ class ServiceRequestController extends Controller
             'service' => $data['servicio'],
             'code' => $serviceRequest->code,
         ]);
+    // ================================
+    // FIN sendComments() — LEGACY
+    // ================================
     }
 
     public function getParamsBase64($dataBase64)

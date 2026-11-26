@@ -16,6 +16,9 @@ use App\Models\ServiceRequestModel;
 
 class ProderiPoligrafia implements ToCollection,WithHeadingRow, WithMultipleSheets
 {
+    // ================================
+    // collection() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     /**
     * @param Collection $collection
     */
@@ -110,6 +113,9 @@ class ProderiPoligrafia implements ToCollection,WithHeadingRow, WithMultipleShee
 
         }
         DB::commit();
+    // ================================
+    // FIN collection() — LEGACY
+    // ================================
     }
 
     public function sheets(): array

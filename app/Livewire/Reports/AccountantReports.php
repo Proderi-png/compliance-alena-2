@@ -29,12 +29,18 @@ class AccountantReports extends Component
         'status_accounting'     => '',
     ];
 
+    // ================================
+    // mount() — LEGACY tipos de servicio: Poligrafia, Visita domiciliaria, Estudio de seguridad, Estudio de confiabilidad
+    // ================================
     public function mount()
     {
 
         $this->optionsTypeService       = ['Poligrafia', 'Estudio de seguridad', 'Visita domiciliaria','Estudio de confiabilidad'];
         $this->optionsStatusAccounting  = ServiceRequestModel::STATUS_ACCOUNTING;
         $this->companies                = CompaniesModel::select('id','name')->whereNotIn('id', [Auth::user()->company_id] )->get()->pluck('name','id')->toArray();
+    // ================================
+    // FIN mount() — LEGACY
+    // ================================
     }
 
     public function generateReports()

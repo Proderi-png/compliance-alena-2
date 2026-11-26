@@ -13,6 +13,9 @@ use Filament\Forms\Get;
 
 trait FormCustomTrait
 {
+    // ================================
+    // SelectProvider() — LEGACY tipos de servicio: Poligrafia
+    // ================================
     public function SelectProvider(array $prop = [])
     {
         $visible             = $prop['visible']             ?? true;
@@ -39,6 +42,9 @@ trait FormCustomTrait
             !is_null($visibilityCondition),
             fn (Select $component) => $component->visible($visibilityCondition)
         );
+    // ================================
+    // FIN SelectProvider() — LEGACY
+    // ================================
     }
 
     public function DateTimePicker(array $prop = [])

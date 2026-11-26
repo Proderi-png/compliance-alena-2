@@ -15,6 +15,9 @@ use App\Models\ProviderModel;
 
 class ProderiConfiabilidad implements ToCollection,WithHeadingRow, WithMultipleSheets
 {
+    // ================================
+    // collection() — LEGACY tipos de servicio: Estudio de confiabilidad
+    // ================================
     /**
     * @param Collection $collection
     */
@@ -139,6 +142,9 @@ class ProderiConfiabilidad implements ToCollection,WithHeadingRow, WithMultipleS
             }
         }
         DB::commit();
+    // ================================
+    // FIN collection() — LEGACY
+    // ================================
     }
 
     public function sheets(): array
