@@ -16,14 +16,6 @@ class StatisticsController extends Controller
         return view('module.servicerequest.statistics.vettings');
     }
 
-    public function visit()
-    {
-        return view('module.servicerequest.statistics.visit');
-    }
-    public function polygraphy()
-    {
-        return view('module.servicerequest.statistics.polygraphy');
-    }
     public function study()
     {
         return view('module.servicerequest.statistics.study');

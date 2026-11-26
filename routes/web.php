@@ -190,7 +190,7 @@ Route::middleware(['auth', 'check.permissions:service.requests,audit.request,Ofi
 |
 | Vistas disponibles:
 | - General: KPIs generales del sistema (root, management)
-| - Por tipo de servicio: Vetting, Visitas, Poligrafía, Estudios, etc. (operadores)
+| - Por tipo de servicio: Vetting, Estudios, etc. (operadores)
 | - Debidas Diligencias: Gráficos filtrados por rol (todos los roles autenticados)
 | - Admin: Estadísticas administrativas
 |--------------------------------------------------------------------------
@@ -198,8 +198,6 @@ Route::middleware(['auth', 'check.permissions:service.requests,audit.request,Ofi
 Route::middleware(['auth', 'can:service.statistics'])->group(function () {
     Route::middleware(['check.permissions:root,management'])->get('/operaciones/statistics/general', [StatisticsController::class, 'general'])->name('ope.statistics.general');
     Route::middleware(['can:operador.service'])->get('/operaciones/statistics/vetting', [StatisticsController::class, 'vetting'])->name('ope.statistics.vetting');
-    Route::middleware(['can:operador.service'])->get('/operaciones/statistics/visit', [StatisticsController::class, 'visit'])->name('ope.statistics.visit');
-    Route::middleware(['can:operador.service'])->get('/operaciones/statistics/polygraphy', [StatisticsController::class, 'polygraphy'])->name('ope.statistics.polygraphy');
     Route::middleware(['can:operador.service'])->get('/operaciones/statistics/study', [StatisticsController::class, 'study'])->name('ope.statistics.study');
     Route::middleware(['can:operador.service'])->get('/operaciones/statistics/analisis', [StatisticsController::class, 'analisis'])->name('ope.statistics.analisis');
     Route::middleware(['can:operador.service'])->get('/operaciones/statistics/investigations', [StatisticsController::class, 'investigations'])->name('ope.statistics.investigations');
