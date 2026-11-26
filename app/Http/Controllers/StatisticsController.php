@@ -24,10 +24,6 @@ class StatisticsController extends Controller
     {
         return view('module.servicerequest.statistics.analisis');
     }
-    public function investigations()
-    {
-        return view('module.servicerequest.statistics.investigations');
-    }
     public function administrativo()
     {
         return view('module.servicerequest.statistics.admin');

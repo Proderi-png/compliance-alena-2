@@ -20,6 +20,14 @@ class SupportedServiceTypesTest extends TestCase
     {
         $this->assertFalse(Route::has('ope.statistics.polygraphy'));
         $this->assertFalse(Route::has('ope.statistics.visit'));
+        $this->assertFalse(Route::has('ope.statistics.investigations'));
         $this->assertTrue(Route::has('ope.statistics.duediligences'));
+    }
+
+    public function test_legacy_provider_management_routes_are_not_registered(): void
+    {
+        $this->assertFalse(Route::has('admin.suppliers.index'));
+        $this->assertFalse(Route::has('admin.suppliers.create'));
+        $this->assertFalse(Route::has('admin.suppliers.edit'));
     }
 }

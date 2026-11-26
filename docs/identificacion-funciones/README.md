@@ -35,3 +35,9 @@ Ya existían otras marcas en el proyecto y se conservaron. No se eliminó códig
 Se retiraron sus rutas de estadísticas. El catálogo de solicitudes conserva Debida Diligencia y Debida Diligencia Intensificada, y no se eliminaron los datos históricos.
 
 El retiro todavía no está completo: quedan referencias y funcionalidades históricas pendientes de revisión. Las pruebas específicas de solicitudes pasaron; la suite completa presentó ocho fallos en otras áreas.
+
+## Avance: proveedores e investigaciones
+
+Se retiraron los filtros de proveedores de poligrafía y visita domiciliaria de los informes general y administrativo, y la ruta de estadísticas de investigaciones. La gestión de proveedores ya no tenía rutas registradas; sus datos históricos se conservan.
+
+El retiro sigue incompleto: permanecen componentes, importaciones, filtros internos y otras referencias históricas, que requieren revisión antes de eliminarlos sin afectar DD y DDI. Los detalles están en [detalle-cambios.md](detalle-cambios.md).

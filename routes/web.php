@@ -200,7 +200,6 @@ Route::middleware(['auth', 'can:service.statistics'])->group(function () {
     Route::middleware(['can:operador.service'])->get('/operaciones/statistics/vetting', [StatisticsController::class, 'vetting'])->name('ope.statistics.vetting');
     Route::middleware(['can:operador.service'])->get('/operaciones/statistics/study', [StatisticsController::class, 'study'])->name('ope.statistics.study');
     Route::middleware(['can:operador.service'])->get('/operaciones/statistics/analisis', [StatisticsController::class, 'analisis'])->name('ope.statistics.analisis');
-    Route::middleware(['can:operador.service'])->get('/operaciones/statistics/investigations', [StatisticsController::class, 'investigations'])->name('ope.statistics.investigations');
     Route::middleware(['auth'])->get('/operaciones/statistics/duediligences', [StatisticsController::class, 'duediligences'])->name('ope.statistics.duediligences');
     Route::middleware(['can:admin'])->get('/operaciones/statistics/admin', [StatisticsController::class, 'administrativo'])->name('ope.statistics.admin');
 });
