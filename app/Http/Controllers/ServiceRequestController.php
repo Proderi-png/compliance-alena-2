@@ -260,50 +260,6 @@ class ServiceRequestController extends Controller
             return StorageService::download(["file" => $url_document]);
         }
     }
-    // ================================
-    // sendComments() — LEGACY tipos de servicio: Poligrafia
-    // ================================
-    public function sendComments($base64)
-    {
-
-        // // Decodificar string en base64
-        $data = $this->getParamsBase64($base64);
-        $serviceRequest = ServiceRequests::findResultByCode($data['code']);
-        if (!$serviceRequest) {
-            abort(403, 'Vinculo inexistente o expirado');
-        }
-
-        if ($data['servicio'] == "poligrafia") {
-            $nombreProvider = $serviceRequest->provider_polygraphy->name;
-        } else {
-            $nombreProvider = $serviceRequest->provider_visit->name;
-        }
-
-        if ($data['respuesta'] == "Terminado") {
-            $responseFormat = "Servicio terminado";
-            $title = "Hola " . $nombreProvider . ", gracias por completar tu servicio de " . $serviceRequest->type_service . ", para finalizar envíanos el informe y tienes algun comentarios u observaciones que consideres.";
-            $colorResponse = "primary";
-        } else {
-            $responseFormat = "Servicio cancelado";
-            $title = "Hola " . $nombreProvider . ", ¿cuál es el motivo por el cual cancelas el servicio de " . $serviceRequest->type_service . "?";
-            $colorResponse = "warning";
-        }
-
-        // Renderizar a la vista
-        return view('module.servicerequest.send-comment')->with([
-            'response' => $responseFormat,
-            'colorResponse' => $colorResponse,
-            'title' => $title,
-            'nameProvider' => $nombreProvider,
-            'respond' => $data['respuesta'],
-            'service' => $data['servicio'],
-            'code' => $serviceRequest->code,
-        ]);
-    // ================================
-    // FIN sendComments() — LEGACY
-    // ================================
-    }
-
     public function getParamsBase64($dataBase64)
     {
         // Decodificar base64

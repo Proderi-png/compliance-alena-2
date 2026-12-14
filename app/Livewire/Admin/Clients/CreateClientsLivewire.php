@@ -64,24 +64,6 @@ class CreateClientsLivewire extends Component implements Forms\Contracts\HasForm
     public $payment_immediate;
     public $formats = [];
     public $services = ["type_service" => ""];
-    public $type_of_test = [
-        "1" => [
-            "type_test" => "Preempleo",
-            "costs" => "0"
-        ],
-        "2" => [
-            "type_test" => "Rutina",
-            "costs" => "0"
-        ],
-        "3" => [
-            "type_test" => "Confirmatorio",
-            "costs" => "0"
-        ],
-        "4" => [
-            "type_test" => "Especifica",
-            "costs" => "0"
-        ],
-    ];
 
     public function mount(): void
     {
@@ -387,39 +369,6 @@ class CreateClientsLivewire extends Component implements Forms\Contracts\HasForm
                                     ->reorderable(false)
                                     ->required()
                                     ->maxItems(7)
-                            ]),
-                        Grid::make(1)
-                            ->schema([
-                                Repeater::make('type_of_test')
-                                    ->label('tipo de prueba')
-                                    ->reactive()
-                                    ->schema([
-                                        Select::make('type_test')
-                                            ->label('Estado')
-                                            ->reactive()
-                                            ->required()
-                                            ->options([
-                                                'Preempleo' => 'Preempleo',
-                                                'Rutina' => 'Rutina',
-                                                'Especifica' => 'Especifica',
-                                                'Confirmatorio' => 'Confirmatorio'
-                                            ])
-                                            ->disableOptionsWhenSelectedInSiblingRepeaterItems(),
-                                        TextInput::make('costs')
-                                            ->label('Costo del servicio')
-                                            ->required()
-                                            ->numeric(),
-                                    ])
-                                    ->columns(2)
-                                    ->defaultItems(4)
-                                    ->deletable(false)
-                                    ->reorderable(false)
-                                    ->required()
-                                    ->maxItems(4)
-                                    ->visible(function (Get $get) {
-                                        return $this->validateService($get('services'));
-
-                                    })
                             ])
                     ]),
             ])
@@ -429,23 +378,6 @@ class CreateClientsLivewire extends Component implements Forms\Contracts\HasForm
                 ->submitAction(new HtmlString('<button class="btn btn-primary" type="submit">Submit</button>'))
 
         ];
-    }
-
-    // ================================
-    // validateService() — LEGACY tipos de servicio: Poligrafia
-    // ================================
-    private function validateService($get)
-    {
-        $status = false;
-        foreach ($get as $item) {
-            if ($item['type_service'] == "Poligrafia") {
-                $status = true;
-            }
-        }
-        return $status;
-    // ================================
-    // FIN validateService() — LEGACY
-    // ================================
     }
 
 
@@ -483,7 +415,6 @@ class CreateClientsLivewire extends Component implements Forms\Contracts\HasForm
             'billing_time' => $this->billing_time,
             'payment_days' => $this->payment_days,
             'services' => $this->decodeService($this->services, ['type_service', 'cost']),
-            'type_of_test' => $this->decodeService($this->type_of_test, ['type_test', 'costs']),
             'formats' => $this->formats,
             'status' => $this->status,
             'contract' => $this->contract

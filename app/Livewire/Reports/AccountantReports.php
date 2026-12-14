@@ -35,7 +35,7 @@ class AccountantReports extends Component
     public function mount()
     {
 
-        $this->optionsTypeService       = ['Poligrafia', 'Estudio de seguridad', 'Visita domiciliaria','Estudio de confiabilidad'];
+        $this->optionsTypeService       = ServiceRequestModel::TYPE_SERVICE;
         $this->optionsStatusAccounting  = ServiceRequestModel::STATUS_ACCOUNTING;
         $this->companies                = CompaniesModel::select('id','name')->whereNotIn('id', [Auth::user()->company_id] )->get()->pluck('name','id')->toArray();
     // ================================

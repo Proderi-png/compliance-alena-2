@@ -55,8 +55,6 @@
                 <th>Tipo de servicio</th>
                 <th>Evaluado</th>
                 <th>identificación</th>
-                <th>proveedor de visita</th>
-                <th>proveedor de poligrafia</th>
                 <th>estado</th>
                 <th>creado</th>
               </tr>
@@ -70,15 +68,13 @@
                             <td>{{$item->type_service}}</td>
                             <td>{{$item->name_of_the_evaluated}}</td>
                             <td>{{$item->identification_number}}</td>
-                            <td>{{$item->provider_visit_name}}</td>
-                            <td>{{$item->provider_polygraphy_name}}</td>
                             <td>{{$item->status_payment_supplier}}</td>
                             <td>{{$item->created_at}}</td>
                         </tr>
                     @endforeach
                 @else
                 <tr class="hover:bg-base-100">
-                    <td colspan="9" class="text-center">Sin registros</td>
+                    <td colspan="7" class="text-center">Sin registros</td>
 
                 </tr>
                 @endif

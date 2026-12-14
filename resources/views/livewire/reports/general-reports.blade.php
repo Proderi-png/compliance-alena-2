@@ -98,8 +98,6 @@
                 <th>concepto</th>
                 <th>¿Es PEP?</th>
                 <th>empresa</th>
-                <th>proveedor de visita</th>
-                <th>proveedor de poligrafia</th>
                 <th>creado</th>
               </tr>
             </thead>
@@ -115,8 +113,6 @@
                             <td>{{$item->result}}</td>
                             <td><span class="badge @if($item->is_pep === 'Sí') badge-error @else badge-success @endif">{{$item->is_pep ?? '-'}}</span></td>
                             <td>{{$item->companies}}</td>
-                            <td>{{$item->provider_visit_name}}</td>
-                            <td>{{$item->provider_polygraphy_name}}</td>
                             <td>{{$item->created_at}}</td>
                         </tr>
                     @endforeach

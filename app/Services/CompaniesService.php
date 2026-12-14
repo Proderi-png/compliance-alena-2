@@ -2,6 +2,7 @@
 namespace App\Services;
 
 use App\Models\CompaniesModel;
+use App\Models\ServiceRequestModel;
 use Illuminate\Support\Facades\Auth;
 
 class CompaniesService
@@ -59,7 +60,7 @@ class CompaniesService
         return array_merge($accumulator, $opcionesDelItem);
         }, []);
 
-        return $ca;
+        return array_intersect_key($ca, array_flip(ServiceRequestModel::TYPE_SERVICE));
     }
 
 }

@@ -42,3 +42,69 @@ Revisar las referencias y funciones restantes antes de retirar más código, com
 - Se amplió la prueba de rutas para verificar que las estadísticas de investigaciones no estén registradas y que la ruta de DD permanezca disponible.
 
 **Alcance pendiente:** permanecen componentes e importaciones de investigaciones y proveedores, consultas y filtros internos, y otras referencias históricas. Este avance no representa la eliminación completa de estas funcionalidades. No se modificó la lógica de DD ni DDI ni se eliminaron datos históricos.
+
+## Avance: seguridad, confiabilidad y Vetting
+
+- Se retiraron las rutas, métodos, componentes y vistas de estadísticas específicos de Vetting y estudio de confiabilidad.
+- Se retiraron los importadores dedicados a los tres servicios y los métodos correspondientes del controlador de importaciones, incluida la importación CSV de Vetting.
+- Se retiraron sus opciones de los filtros contables y administrativos, así como los dos estudios de los filtros de informes y exportación administrativos.
+- Se conservan las tablas, relaciones y consultas compartidas para no eliminar ni inutilizar los registros históricos. Quedan referencias históricas, como estados antiguos, comentarios y campos usados en informes compartidos. Esto no equivale a borrar todas las referencias de esos nombres.
+- Las pruebas de solicitudes verifican que DD y DDI sigan en el catálogo y que las rutas de estadísticas retiradas no estén registradas.
+
+## Avance adicional: poligrafía, visita, investigaciones y análisis financiero
+
+Se retiraron los componentes y vistas de estadísticas específicos de los cuatro servicios, la última ruta de estadísticas de análisis financiero y los importadores Excel dedicados. Los filtros contables y administrativos y el filtro de la exportación administrativa se actualizaron para DD y DDI.
+
+En esa etapa aún quedaban métodos de importación CSV y de proveedores en `proderiController.php`, así como código compartido de reportes y referencias históricas. No se borraron datos históricos.
+
+### Limpieza posterior
+
+Se retiraron las importaciones Excel y CSV de proveedores antiguos y las consultas que cargaban proveedores para filtros ya retirados de los informes. Se conserva la importación de usuarios.
+
+### Puntos de entrada retirados
+
+Se retiraron los cuatro métodos de importación CSV mencionados arriba, conservando la importación de usuarios. También se retiraron la ruta, el formulario y los correos del flujo de respuestas de proveedores de poligrafía y visita.
+
+`CompaniesService::pluckService()` limita las opciones al catálogo DD/DDI, pero sigue respetando los servicios contratados y no modifica los datos almacenados. Las pruebas de solicitudes pasaron con 22 pruebas y 79 aserciones; las vistas Blade compilaron. La limpieza total aún requiere revisar componentes antiguos sin rutas y referencias históricas compartidas.
+
+### Componentes antiguos de proveedores
+
+Se retiraron los componentes Livewire y vistas de administración de proveedores sin rutas, sus métodos en `AdminController`, el servicio utilizado exclusivamente por esos componentes y el selector sin llamadas de `FormCustomTrait`. La tabla y el modelo de proveedores permanecen para las consultas históricas compartidas.
+
+Se regeneró el autoload de Composer sin ejecutar scripts, porque el mapa anterior apuntaba a clases eliminadas. Las pruebas de solicitudes pasaron: 22 pruebas y 82 aserciones, con avisos de deprecación. Composer también advirtió sobre el nombre de archivo existente de `SharePointService`, que no se modificó.
+
+### Listados e informes en pantalla
+
+Se retiraron los campos de proveedores y fechas de visita y poligrafía de los cinco listados contables y administrativos. También se retiraron las columnas de proveedores de los informes general y administrativo en pantalla y las propiedades de filtros de proveedores sin uso en el generador de informes. Los datos y las exportaciones históricas se conservaron; estas últimas todavía necesitan revisión.
+
+### Revisión adicional
+
+Se retiraron las consultas de estadísticas de poligrafía sin llamadas en `app/Services/dashboardService.php`, conservando el resto de ese archivo. Se añadió una prueba que confirma que el selector de una empresa no otorga servicios DD/DDI que no tiene contratados. Las exportaciones Excel aún contienen columnas históricas y deben revisarse conjuntamente con sus estilos y mapeos.
+
+### Exportación contable
+
+Se retiraron de la exportación contable las columnas de tipo de prueba y fechas de poligrafía y visita. Se ajustaron sus datos, encabezados, agrupaciones visuales y rango de filtro de Excel. `tests/Unit/AccountantReportsTest.php` verifica la alineación de columnas para DD y DDI.
+
+### Exportación general
+
+Se retiraron los bloques del poligrafista y visitador, las fechas y tipo de prueba y el comentario al poligrafista. Se ajustaron los rangos de estilo y el mapeo; el número de factura de proveedor se conserva sin derivar un prefijo del tipo de factura del proveedor antiguo. `tests/Feature/Services/GeneralReportsExportTest.php` comprueba la alineación para DD y DDI.
+
+### Exportación administrativa
+
+Se retiraron los bloques de poligrafista y visitador, el tipo de prueba y las fechas específicas de esos servicios. Se ajustaron el mapeo, los estilos y el filtro de Excel; el número de factura de proveedor se conserva sin añadir un prefijo derivado del proveedor antiguo. `tests/Unit/AdministrativeReportsTest.php` comprueba la alineación para DD y DDI. Las pruebas de las tres exportaciones pasaron con 30 aserciones.
+
+### Consultas compartidas de informes
+
+Se retiraron de `generalreports()` y `paginatereports()` las uniones, campos y filtros de proveedores, pruebas de poligrafía y Vetting que las vistas y exportaciones ya no usaban. Las tablas y sus registros no se modificaron. `tests/Feature/Services/ServiceReportsQueryTest.php` verifica los filtros de DD y DDI, la empresa y la conservación de un registro histórico de Vetting.
+
+### Exportación de solicitudes
+
+Se retiraron los campos de tipo de prueba de poligrafía y centro de costo de Vetting de `ServiceRequestExport`, tanto de los encabezados como del mapeo. `tests/Feature/Services/ServiceRequestExportTest.php` verifica los valores y la alineación para DD y DDI. Los datos históricos no se modificaron.
+
+### Formularios de clientes
+
+Se retiraron los campos ocultos de tipo de prueba de poligrafía y sus validaciones en los formularios de creación y edición de clientes. La edición ya no sobrescribe el dato histórico `type_of_test`. También se retiró `findResultByCode()`, consulta sin llamadas del antiguo flujo de proveedores. `tests/Feature/Services/ClientLegacyTestTypesTest.php` verifica que la edición preserve ese dato histórico y el servicio DD.
+
+### Edición de solicitudes
+
+Se retiraron del formulario de edición las propiedades y la carga del tipo de prueba de poligrafía y del centro de costo de Vetting. Se retiró también un selector de estados antiguos sin llamadas. `tests/Feature/ServiceRequest/EditServiceRequestFileHydrationTest.php` comprueba que el formulario abra solicitudes tanto DD como DDI.

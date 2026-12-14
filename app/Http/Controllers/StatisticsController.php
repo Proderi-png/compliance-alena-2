@@ -11,19 +11,6 @@ class StatisticsController extends Controller
         return view('module.servicerequest.statistics.reports');
     }
 
-    public function vetting()
-    {
-        return view('module.servicerequest.statistics.vettings');
-    }
-
-    public function study()
-    {
-        return view('module.servicerequest.statistics.study');
-    }
-    public function analisis()
-    {
-        return view('module.servicerequest.statistics.analisis');
-    }
     public function administrativo()
     {
         return view('module.servicerequest.statistics.admin');

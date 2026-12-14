@@ -8,45 +8,10 @@ use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\FileUpload;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
-use App\Models\ProviderModel;
 use Filament\Forms\Get;
 
 trait FormCustomTrait
 {
-    // ================================
-    // SelectProvider() — LEGACY tipos de servicio: Poligrafia
-    // ================================
-    public function SelectProvider(array $prop = [])
-    {
-        $visible             = $prop['visible']             ?? true;
-        $visibilityCondition = $prop['visibilityCondition'] ?? null;
-        $required            = $prop['required']            ?? true;
-        $requiredCondition   = $prop['requiredCondition']   ?? null;
-        $servicioBuscado     = $prop['servicioBuscado']     ?? 'Poligrafia';
-        $make                = $prop['make']                ?? 'proveedor';
-        $label               = $prop['label']               ?? 'Seleccione proveedor';
-
-        return  Select::make($make)
-        ->label($label)
-        ->options(
-            ProviderModel::select('id','name')->where('status', ProviderModel::ACTIVE)->whereRaw("services REGEXP '.*\"$servicioBuscado\".*'")->get()->pluck('name','id')
-        )
-        ->searchable()
-        ->required($required)
-        ->when(
-            !is_null($requiredCondition),
-            fn (Select $component) => $component->required($requiredCondition)
-        )
-        ->visible($visible)
-        ->when(
-            !is_null($visibilityCondition),
-            fn (Select $component) => $component->visible($visibilityCondition)
-        );
-    // ================================
-    // FIN SelectProvider() — LEGACY
-    // ================================
-    }
-
     public function DateTimePicker(array $prop = [])
     {
         $visible             = $prop['visible']             ?? true;
@@ -144,18 +109,6 @@ trait FormCustomTrait
                 !is_null($visibilityCondition),
                 fn (RichEditor $component) => $component->visible($visibilityCondition)
             );
-    }
-
-    public function SelectStatus()
-    {
-        return Select::make('status')
-        ->label('Cambio de estado')
-        ->reactive()
-        ->options([
-            "No se presento"            => "No se presento",
-            "Poligrafia reprogramada"   => "Poligrafia reprogramada",
-            "Realizado"                 => "Realizado",
-        ])->required();
     }
 
     public function SelectTypeFile(array $prop = ["make" => "vinculo", "label" => "forma de subir el informe"],bool $visible = true, ?callable $visibilityCondition = null, bool $required = true, ?callable $requiredCondition = null)

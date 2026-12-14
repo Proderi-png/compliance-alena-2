@@ -61,10 +61,6 @@ class ListServiceRequestBilledLivewire extends Component implements HasForms, Ha
                     TextColumn::make('num_fact')->label('Num. de factura')->sortable()->searchable()->toggleable(),
                     TextColumn::make('date_modify_num_fact')->label('Fecha de factura')->sortable()->searchable()->toggleable(),
                     TextColumn::make('date_end_service')->label('Fecha de finalización del servicio')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true)->default('-'),
-                    TextColumn::make('provider_visit.name')->label('proveedor de visita')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
-                    TextColumn::make('date_of_visit')->label('Fecha de visita')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
-                    TextColumn::make('provider_polygraphy.name')->label('proveedor de Poligrafia')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
-                    TextColumn::make('date_of_polygraphy')->label('Fecha de poligrafia')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('workstation')->label('Cargo')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('phone_1')->label('Celular 1')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
                     TextColumn::make('phone_2')->label('Celular 2')->sortable()->searchable()->toggleable(isToggledHiddenByDefault: true),
@@ -125,13 +121,8 @@ class ListServiceRequestBilledLivewire extends Component implements HasForms, Ha
                     ->label('Tipo de servicio')
                     ->multiple()
                     ->options([
-                        'Análisis financiero'       => 'Análisis financiero',
-                        'Estudio de confiabilidad'  => 'Estudio de confiabilidad',
-                        'Estudio de seguridad'      => 'Estudio de seguridad',
-                        'Investigaciones'           => 'Investigaciones',
-                        'Poligrafia'                => 'Poligrafia',
-                        'Vetting'                   => 'Vetting',
-                        'Visita domiciliaria'       => 'Visita domiciliaria',
+                        'Debida Diligencia' => 'Debida Diligencia',
+                        'Debida Diligencia Intensificada' => 'Debida Diligencia Intensificada',
                     ]),
                 SelectFilter::make('user_id')
                     ->label('Cliente')
