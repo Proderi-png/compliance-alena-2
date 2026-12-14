@@ -1,5 +1,27 @@
 # Identificación de funciones por tipo de servicio
 
+## Estado actual
+
+El catálogo de solicitudes contiene **Debida Diligencia (DD)** y **Debida Diligencia Intensificada (DDI)**. El selector de cada empresa muestra únicamente los servicios DD y DDI que tiene contratados; no se modificaron los contratos ni se eliminaron los registros históricos.
+
+Se retiraron importadores, rutas, componentes y vistas específicas de los siete servicios históricos identificados. También se limpiaron partes compartidas de proveedores, formularios, consultas e informes. **Todavía existen referencias y estructuras históricas**, por lo que este documento no certifica que se haya eliminado toda referencia a los servicios anteriores.
+
+Los cambios se organizaron en un commit compartido (`70bbe05`) y un commit por servicio:
+
+| Servicio histórico | Documentación | Commit de componentes exclusivos |
+|---|---|---|
+| Poligrafía | [poligrafia.md](poligrafia.md) | `2f983b4` |
+| Visita domiciliaria | [visita-domiciliaria.md](visita-domiciliaria.md) | `9f92911` |
+| Investigaciones | [investigaciones.md](investigaciones.md) | `e4c9d47` |
+| Análisis financiero | [analisis-financiero.md](analisis-financiero.md) | `f056385` |
+| Estudio de seguridad | [estudio-seguridad.md](estudio-seguridad.md) | `0f83671` |
+| Estudio de confiabilidad | [estudio-confiabilidad.md](estudio-confiabilidad.md) | `2fb6dd1` |
+| Vetting | [vetting.md](vetting.md) | `c9cdb74` |
+
+Antes de esos commits se ejecutaron 30 pruebas dirigidas con 134 aserciones, sin fallos y con avisos de deprecación. No se ejecutó la suite completa en esa etapa; en una ejecución anterior se habían registrado ocho fallos en otras áreas. El detalle del proceso está en [detalle-cambios.md](detalle-cambios.md).
+
+## Antecedentes y avances
+
 Se identificaron funciones relacionadas con servicios distintos de **Debida Diligencia** y **Debida Diligencia Intensificada**, que son los tipos que se busca conservar.
 
 Los servicios históricos identificados son:
@@ -40,7 +62,7 @@ El retiro todavía no está completo: quedan referencias y funcionalidades hist�
 
 Se retiraron los filtros de proveedores de poligrafía y visita domiciliaria de los informes general y administrativo, y la ruta de estadísticas de investigaciones. La gestión de proveedores ya no tenía rutas registradas; sus datos históricos se conservan.
 
-El retiro sigue incompleto: permanecen componentes, importaciones, filtros internos y otras referencias históricas, que requieren revisión antes de eliminarlos sin afectar DD y DDI. Los detalles están en [detalle-cambios.md](detalle-cambios.md).
+En esa etapa aún permanecían componentes, importaciones, filtros internos y otras referencias históricas. Los avances posteriores están en [detalle-cambios.md](detalle-cambios.md).
 
 ## Avance: seguridad, confiabilidad y Vetting
 
@@ -60,7 +82,7 @@ Se retiraron además las importaciones de proveedores de poligrafía y visita y 
 
 ## Limpieza posterior de puntos de entrada
 
-Se retiraron los importadores CSV de los servicios antiguos y el flujo de respuestas de proveedores de poligrafía y visita. El selector de servicios contratados de cada empresa solo ofrece DD y DDI, sin modificar los contratos guardados. Se conservan datos y referencias históricas en reportes; siguen pendientes de revisión otros componentes antiguos sin rutas.
+Se retiraron los importadores CSV de los servicios antiguos y el flujo de respuestas de proveedores de poligrafía y visita. El selector de servicios contratados de cada empresa solo ofrece DD y DDI, sin modificar los contratos guardados. Se conservan datos y referencias históricas.
 
 Se retiraron también los componentes y vistas sin rutas de administración de proveedores antiguos, sus métodos de controlador y el selector de proveedores sin uso. Se conserva la información histórica de proveedores.
 
