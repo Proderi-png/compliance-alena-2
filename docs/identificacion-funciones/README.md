@@ -89,3 +89,5 @@ El formulario de edición de solicitudes dejó de cargar el tipo de prueba de po
 - Detalle de Análisis financiero: [analisis-financiero.md](analisis-financiero.md).
 
 - Detalle de Estudio de seguridad: [estudio-seguridad.md](estudio-seguridad.md).
+
+- Detalle de Estudio de confiabilidad: [estudio-confiabilidad.md](estudio-confiabilidad.md).
