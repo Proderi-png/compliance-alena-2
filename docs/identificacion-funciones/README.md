@@ -79,3 +79,5 @@ La exportación de solicitudes también dejó de incluir el tipo de prueba de po
 Se retiraron los campos ocultos de tipos de prueba de poligrafía de los formularios de clientes y la consulta de resultados de proveedores sin llamadas. Al editar un cliente se conserva la información histórica de tipos de prueba que ya tuviera almacenada.
 
 El formulario de edición de solicitudes dejó de cargar el tipo de prueba de poligrafía y el centro de costo de Vetting. Una prueba comprueba que el formulario siga abriendo solicitudes DD y DDI.
+
+- Detalle de Poligrafía: [poligrafia.md](poligrafia.md).
