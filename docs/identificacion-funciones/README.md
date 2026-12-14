@@ -81,3 +81,5 @@ Se retiraron los campos ocultos de tipos de prueba de poligrafía de los formula
 El formulario de edición de solicitudes dejó de cargar el tipo de prueba de poligrafía y el centro de costo de Vetting. Una prueba comprueba que el formulario siga abriendo solicitudes DD y DDI.
 
 - Detalle de Poligrafía: [poligrafia.md](poligrafia.md).
+
+- Detalle de Visita domiciliaria: [visita-domiciliaria.md](visita-domiciliaria.md).
