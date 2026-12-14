@@ -85,3 +85,5 @@ El formulario de edición de solicitudes dejó de cargar el tipo de prueba de po
 - Detalle de Visita domiciliaria: [visita-domiciliaria.md](visita-domiciliaria.md).
 
 - Detalle de Investigaciones: [investigaciones.md](investigaciones.md).
+
+- Detalle de Análisis financiero: [analisis-financiero.md](analisis-financiero.md).
