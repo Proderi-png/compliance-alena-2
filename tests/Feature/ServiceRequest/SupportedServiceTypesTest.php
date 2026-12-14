@@ -3,11 +3,13 @@
 namespace Tests\Feature\ServiceRequest;
 
 use App\Http\Controllers\proderiController;
+use App\Livewire\Module\ServiceRequest\CreateServiceRequestLivewire;
 use App\Models\CompaniesModel;
 use App\Models\ServiceRequestModel;
 use App\Services\CompaniesService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class SupportedServiceTypesTest extends TestCase
@@ -77,5 +79,21 @@ class SupportedServiceTypesTest extends TestCase
         $this->assertSame([
             'Debida Diligencia' => 'Debida Diligencia',
         ], CompaniesService::pluckService($company->id));
+    }
+
+    public function test_create_form_offers_only_contracted_due_diligence_types(): void
+    {
+        $company = CompaniesModel::factory()->create(['services' => [
+            'Debida Diligencia' => 100,
+            'Debida Diligencia Intensificada' => 200,
+            'Poligrafia' => 300,
+        ]]);
+        $user = \App\Models\User::factory()->create(['company_id' => $company->id]);
+
+        Livewire::actingAs($user)
+            ->test(CreateServiceRequestLivewire::class)
+            ->assertFormFieldExists('type_service', function ($field) {
+                return array_keys($field->getOptions()) === ServiceRequestModel::TYPE_SERVICE;
+            });
     }
 }

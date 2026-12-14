@@ -108,3 +108,17 @@ Se retiraron los campos ocultos de tipo de prueba de poligrafía y sus validacio
 ### Edición de solicitudes
 
 Se retiraron del formulario de edición las propiedades y la carga del tipo de prueba de poligrafía y del centro de costo de Vetting. Se retiró también un selector de estados antiguos sin llamadas. `tests/Feature/ServiceRequest/EditServiceRequestFileHydrationTest.php` comprueba que el formulario abra solicitudes tanto DD como DDI.
+
+## Verificación posterior
+
+Se revisaron las referencias restantes: los estados antiguos aparecen en colores de estadísticas y listados y en la notificación de cambio de estado; `VettingRequestModel` apunta a una tabla histórica; otras coincidencias son comentarios. Se mantuvieron para no eliminar la interpretación de datos anteriores sin una decisión específica.
+
+La suite completa se ejecutó contra SQLite temporal aislada: 8 fallos, 3 pruebas aprobadas y 72 con avisos de deprecación. La raíz devuelve una redirección aunque su prueba espera 200; la prueba de guía crea permisos sin el `title` obligatorio; las pruebas de contraseña esperan una notificación de Laravel mientras el usuario envía `ResetPasswordNotification`; y la plantilla del concepto solo muestra el nombre del operador si hay firma, aunque una prueba espera verlo sin firma. El fallo de registro requiere investigación adicional.
+
+Las pruebas dirigidas de solicitudes, consultas y exportaciones pasaron con 139 aserciones. Se agregaron verificaciones automáticas del selector de creación y de estadísticas para DD y DDI. No se realizó la comprobación manual autenticada en navegador ni el envío completo de solicitudes desde la interfaz.
+
+### Estado al detener las pruebas
+
+PHPUnit se configuró para usar SQLite en memoria y evitar utilizar la base de desarrollo. Se ajustaron las pruebas de la redirección de inicio, la notificación personalizada de recuperación de contraseña y los datos y aislamiento de la guía.
+
+La última suite completa mostró **2 fallos, 3 pruebas aprobadas y 78 con avisos de deprecación**. El registro devuelve un error porque `users.company_id` es obligatorio y el registro público no lo proporciona. La prueba del concepto sin firma espera el nombre y cargo, pero la plantilla actual oculta el bloque completo. Ninguno de los dos comportamientos se modificó; las pruebas manuales se realizarán al final.

@@ -20,6 +20,23 @@ Los cambios se organizaron en un commit compartido (`70bbe05`) y un commit por s
 
 Antes de esos commits se ejecutaron 30 pruebas dirigidas con 134 aserciones, sin fallos y con avisos de deprecación. No se ejecutó la suite completa en esa etapa; en una ejecución anterior se habían registrado ocho fallos en otras áreas. El detalle del proceso está en [detalle-cambios.md](detalle-cambios.md).
 
+## Verificación posterior
+
+Se revisaron las referencias restantes: incluyen estados y colores para registros históricos, un modelo de Vetting y comentarios de identificación. Se conservaron los datos históricos y no se concluyó que todas las referencias puedan eliminarse sin afectar su consulta.
+
+La suite completa se ejecutó sobre una base SQLite temporal aislada: **8 pruebas fallaron, 3 pasaron y 72 mostraron avisos de deprecación**. Los fallos corresponden a la redirección inicial, permisos de la guía, recuperación de contraseña, registro y un concepto sin firma. Las pruebas dirigidas de solicitudes, estadísticas y exportaciones pasaron con **139 aserciones**, con avisos de deprecación.
+
+Se añadieron pruebas automáticas para el selector de creación y el filtro de estadísticas de DD y DDI. No se realizó una prueba manual autenticada en navegador ni se completó el envío de una solicitud desde la interfaz; esas comprobaciones siguen pendientes.
+
+### Estado al detener las pruebas
+
+Se configuró PHPUnit para utilizar SQLite en memoria y se actualizaron pruebas de redirección, permisos y recuperación de contraseña para reflejar el comportamiento existente. En la última ejecución de la suite quedaron **2 pruebas fallidas**, 3 aprobadas y 78 con avisos de deprecación:
+
+- El registro público devuelve un error porque intenta crear un usuario sin la empresa obligatoria.
+- La prueba del concepto espera mostrar nombre y cargo del operador sin firma, pero la plantilla oculta ese bloque.
+
+No se modificó el registro ni la plantilla del concepto. Las pruebas manuales quedan para el final.
+
 ## Antecedentes y avances
 
 Se identificaron funciones relacionadas con servicios distintos de **Debida Diligencia** y **Debida Diligencia Intensificada**, que son los tipos que se busca conservar.
