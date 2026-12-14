@@ -91,3 +91,5 @@ El formulario de edición de solicitudes dejó de cargar el tipo de prueba de po
 - Detalle de Estudio de seguridad: [estudio-seguridad.md](estudio-seguridad.md).
 
 - Detalle de Estudio de confiabilidad: [estudio-confiabilidad.md](estudio-confiabilidad.md).
+
+- Detalle de Vetting: [vetting.md](vetting.md).
