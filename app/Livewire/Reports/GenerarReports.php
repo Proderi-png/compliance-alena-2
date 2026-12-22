@@ -6,7 +6,6 @@ namespace App\Livewire\Reports;
 use App\Models\User;
 use Livewire\Component;
 use Livewire\WithPagination;
-use App\Models\ProviderModel;
 use App\Models\CompaniesModel;
 use App\Services\ServiceRequests;
 use App\Models\ServiceRequestModel;
@@ -18,8 +17,6 @@ class GenerarReports extends Component
 {
     use WithPagination;
     public $companies;
-    public $provider_visit;
-    public $provider_polygraphy;
     public $optionsTypeService;
     public $optionsStatusService;
     public $optionsStatusAccounting;
@@ -33,8 +30,6 @@ class GenerarReports extends Component
         'desde'                 => '',
         'hasta'                 => '',
         'company'               => '',
-        'provider_polygraphy'   => '',
-        'provider_visit'        => '',
         'type_service'          => '',
         'status_service'        => '',
         'status_accounting'     => '',

@@ -5,7 +5,6 @@ namespace App\Livewire\Reports;
 use App\Exports\Reports\generalReports as ReportsGeneralReports;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Models\CompaniesModel;
-use App\Models\ProviderModel;
 use App\Models\ServiceRequestModel;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -18,8 +17,6 @@ class GeneralReports extends Component
 {
     use WithPagination;
     public $companies;
-    public $provider_visit;
-    public $provider_polygraphy;
     public $optionsTypeService;
     public $optionsStatusService;
     public $optionsStatusAccounting;
@@ -32,8 +29,6 @@ class GeneralReports extends Component
         'desde'                 => '',
         'hasta'                 => '',
         'company'               => '',
-        'provider_polygraphy'   => '',
-        'provider_visit'        => '',
         'type_service'          => '',
         'status_service'        => '',
         'status_accounting'     => '',
@@ -43,17 +38,21 @@ class GeneralReports extends Component
         'status'                => ''
     ];
 
+    // ================================
+    // mount() — LEGACY tipos de servicio: Poligrafia, Visita domiciliaria (filtro de proveedores)
+    // ================================
     public function mount()
     {
         $this->companies                = CompaniesModel::select('id','name')->whereNotIn('id', [Auth::user()->company_id] )->get()->pluck('name','id')->toArray();
-        $this->provider_polygraphy      = ProviderModel::select( 'id','name')->where('status', ProviderModel::ACTIVE)->whereRaw("services REGEXP '.*\"Poligrafia\".*'")->get()->pluck('name','id')->toArray();
-        $this->provider_visit           = ProviderModel::select( 'id','name')->where('status', ProviderModel::ACTIVE)->whereRaw("services REGEXP '.*\"Visita domiciliaria\".*'")->get()->pluck('name','id')->toArray();
         $this->optionsTypeService       = ServiceRequestModel::TYPE_SERVICE;
         $this->optionsStatusAccounting  = ServiceRequestModel::STATUS_ACCOUNTING;
         $this->optionsPaymentSupplier   = ServiceRequestModel::PAYMENT_SUPPLIER;
         $this->optionsStatusService     = ServiceRequestModel::STATUS;
         $this->optionsResult            = ServiceRequestModel::RESULT;
         $this->optionsOperador          = User::select('id','name','lastname')->where('operador', 2)->get()->pluck('full_name','id')->toArray();
+    // ================================
+    // FIN mount() — LEGACY
+    // ================================
     }
 
     public function generateReports()

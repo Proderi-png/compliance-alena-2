@@ -27,18 +27,6 @@ class ServiceRequests
         return ServiceRequestModel::find($id);
     }
 
-    public static function findResultByCode($code)
-    {
-        return ServiceRequestModel::whereNull('supplier_result_document')->where('code', $code)
-            ->whereIn('status', [
-                'Visita domiciliaria',
-                'Poligrafia agendada',
-                'Poligrafia reprogramada',
-                'Visita domiciliaria reprogramada'
-            ])
-            ->first();
-    }
-
     public static function findByCode($code)
     {
         return ServiceRequestModel::where('code', $code)->first();
@@ -279,47 +267,17 @@ class ServiceRequests
                 'operador.name as operador_name',
                 'operador.lastname as operador_lastname',
 
-                'provider_visit.type as provider_visit_type',
-                'provider_visit.identification_number as provider_visit_identification_number',
-                'provider_visit.name as provider_visit_name',
-                'provider_visit.email as provider_visit_email',
-                'provider_visit.services as provider_visit_services',
-                'provider_visit.arl as provider_visit_arl',
-                'provider_visit.billing_time as provider_visit_billing_time',
-                'provider_visit.payment_days as provider_visit_payment_days',
-                'provider_visit.type_of_invoice as provider_visit_type_of_invoice',
-                'provider_visit.type_of_test as provider_visit_type_of_test',
-
-                'provider_polygraphy.type as provider_polygraphy_type',
-                'provider_polygraphy.identification_number as provider_polygraphy_identification_number',
-                'provider_polygraphy.name as provider_polygraphy_name',
-                'provider_polygraphy.email as provider_polygraphy_email',
-                'provider_polygraphy.services as provider_polygraphy_services',
-                'provider_polygraphy.arl as provider_polygraphy_arl',
-                'provider_polygraphy.billing_time as provider_polygraphy_billing_time',
-                'provider_polygraphy.payment_days as provider_polygraphy_payment_days',
-                'provider_polygraphy.type_of_invoice as provider_polygraphy_type_of_invoice',
-                'provider_polygraphy.type_of_test as provider_polygraphy_type_of_test',
-
                 'companies.name as companies',
                 'companies.email as company_email',
                 'companies.type as company_type',
                 'companies.nit as company_nit',
                 'companies.services as company_services',
-                'companies.type_of_test as company_type_of_test',
                 'companies.billing_time as company_billing_time',
-                'companies.payment_days as company_payment_days',
-
-                'polygraph_requests.type_of_test as type_of_test',
-                'vetting_requests.cost_center as cost_center'
+                'companies.payment_days as company_payment_days'
             )
             ->leftJoin('users as cliente', 'cliente.id', '=', 'service_requests.user_id')
             ->leftJoin('users as operador', 'operador.id', '=', 'service_requests.user_operador_id')
-            ->leftJoin('provider as provider_visit', 'provider_visit.id', '=', 'service_requests.provider_visit_id')
-            ->leftJoin('provider as provider_polygraphy', 'provider_polygraphy.id', '=', 'service_requests.provider_polygraphy_id')
             ->leftJoin('companies', 'companies.id', '=', 'cliente.company_id')
-            ->leftJoin('polygraph_requests', 'polygraph_requests.service_request_id', '=', 'service_requests.id')
-            ->leftJoin('vetting_requests', 'vetting_requests.service_request_id', '=', 'service_requests.id')
             ->when($filters['status'] ?? null, function ($query, $status) {
                 $query->where('service_requests.status', $status);
             })
@@ -332,12 +290,6 @@ class ServiceRequests
                 } else {
                     $query->where('companies.id', $companies);
                 }
-            })
-            ->when($filters['provider_visit'] ?? null, function ($query, $companies) {
-                $query->where('provider_visit.id', $companies);
-            })
-            ->when($filters['provider_polygraphy'] ?? null, function ($query, $companies) {
-                $query->where('provider_polygraphy.id', $companies);
             })
             ->when($filters['desde'] ?? null, function ($query, $inial) {
                 $query->where('service_requests.created_at', '>=', $inial);
@@ -382,19 +334,11 @@ class ServiceRequests
                 'cliente.lastname as client_lastname',
                 'operador.name as operador_name',
                 'operador.lastname as operador_lastname',
-                'provider_visit.name as provider_visit_name',
-                'provider_polygraphy.name as provider_polygraphy_name',
-                'companies.name as companies',
-                'polygraph_requests.type_of_test as type_of_test',
-                'vetting_requests.cost_center as cost_center'
+                'companies.name as companies'
             )
             ->leftJoin('users as cliente', 'cliente.id', '=', 'service_requests.user_id')
             ->leftJoin('users as operador', 'operador.id', '=', 'service_requests.user_operador_id')
-            ->leftJoin('provider as provider_visit', 'provider_visit.id', '=', 'service_requests.provider_visit_id')
-            ->leftJoin('provider as provider_polygraphy', 'provider_polygraphy.id', '=', 'service_requests.provider_polygraphy_id')
             ->leftJoin('companies', 'companies.id', '=', 'cliente.company_id')
-            ->leftJoin('polygraph_requests', 'polygraph_requests.service_request_id', '=', 'service_requests.id')
-            ->leftJoin('vetting_requests', 'vetting_requests.service_request_id', '=', 'service_requests.id')
             ->when($filters['status'] ?? null, function ($query, $status) {
                 $query->where('service_requests.status', $status);
             })
@@ -402,12 +346,6 @@ class ServiceRequests
                 $query->where('service_requests.result', $result);
             })
 
-            ->when($filters['provider_visit'] ?? null, function ($query, $companies) {
-                $query->where('provider_visit.id', $companies);
-            })
-            ->when($filters['provider_polygraphy'] ?? null, function ($query, $companies) {
-                $query->where('provider_polygraphy.id', $companies);
-            })
             ->when($filters['desde'] ?? null, function ($query, $inial) {
                 $query->where('service_requests.created_at', '>=', $inial);
             })

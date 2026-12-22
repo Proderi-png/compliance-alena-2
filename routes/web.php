@@ -160,7 +160,6 @@ Route::middleware(['auth', 'can:administrativo'])->group(function () {
 Route::get('/operaciones/service-request/documents/{base64}', [ServiceRequestController::class, 'readDocuments'])->name('ope.service-request.read-documents');
 Route::get('/operaciones/service-request/documents/concepts/{base64}', [ServiceRequestController::class, 'readDocumentsConcepts'])->name('ope.service-request.read-documents-concepts');
 Route::get('/operaciones/service-request/download-concept/{base64}', [ServiceRequestController::class, 'downloadConceptPdf'])->name('ope.service-request.download-concept');
-Route::get('/operations/service-request/send-comments/{base64}', [ServiceRequestController::class, 'sendComments'])->name('ope.service-request.send-comments');
 Route::get('/documents/formats/{base64}', [ServiceRequestController::class, 'getformats'])->name('ope.documents.formats');
 Route::get('/documents/supplers/{base64}', [ServiceRequestController::class, 'getformats'])->name('ope.documents.supplier');
 
@@ -190,19 +189,13 @@ Route::middleware(['auth', 'check.permissions:service.requests,audit.request,Ofi
 |
 | Vistas disponibles:
 | - General: KPIs generales del sistema (root, management)
-| - Por tipo de servicio: Vetting, Visitas, Poligrafía, Estudios, etc. (operadores)
+| - Por tipo de servicio (operadores)
 | - Debidas Diligencias: Gráficos filtrados por rol (todos los roles autenticados)
 | - Admin: Estadísticas administrativas
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'can:service.statistics'])->group(function () {
     Route::middleware(['check.permissions:root,management'])->get('/operaciones/statistics/general', [StatisticsController::class, 'general'])->name('ope.statistics.general');
-    Route::middleware(['can:operador.service'])->get('/operaciones/statistics/vetting', [StatisticsController::class, 'vetting'])->name('ope.statistics.vetting');
-    Route::middleware(['can:operador.service'])->get('/operaciones/statistics/visit', [StatisticsController::class, 'visit'])->name('ope.statistics.visit');
-    Route::middleware(['can:operador.service'])->get('/operaciones/statistics/polygraphy', [StatisticsController::class, 'polygraphy'])->name('ope.statistics.polygraphy');
-    Route::middleware(['can:operador.service'])->get('/operaciones/statistics/study', [StatisticsController::class, 'study'])->name('ope.statistics.study');
-    Route::middleware(['can:operador.service'])->get('/operaciones/statistics/analisis', [StatisticsController::class, 'analisis'])->name('ope.statistics.analisis');
-    Route::middleware(['can:operador.service'])->get('/operaciones/statistics/investigations', [StatisticsController::class, 'investigations'])->name('ope.statistics.investigations');
     Route::middleware(['auth'])->get('/operaciones/statistics/duediligences', [StatisticsController::class, 'duediligences'])->name('ope.statistics.duediligences');
     Route::middleware(['can:admin'])->get('/operaciones/statistics/admin', [StatisticsController::class, 'administrativo'])->name('ope.statistics.admin');
 });

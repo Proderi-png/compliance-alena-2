@@ -47,7 +47,8 @@ class RegistrationTest extends TestCase
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature(),
         ]);
 
-        $this->assertAuthenticated();
+        $response->assertSessionHasNoErrors();
         $response->assertRedirect(route('dashboard', absolute: false));
+        $this->assertAuthenticated();
     }
 }

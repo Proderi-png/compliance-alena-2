@@ -48,8 +48,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
     public $phone_2 = '';
     public $address = '';
     public $city = '';
-    public $type_of_test = '';
-    public $cost_center = '';
     public $customer_comment = '';
     public $formats;
     public $financial_state_file = "";
@@ -90,8 +88,6 @@ class EditServiceRequestLivewire extends Component implements Forms\Contracts\Ha
             'phone_2'                   => $this->serviceRequest?->phone_2,
             'address'                   => $this->serviceRequest?->address,
             'city'                      => $this->serviceRequest?->city,
-            'type_of_test'              => $this->serviceRequest?->polygraphRequest?->type_of_test,
-            'cost_center'               => $this->serviceRequest?->vettingRequest?->cost_center,
             'customer_comment'          => $this->serviceRequest->customer_comment,
             'type_document'             => $this->serviceRequest->type_document,
             'person_type'               => $this->serviceRequest->person_type,

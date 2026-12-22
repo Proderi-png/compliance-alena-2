@@ -14,6 +14,28 @@ class EditServiceRequestFileHydrationTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_edit_form_loads_both_due_diligence_service_types(): void
+    {
+        $user = User::factory()->create();
+
+        foreach (ServiceRequestModel::TYPE_SERVICE as $type) {
+            $request = ServiceRequestModel::create([
+                'user_id' => $user->id,
+                'code' => 'EDIT-' . uniqid(),
+                'type_service' => $type,
+                'name_of_the_evaluated' => 'Juan Perez',
+                'identification_number' => '12345678',
+                'status' => 'Rechazada',
+                'counterparty' => 'Cliente',
+                'person_type' => 'Natural',
+            ]);
+
+            Livewire::actingAs($user)
+                ->test(EditServiceRequestLivewire::class, ['id' => $request->id])
+                ->assertSet('type_service', $type);
+        }
+    }
+
     /**
      * En producción los documentos se guardan en S3 (STORAGE=s3), pero los
      * campos FileUpload del formulario de edición están fijados a

@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class ProviderModelFactory extends Factory
 {
+    // ================================
+    // definition() — LEGACY tipos de servicio: Poligrafia, Visita Domiciliaria
+    // ================================
     /**
      * Define the model's default state.
      *
@@ -32,5 +35,8 @@ class ProviderModelFactory extends Factory
             'contract' => $this->faker->url(),
             'status' => $this->faker->randomElement(['1', '0']),
         ];
+    // ================================
+    // FIN definition() — LEGACY
+    // ================================
     }
 }

@@ -5,7 +5,7 @@
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "arukompas/livewire-charts": "^3.1",
         "barryvdh/laravel-dompdf": "^3.1",
         "doctrine/dbal": "^3.9",
@@ -13,7 +13,7 @@
         "filament/forms": "^3.2",
         "filament/tables": "^3.2",
         "hisorange/browser-detect": "^5.0",
-        "laravel/framework": "^11.9",
+        "laravel/framework": "^12.0",
         "laravel/jetstream": "^5.1",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.9",
@@ -73,6 +73,9 @@
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,
+        "platform": {
+            "php": "8.3.0"
+        },
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true

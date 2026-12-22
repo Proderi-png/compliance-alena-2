@@ -38,26 +38,6 @@
                 @endforeach
             </select>
         </div>
-        <div class="" >
-            <label for="provider_polygraphy" class="block text-sm font-medium text-gray-700">proveedor de poligrafia</label>
-            <select id="provider_polygraphy" wire:model="filters.provider_polygraphy"
-                class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
-                <option value="" selected>Seleccionar</option>
-                @foreach ($provider_polygraphy as $key => $value )
-                    <option value="{{$key}}">{{$value}}</option>
-                @endforeach
-            </select>
-        </div>
-        <div class="" >
-            <label for="provider_visit" class="block text-sm font-medium text-gray-700">proveedor de visita</label>
-            <select id="provider_visit" wire:model="filters.provider_visit"
-                class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
-                <option value="" selected>Seleccionar</option>
-                @foreach ($provider_visit as $key => $value )
-                    <option value="{{$key}}">{{$value}}</option>
-                @endforeach
-            </select>
-        </div>
     </div>
     <div class="text-center">
         <button wire:click='reload'  wire:loading.remove class="btn btn-success text-white">Generar Informe</button>
@@ -75,8 +55,6 @@
                 <th>Tipo de servicio</th>
                 <th>Evaluado</th>
                 <th>identificación</th>
-                <th>proveedor de visita</th>
-                <th>proveedor de poligrafia</th>
                 <th>estado</th>
                 <th>creado</th>
               </tr>
@@ -90,15 +68,13 @@
                             <td>{{$item->type_service}}</td>
                             <td>{{$item->name_of_the_evaluated}}</td>
                             <td>{{$item->identification_number}}</td>
-                            <td>{{$item->provider_visit_name}}</td>
-                            <td>{{$item->provider_polygraphy_name}}</td>
                             <td>{{$item->status_payment_supplier}}</td>
                             <td>{{$item->created_at}}</td>
                         </tr>
                     @endforeach
                 @else
                 <tr class="hover:bg-base-100">
-                    <td colspan="9" class="text-center">Sin registros</td>
+                    <td colspan="7" class="text-center">Sin registros</td>
 
                 </tr>
                 @endif

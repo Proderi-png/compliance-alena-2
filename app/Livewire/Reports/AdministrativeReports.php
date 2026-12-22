@@ -5,7 +5,6 @@ namespace App\Livewire\Reports;
 use App\Exports\Reports\AdministrativeReports as ReportsAdministrativeReports;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Models\CompaniesModel;
-use App\Models\ProviderModel;
 use App\Models\ServiceRequestModel;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -18,8 +17,6 @@ class AdministrativeReports extends Component
 {
     use WithPagination;
     public $companies;
-    public $provider_visit;
-    public $provider_polygraphy;
     public $optionsTypeService;
     public $optionsPaymentSupplier;
     private $dbs;
@@ -28,19 +25,21 @@ class AdministrativeReports extends Component
         'desde'                 => '',
         'hasta'                 => '',
         'company'               => '',
-        'provider_polygraphy'   => '',
-        'provider_visit'        => '',
         'type_service'          => '',
         'payment_supplier'      => '',
     ];
 
+    // ================================
+    // mount() — LEGACY tipos de servicio: Poligrafia, Visita domiciliaria, Estudio de seguridad, Estudio de confiabilidad
+    // ================================
     public function mount()
     {
         $this->companies                = CompaniesModel::select('id','name')->whereNotIn('id', [Auth::user()->company_id] )->get()->pluck('name','id')->toArray();
-        $this->provider_polygraphy      = ProviderModel::select( 'id','name')->where('status', ProviderModel::ACTIVE)->whereRaw("services REGEXP '.*\"Poligrafia\".*'")->get()->pluck('name','id')->toArray();
-        $this->provider_visit           = ProviderModel::select( 'id','name')->where('status', ProviderModel::ACTIVE)->whereRaw("services REGEXP '.*\"Visita domiciliaria\".*'")->get()->pluck('name','id')->toArray();
-        $this->optionsTypeService       = ['Poligrafia', 'Estudio de seguridad', 'Visita domiciliaria','Estudio de confiabilidad'];
+        $this->optionsTypeService       = ServiceRequestModel::TYPE_SERVICE;
         $this->optionsPaymentSupplier   = ServiceRequestModel::PAYMENT_SUPPLIER;
+    // ================================
+    // FIN mount() — LEGACY
+    // ================================
     }
 
     public function generateReports()

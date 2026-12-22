@@ -71,26 +71,6 @@ class AdminController extends Controller
     }
 
     /**
-     * MODULO PROVEEDORES
-    */
-    public function suppliers()
-    {
-        return view('admin.suppliers.index');
-    }
-
-    public function supplier_create()
-    {
-        return view('admin.suppliers.create');
-    }
-
-    public function supplier_edit($suppler)
-    {
-        return view('admin.suppliers.edit', compact('suppler'));
-    }
-
-
-
-    /**
      * MODULO ADMINISTRATOR
      */
 

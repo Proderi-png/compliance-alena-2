@@ -4,19 +4,18 @@ namespace Tests\Feature\Help;
 
 use App\Models\Permission;
 use App\Models\User;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\PermissionRegistrar;
 use Tests\TestCase;
 
 /**
  * Instructivo en video para clientes.
  *
- * Usa DatabaseTransactions y NO RefreshDatabase: phpunit.xml no define una base
- * de datos de pruebas, así que RefreshDatabase borraría la base de desarrollo.
+ * Debe ejecutarse con una base de datos de pruebas aislada.
  */
 class InstructiveGuideTest extends TestCase
 {
-    use DatabaseTransactions;
+    use RefreshDatabase;
 
     private const ROUTES = ['help.guide.index', 'help.guide.video'];
 
@@ -24,7 +23,10 @@ class InstructiveGuideTest extends TestCase
     {
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
-        $permission = Permission::firstOrCreate(['name' => 'service.requests', 'guard_name' => 'web']);
+        $permission = Permission::firstOrCreate(
+            ['name' => 'service.requests', 'guard_name' => 'web'],
+            ['title' => 'Solicitudes de servicio']
+        );
         $user = User::factory()->create();
         $user->givePermissionTo($permission);
 
